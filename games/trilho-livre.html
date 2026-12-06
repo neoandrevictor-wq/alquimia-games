@@ -169,7 +169,22 @@ function limb(points,width,color){
  ctx.beginPath();ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=color;
  ctx.moveTo(...points[0]);for(const pt of points.slice(1))ctx.lineTo(...pt);ctx.stroke();
 }
-let stridePhase=0;
+let stridePhase=0, skatePitch=0;
+function skatingArm(side,phase,pitch){
+ const swing=side*Math.sin(phase*2*Math.PI);
+ const shoulder=[side*.15,-.68];
+ // Swing rigid segments in depth; the far hand projects closer to the shoulder.
+ const angle=-swing*(.58+pitch*.7);
+ const forearmAngle=angle+.96;
+ const projectLink=(origin,length,angle,outward)=>{
+  const depth=length*Math.sin(angle);
+  return [origin[0]+side*outward,origin[1]+length*Math.cos(angle)-depth*.55];
+ };
+ const elbow=projectLink(shoulder,.153,angle,.075);
+ const hand=projectLink(elbow,.139,forearmAngle,.027);
+ limb([shoulder,elbow],.078,'#ef913c');limb([elbow,hand],.052,'#ad694d');
+ oval(...elbow,.043,.039,'#263d50');oval(...hand,.039,.043,'#25384a');
+}
 function strokePose(phase){
  // One half-cycle drives and recovers one leg; its partner glides forward.
  if(phase>=.5)return {reach:0,lift:0,glide:Math.sin((phase-.5)*2*Math.PI)**2};
@@ -247,6 +262,10 @@ function runner(){
   if(side===1)grabbedBoot=boot;
  }
  ctx.translate(sway,0);ctx.rotate(sway*.8);
+ // Pivot the upper body at the hips; keep the feet anchored to the road.
+ ctx.translate(0,-.4);ctx.scale(1,Math.cos(skatePitch)+.12*Math.sin(skatePitch));ctx.translate(0,.4);
+ const farArm=Math.sin(stridePhase*2*Math.PI)>=0?-1:1;
+ if(skating)skatingArm(farArm,stridePhase,skatePitch);
  // Panelled windbreaker and diagonal messenger bag, viewed from behind.
  poly('#203544',[[-.184,-.70],[-.11,-.753],[.10,-.753],[.187,-.70],[.159,-.39],[.08,-.365],[-.145,-.38]]);
  poly('#ff9a46',[[-.166,-.69],[-.10,-.73],[.10,-.73],[.164,-.69],[.144,-.41],[-.14,-.402]]);
@@ -258,16 +277,21 @@ function runner(){
  poly('#258986',[[-.106,-.054],[-.082,-.071],[.098,-.055],[.109,.046],[-.096,.057]]);
  limb([[-.081,-.015],[.084,-.012]],.012,'#a5edce');rect(.052,-.012,.016,.031,'#ffd48a');ctx.restore();
  for(const side of [-1,1]){
+  if(skating){
+   if(side!==farArm)skatingArm(side,stridePhase,skatePitch);
+   continue;
+  }
   const shoulder=[side*.14,-.68];
   const reach=side===grabSide;
   const hand=[side*.24*(1-pose)+(reach?grabbedBoot[0]:side*.41)*pose,
    -.42+(reach?grabbedBoot[1]+.42:-.29)*pose];
-  if(skating){hand[0]-=sway*.9;hand[1]+=side*sway*.8}
   if(grinding){hand[0]=side*.48-bodyLean*.25;hand[1]=-.63+side*bodyLean}
   const elbow=[side*(.24+.06*pose),-.53-(reach?0:.16)*pose];
   limb([shoulder,elbow],.078,'#ef913c');limb([elbow,hand],.052,'#ad694d');
   oval(...elbow,.043,.039,'#263d50');oval(...hand,.039,.043,'#25384a');
  }
+ // The helmet recedes as the skater leans down the avenue.
+ ctx.translate(0,-.80);ctx.scale(1-.095*skatePitch,1-.07*skatePitch);ctx.translate(0,.80);
  // Helmet shell with a contrasting center stripe, vents and rear fit dial.
  oval(0,-.80,.121,.105,'#9d6046');
  for(const side of [-1,1])oval(side*.136,-.822,.026,.041,'#b97652');
@@ -432,7 +456,7 @@ function syncMusic(){
  else music.pause();
 }
 el('sound').onclick=()=>{muted=!muted;if(muted)endMusicPreview();syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
-function start(){stridePhase=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
+function start(){stridePhase=skatePitch=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){endMusicPreview();el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
 function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
@@ -525,7 +549,10 @@ function updateDash(){
  if(factor>1 && turboLabel.textContent!==label)turboLabel.textContent=label;
 }
 function tick(dt){
- if(grounded && !grinding && slide<=0)stridePhase=(stridePhase+dt*(.78+.72*velocity()/(velocity()+25)))%1;
+ const stroking=grounded && !grinding && slide<=0;
+ const targetPitch=stroking?(multiplier()>1?.86:.43):0;
+ skatePitch+=(targetPitch-skatePitch)*(1-Math.exp(-9*dt));
+ if(stroking)stridePhase=(stridePhase+dt*(.78+.72*velocity()/(velocity()+25)))%1;
  const step=dt*velocity();
  distance+=step;protection=Math.max(0,protection-dt);
  const previousPosition=position;
