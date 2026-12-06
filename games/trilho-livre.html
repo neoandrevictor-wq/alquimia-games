@@ -189,12 +189,19 @@ function runner(){
   limb([[hip[0]+side*.034,hip[1]],[knee[0]+side*.035,knee[1]]],.014,'#75dacb');
   oval(...knee,.059,.050,'#172e40');oval(knee[0]-.009,knee[1]-.008,.038,.026,'#466477');
   ctx.save();ctx.translate(...boot);ctx.rotate(side*(.18*push+.58*held)+(grinding?edgeSide*.25:0)-bodyLean*.5);
-  poly('#193e50',[[-.074,-.088],[.049,-.088],[.06,-.032],[.103,-.005],[.096,.032],[-.083,.032]]);
-  poly('#50d8c1',[[-.062,-.077],[.042,-.077],[.044,-.025],[.085,.002],[-.065,.002]]);
-  rect(-.059,-.053,.107,.015,'#fff1bc');rect(-.082,.02,.179,.026,'#546779');
-  for(const offset of [-.068,-.022,.024,.070]){
-   oval(offset,.058,.023,.025,'#182a3a');oval(offset,.058,.017,.019,'#ffaf48');oval(offset,.058,.006,.007,'#644963');
+  // Rear view: the toe and farther wheels recede toward the vanishing point.
+  const toeX=(w/2-x-boot[0]*u)/Math.max(1,y-horizon)*.10;
+  for(let axle=3;axle>=0;axle--){
+   const depth=axle/3, wheelX=depth*toeX, wheelY=.063-depth*.105;
+   const width=.017-depth*.006;
+   oval(wheelX,wheelY,width,.024-depth*.007,'#192c39');
+   oval(wheelX,wheelY+.002,width*.62,.018-depth*.005,'#ffae45');
   }
+  poly('#496575',[[-.026,.047],[toeX-.016,-.06],[toeX+.016,-.06],[.026,.047]]);
+  poly('#193e50',[[-.052,.026],[toeX-.034,-.092],[toeX-.024,-.112],[toeX+.024,-.112],[toeX+.034,-.092],[.052,.026],[.038,.046],[-.038,.046]]);
+  poly('#50d8c1',[[toeX-.027,-.088],[toeX+.027,-.088],[.044,.016],[.033,.031],[-.032,.031],[-.044,.016]]);
+  poly('#21696e',[[-.042,-.066],[.042,-.066],[.042,.015],[.025,.031],[-.025,.031],[-.042,.015]]);
+  rect(-.038,-.048,.076,.012,'#fff1bc');rect(-.012,-.019,.024,.034,'#8ae6c8');
   ctx.restore();
   if(side===1)grabbedBoot=boot;
  }
