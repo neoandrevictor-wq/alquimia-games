@@ -1,11 +1,11 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trilho Livre · Alquimia Games</title>
+﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trilho Livre · Alquimia Games</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7dd;background:#24213a;font:600 16px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}header{top:4%;text-shadow:0 2px 3px #27213b}footer{bottom:3%;pointer-events:none}a,button{color:inherit;font:inherit}a{text-decoration:none}button,a{border:2px solid #282338;border-radius:12px;background:#30283e;padding:.55em .85em;cursor:pointer}.stats{background:#30283e;border-radius:12px;padding:.55em .85em;font-variant-numeric:tabular-nums}.panel{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);width:min(94%,640px);text-align:center;filter:drop-shadow(0 4px 0 #34243b)}h1{font:italic 1000 clamp(52px,10vw,122px)/.9 system-ui;margin:0;color:#ffda49;letter-spacing:-.07em;-webkit-text-stroke:2px #34243b;paint-order:stroke fill;text-shadow:3px 4px #e65835,6px 8px #34243b}.panel p,footer span{background:#30283e;border-radius:8px;padding:.4em .8em;display:inline-block}.panel button{display:block;margin:4px auto;background:#a2f2ce;color:#292539;box-shadow:0 4px #292539;padding:.65em 2em}footer{justify-content:center;font-size:.85rem;text-align:center}[hidden]{display:none!important}@media(max-width:480px){header{left:2%;right:2%;font-size:14px}}
 
 #loading{position:fixed;inset:0;z-index:3;background:#27283e;display:grid;place-content:center;text-align:center;gap:1rem}progress{accent-color:#90ecd1;width:min(68vw,320px);height:18px}
 #dash{position:fixed;bottom:4%;right:4%;border:2px solid #b3f5dd;border-radius:14px;padding:.65rem 1rem;background:#25233a;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none}
 #speed{font-size:1.6rem}#jumps,#trick{display:block}#trick{color:#9df5d6}#turbo{display:block;color:#ffda49}header{justify-content:flex-start}.stats{margin-left:auto}@media(max-width:480px){header{gap:4px}header button,header a,.stats{padding:.45em}}
-</style><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="sound" aria-label="Efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="trick" hidden>Giro +3 🪙</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar, mova para o lado para girar e ganhar 3 moedas. A cada 100 moedas, pule mais uma vez no ar.</span></footer>
+</style><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="sound" aria-label="Efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="trick" hidden>Giro +3 🪙</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar: ← cruza a mão até o patim oposto (mute grab); → segura o patim do mesmo lado (safety grab). Cada manobra completa vale 3 moedas. A cada 100 moedas, pule mais uma vez no ar.</span></footer>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
@@ -45,7 +45,12 @@ function scenery(){
  poly(side<0?'#a85855':'#99737b',[[x,y],[fx,fy],[fx,fy-tall*fs],[x,y-tall*s]]);
  rect(Math.min(x,edge),y-tall*s,Math.abs(edge-x),tall*s,side<0?'#f39868':'#e9bd85');
  for(let j=1;j<=3;j++){const wx=x+side*j*.3*spacing*s;rect(wx,y-tall*s*.8,.15*spacing*s,tall*s*.23,'#415469')}
- rect(Math.min(x,edge),y-tall*s,Math.abs(edge-x),4*s,'#ffe4ad')
+ const eave=y-tall*s, rearEave=fy-tall*fs;
+ const ridge=[(x+edge)/2,eave-spacing*.42*s];
+ const rearRidge=[fx+side*spacing*.75*fs,rearEave-spacing*.42*fs];
+ poly('#874842',[[x-side*spacing*.06*s,eave],ridge,rearRidge,[fx-side*spacing*.06*fs,rearEave]]);
+ poly('#c4664b',[[x-side*spacing*.06*s,eave],ridge,[edge+side*spacing*.06*s,eave]]);
+ rect(Math.min(x,edge),eave,Math.abs(edge-x),Math.max(1,4*s),'#f3d4ad')
  }}
 }
 function obstacle(o){
@@ -61,32 +66,63 @@ function obstacle(o){
   poly('#263a55',[windowPoint(t,.8),windowPoint(end,.8),windowPoint(end,.52),windowPoint(t,.52)]);
  }
  for(const a of [-.32,.32])oval(a,-.105,.085,.125,'#242534');
- rect(-.43,-1,.86,.89,'#f0b34d');rect(-.43,-.93,.86,.45,'#277d83');rect(-.34,-.86,.68,.28,'#263a55');rect(-.30,-.99,.60,.13,'#242534');ctx.fillStyle='#ffdc78';ctx.textAlign='center';ctx.font='bold 0.09px sans-serif';ctx.fillText('021  CENTRO',0,-.892);
+ rect(-.43,-1,.86,.89,'#f0b34d');rect(-.43,-.93,.86,.45,'#277d83');rect(-.34,-.86,.68,.28,'#263a55');rect(-.30,-.99,.60,.13,'#242534');ctx.fillStyle='#ffdc78';ctx.textAlign='center';ctx.font='bold 0.09px sans-serif';ctx.fillText(o.route,0,-.892,.57);
  rect(-.46,-.84,.053,.12,'#27364c');rect(.407,-.84,.053,.12,'#27364c');rect(-.43,-.32,.86,.19,'#e47746');for(const a of [-.31,.31])oval(a,-.24,.055,.034,'#ffe694')}
  if(o.kind==='barrier'||o.kind==='gate'){const top=o.kind==='gate'?-.83:-.34;rect(-.41,top,.07,-top,'#454157');rect(.34,top,.07,-top,'#454157');rect(-.44,top,.88,.19,'#ffca69');for(let a=-.4;a<.3;a+=.23)poly('#c4564b',[[a,top],[a+.1,top],[a+.02,top+.19],[a-.08,top+.19]])}
  ctx.restore()
 }
 const roofHeight=1, busLength=7, gravity=14, jumpImpulse=6.15;
 let height=0, verticalSpeed=0, grounded=true, airJumps=0, spin=0, rewardTime=0;
+const grabDuration=.42;
+let grabSide=1;
+function limb(points,width,color){
+ ctx.beginPath();ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=color;
+ ctx.moveTo(...points[0]);for(const pt of points.slice(1))ctx.lineTo(...pt);ctx.stroke();
+}
 function runner(){
  const [x,y]=point(position,0),u=Math.min(spacing*.81,h*.19);
- oval(x,y+2,u*.24,u*.067,'#493b51');ctx.save();ctx.translate(x,y-height*spacing);ctx.scale(u,u*(slide>0?.48:1));
- if(spin>0){
-  const phase=1-spin/.26;
-  ctx.transform(Math.cos(phase*Math.PI*2),0,Math.sin(phase*Math.PI*2)*.2,1,0,0);
+ const pose=spin>0?Math.sin(Math.PI*(1-spin/grabDuration))**.75:0;
+ const stride=grounded&&mode==='run'?Math.sin(distance*.65):0;
+ oval(x,y+2,u*.24,u*.067,'#493b51');
+ ctx.save();ctx.translate(x,y-height*spacing);ctx.scale(u,u*(slide>0?.48:1));
+ ctx.rotate(grabSide*pose*.18);
+ let grabbedBoot;
+ for(const side of [-1,1]){
+  const push=Math.max(0,side*stride);
+  const held=side===1?pose:pose*.48;
+  const hip=[side*.09,-.40], knee=[side*(.13+.08*push+.17*held),-.22-.24*held];
+  const boot=[side*(.13+.13*push+.06*held),-.08-.44*held-.035*push];
+  limb([hip,knee],.105,'#29456a');limb([knee,boot],.075,'#356181');
+  oval(...knee,.056,.048,'#212e4b');
+  ctx.save();ctx.translate(...boot);ctx.rotate(side*(.18*push+.58*held));
+  rect(-.077,-.06,.15,.095,'#65e5ce');rect(-.095,.022,.19,.026,'#20334a');
+  for(const offset of [-.069,-.023,.023,.069])oval(offset,.057,.021,.023,'#ffbe58');
+  ctx.restore();
+  if(side===1)grabbedBoot=boot;
  }
- const stride=mode==='run'?Math.sin(distance*.55)*.035:0;
- for(const side of [-1,1]){let a=side*(.13+stride);rect(a-.055,-.37,.11,.27+stride*side,'#253958');const boot=-.15+stride*side;
- rect(a-.07,boot,.15,.095,'#65e5ce');rect(a-.085,boot+.075,.18,.034,'#20334a');
- for(const offset of [-.058,0,.058])oval(a+offset,boot+.124,.026,.028,'#ffbe58')}
  poly('#f39439',[[-.17,-.72],[.17,-.72],[.28,-.44],[.18,-.38],[-.19,-.38],[-.28,-.45]]);
  rect(-.126,-.69,.252,.26,'#317d83');rect(-.093,-.55,.186,.095,'#6ec3b4');
+ for(const side of [-1,1]){
+  const shoulder=[side*.14,-.68];
+  const reach=side===grabSide;
+  const hand=[side*.24*(1-pose)+(reach?grabbedBoot[0]:side*.41)*pose,
+   -.42+(reach?grabbedBoot[1]+.42:-.29)*pose];
+  const elbow=[side*(.24+.06*pose),-.53-(reach?0:.16)*pose];
+  limb([shoulder,elbow],.078,'#ef913c');limb([elbow,hand],.052,'#ad694d');
+  oval(...hand,.035,.04,'#293651');
+ }
  oval(0,-.84,.161,.18,'#aa6242');oval(0,-.94,.183,.135,'#da4e55');rect(-.17,-.94,.39,.062,'#912e4f');ctx.restore()
+}
+const routes=['021 CENTRO','108 PARQUE','314 LAGOA','452 JARDIM','607 ESTAÇÃO','735 VILA'];
+let lastRoute=0;
+function nextRoute(){
+ lastRoute=(lastRoute+1+Math.floor(Math.random()*(routes.length-1)))%routes.length;
+ return routes[lastRoute];
 }
 function row(z){
  const l=Math.floor(Math.random()*3)-1;
  const kind=['bus','barrier','gate'][Math.floor(Math.random()*3)];
- objects.push({l,z,kind});
+ objects.push({l,z,kind,route:kind==='bus'?nextRoute():undefined});
  const safe=l===1?0:l+1;
  const arc=Math.random()<.5;
  for(let i=0;i<4;i++){
@@ -127,7 +163,9 @@ function action(key){
  if(key==='ArrowLeft')lane=Math.max(-1,lane-1);
  if(key==='ArrowRight')lane=Math.min(1,lane+1);
  if(previousLane!==lane)playSound('turn');
- if(!grounded && !spin && (key==='ArrowLeft'||key==='ArrowRight'))spin=.26;
+ if(!grounded && !spin && (key==='ArrowLeft'||key==='ArrowRight')){
+  grabSide=key==='ArrowLeft'?-1:1;spin=grabDuration;
+ }
  if(key==='ArrowUp' && (grounded || airJumps<Math.floor(coins/100))){
   if(!grounded)airJumps++;
   grounded=false;verticalSpeed=jumpImpulse;slide=0;playSound('jump');
@@ -207,7 +245,7 @@ function tick(dt){
  }else grounded=false;
  if(spin>0){
   spin=Math.max(0,spin-dt);
-  if(spin===0){coins+=3;rewardTime=.65;playSound('coin')}
+  if(spin===0){coins+=3;el('trick').textContent=(grabSide<0?'Mute grab':'Safety grab')+' +3 🪙';rewardTime=.85;playSound('coin')}
  }
  for(const o of objects){
   if(o.kind==='bus'||o.done||o.z>.4||o.z+step<=-.9||Math.abs(position-o.l)>=.48)continue;
@@ -219,13 +257,12 @@ function tick(dt){
  }
  objects=objects.filter(o=>!o.done && o.z>(o.kind==='bus'?-busLength-.5:-3));
  spawn-=step;
- if(spawn<=0){
-  const gap=Math.max(22,velocity()*1.35);
-  row(Math.max(74,gap*3)+spawn);spawn+=gap;
+ while(spawn<=0){
+  row(74+spawn);spawn+=22;
  }
  el('meters').textContent=Math.floor(distance)+' m';el('money').textContent=coins;updateDash();
 }
-const demo=[{l:-1,z:6,kind:'bus'},{l:1,z:18,kind:'bus'},{l:0,z:28,kind:'gate'},...[3,5,7,9].map(z=>({l:1,z,kind:'coin'}))];
+const demo=[{l:-1,z:6,kind:'bus',route:routes[0]},{l:1,z:18,kind:'bus',route:routes[2]},{l:0,z:28,kind:'gate'},...[3,5,7,9].map(z=>({l:1,z,kind:'coin'}))];
 function frame(now){if(mode==='run')tick(Math.min(.04,(now-last)/1000));last=now;
  if(mode==='run'||!skyline)drawScene(mode==='menu'?demo:objects);
  requestAnimationFrame(frame)}
