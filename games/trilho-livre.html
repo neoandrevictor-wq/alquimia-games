@@ -1,19 +1,25 @@
 ﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trilho Livre · Alquimia Games</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff7dd;background:#24213a;font:600 16px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}header{top:4%;text-shadow:0 2px 3px #27213b}footer{bottom:3%;pointer-events:none}a,button{color:inherit;font:inherit}a{text-decoration:none}button,a{border:2px solid #282338;border-radius:12px;background:#291f3e;padding:.55em .85em;cursor:pointer}.stats{background:#291f3e;border-radius:12px;padding:.55em .85em;font-variant-numeric:tabular-nums}.panel{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);width:min(94%,640px);text-align:center;filter:drop-shadow(0 4px 0 #34243b)}h1{font:italic 1000 clamp(52px,10vw,122px)/.9 system-ui;margin:0;color:#ffd925;letter-spacing:-.07em;-webkit-text-stroke:2px #34243b;paint-order:stroke fill;text-shadow:3px 4px #f34d35,6px 8px #34243b}.panel p,footer span{background:#291f3e;border-radius:8px;padding:.4em .8em;display:inline-block}.panel button{display:block;margin:4px auto;background:#51f0bf;color:#292539;box-shadow:0 4px #292539;padding:.65em 2em}footer{justify-content:center;font-size:.85rem;text-align:center}[hidden]{display:none!important}@media(max-width:480px){header{left:2%;right:2%;font-size:14px}}
+*{box-sizing:border-box}body{margin:0;color:#fff7dd;background:#24213a;font:600 16px system-ui,sans-serif}body>canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}header{top:4%;text-shadow:0 2px 3px #27213b}footer{bottom:3%;pointer-events:none}a,button{color:inherit;font:inherit}a{text-decoration:none}button,a{border:2px solid #282338;border-radius:12px;background:#291f3e;padding:.55em .85em;cursor:pointer}.stats{background:#291f3e;border-radius:12px;padding:.55em .85em;font-variant-numeric:tabular-nums}.panel{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);width:min(94%,640px);text-align:center;filter:drop-shadow(0 4px 0 #34243b)}h1{font:italic 1000 clamp(52px,10vw,122px)/.9 system-ui;margin:0;color:#ffd925;letter-spacing:-.07em;-webkit-text-stroke:2px #34243b;paint-order:stroke fill;text-shadow:3px 4px #f34d35,6px 8px #34243b}.panel p,footer span{background:#291f3e;border-radius:8px;padding:.4em .8em;display:inline-block}.panel button{display:block;margin:4px auto;background:#51f0bf;color:#292539;box-shadow:0 4px #292539;padding:.65em 2em}footer{justify-content:center;font-size:.85rem;text-align:center}[hidden]{display:none!important}@media(max-width:480px){header{left:2%;right:2%;font-size:14px}}
 
 #loading{position:fixed;inset:0;z-index:3;background:#201c3e;display:grid;place-content:center;text-align:center;gap:1rem}progress{accent-color:#48edc1;width:min(68vw,320px);height:18px}
 #dash{position:fixed;bottom:4%;right:4%;border:2px solid #5aedd7;border-radius:14px;padding:.65rem 1rem;background:#1e1e39;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none}
 #speed{font-size:1.6rem}#combo{display:block;color:#ffd925}#jumps,#trick{display:block}#trick{color:#67facc}#turbo{display:block;color:#ffd925}header{justify-content:flex-start}.stats{margin-left:auto}@media(max-width:480px){header{gap:4px}header button,header a,.stats{padding:.45em}}
 #mix{width:min(92%,360px);margin:.5rem auto 1rem;padding:.8rem 1rem;background:#291f3e;border-radius:12px;text-align:left}
 #mix label{display:flex;justify-content:space-between}#mix input{width:100%;height:32px;accent-color:#51f0bf}.panel:has(#mix:not([hidden])){top:50%;max-height:94dvh;overflow:auto}
-</style><audio id="music" src="../music.mp3" preload="none" loop></audio><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　◎ <b id="rings">0</b></span><button id="sound" aria-label="Música e efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="combo" hidden>Combo ×1</strong><strong id="trick" hidden>Giro +3 ◎</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><div id="mix" role="group" aria-label="Volume" hidden>
+#colors{border:0;border-top:1px solid #625775;padding:.65rem 0 0;margin:.6rem 0 0}#colors legend{font-weight:700;padding:0 .4rem}#colors .controls{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:.8rem}#look{width:72px;height:105px;background:#181a34;border-radius:9px}#colors input{height:23px}
+</style><audio id="music" src="../music.mp3" preload="none" loop></audio><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　◎ <b id="rings">0</b></span><button id="sound" aria-label="Música e efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="combo" hidden>Combo ×1</strong><strong id="trick" hidden>Giro +3 ◎</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><div id="mix" role="group" aria-label="Opções da partida" hidden>
 <label for="musicLevel">Música <span id="musicPercent"></span></label><input id="musicLevel" type="range" min="0" max="100" value="32">
 <label for="effectsLevel">Efeitos sonoros <span id="effectsPercent"></span></label><input id="effectsLevel" type="range" min="0" max="100" value="100">
-</div><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar: ← cruza a mão até o patim oposto (mute grab); → segura o patim do mesmo lado (safety grab). Cada manobra completa vale 3 argolas. A cada 100 argolas, pule mais uma vez no ar.<br>Grind: mova para a borda. Para o combo, pule do grind e mova para o ônibus ao lado no ar. Cada transferência com grab aumenta o combo até você tocar no chão. Com argolas, uma batida espalha argolas. Recolha as que quicam antes que sumam!</span></footer>
+<fieldset id="colors"><legend>Cor do patinador</legend><div class="controls"><canvas id="look" width="144" height="210" aria-label="Prévia da cor do patinador"></canvas><div>
+<label for="colorR">Vermelho <output id="valueR" for="colorR"></output></label><input id="colorR" type="range" min="0" max="255">
+<label for="colorG">Verde <output id="valueG" for="colorG"></output></label><input id="colorG" type="range" min="0" max="255">
+<label for="colorB">Azul <output id="valueB" for="colorB"></output></label><input id="colorB" type="range" min="0" max="255">
+</div></div></fieldset></div><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar: ← cruza a mão até o patim oposto (mute grab); → segura o patim do mesmo lado (safety grab). Cada manobra completa vale 3 argolas. A cada 100 argolas, pule mais uma vez no ar.<br>Grind: mova para a borda. Para o combo, pule do grind e mova para o ônibus ao lado no ar. Cada transferência com grab aumenta o combo até você tocar no chão. Com argolas, uma batida espalha argolas. Recolha as que quicam antes que sumam!</span></footer>
 <script>
 'use strict';
-const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
+const canvas=document.querySelector('body>canvas'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
+let ctx=canvas.getContext('2d');
 const el=id=>document.getElementById(id);
 let best=0;
 try{best=Number(localStorage.getItem('trilho-livre-recorde'))||0}catch{}
@@ -123,6 +129,50 @@ function drawSpinningHoop(yaw){
   arc(start,end,gold,.044);
  }
 }
+function lightPool(x,y,rx,ry,color,intensity){
+ if(intensity<=0 || rx<=0 || ry<=0)return;
+ ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);ctx.globalAlpha=intensity;
+ const light=ctx.createRadialGradient(0,0,0,0,0,1);
+ light.addColorStop(0,color+'dd');light.addColorStop(.46,color+'77');light.addColorStop(1,color+'00');
+ ctx.fillStyle=light;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function streetLights(){
+ const block=Math.floor(distance/14);
+ for(let i=8;i>=-1;i--){
+  const z=14*(block+i)-distance+4;
+  if(z< -8)continue;
+  for(const side of [-1,1]){
+   const [x,y,s]=point(side*1.69,z),u=spacing*s;
+   if(x< -u*.55 || x>w+u*.55)continue;
+   const head=x-side*.32*u,top=y-1.33*u;
+   const lampGroup=((block+i+(side+1))%4+4)%4;
+   const threshold=.10+.07*lampGroup;
+   const power=Math.min(1,Math.max(0,(nightLight-threshold)*2.4));
+   lightPool(head,y,u*.75,u*.19,'#ffd47a',power*.68);
+   limb([[x,y],[x,top+.18*u],[head+side*.1*u,top],[head,top]],Math.max(1,u*.024),'#354158');
+   rect(head-.077*u,top,.154*u,.032*u,'#47516b');
+   if(power>0){
+    lightPool(head,top+.035*u,u*.21,u*.15,'#ffdc90',power);
+    ctx.save();ctx.globalAlpha=power;rect(head-.066*u,top+.031*u,.132*u,.016*u,'#fff2d4');ctx.restore();
+   }
+  }
+ }
+}
+function busLights(bus){
+ const [x,y,s]=point(bus.l,bus.z),u=spacing*s;
+ lightPool(x,y-.012*u,.55*u,.12*u,'#12dbff',.38+.57*nightLight);
+ if(nightLight<=.04||bus.z< -6)return;
+ const end=Math.max(-8,bus.z-4.8);
+ for(const side of [-1,1]){
+  const [sx,sy]=point(bus.l+side*.31,bus.z);
+  const tip=point(bus.l+side*.31,end);
+  const beam=ctx.createLinearGradient(0,sy,0,tip[1]);
+  beam.addColorStop(0,'#fff3bfaa');beam.addColorStop(.52,'#ffe59552');beam.addColorStop(1,'#ffdc8200');
+  ctx.save();ctx.globalAlpha=nightLight;
+  poly(beam,[[sx-.046*u,sy],[sx+.046*u,sy],point(bus.l+side*.31+.27,end),point(bus.l+side*.31-.27,end)]);
+  ctx.restore();
+ }
+}
 function obstacle(o){
  const [x,y,s]=point(o.l,o.z),u=spacing*s;
  ctx.save();ctx.translate(x,y);ctx.scale(u,u);
@@ -145,7 +195,11 @@ function obstacle(o){
  }
  for(const a of [-.32,.32])oval(a,-.105,.085,.125,'#242534');
  rect(-.43,-1,.86,.89,'#f8af27');rect(-.43,-.93,.86,.45,'#147d97');rect(-.34,-.86,.68,.28,'#1c3156');rect(-.30,-.99,.60,.13,'#242534');ctx.fillStyle='#ffdc78';ctx.textAlign='center';ctx.font='bold 0.09px sans-serif';ctx.fillText(o.route,0,-.892,.57);
- rect(-.46,-.84,.053,.12,'#27364c');rect(.407,-.84,.053,.12,'#27364c');rect(-.43,-.32,.86,.19,'#f25d36');for(const a of [-.31,.31])oval(a,-.24,.055,.034,'#ffe694');
+ rect(-.46,-.84,.053,.12,'#27364c');rect(.407,-.84,.053,.12,'#27364c');rect(-.43,-.32,.86,.19,'#f25d36');rect(-.39,-.115,.78,.014,'#20ddf2');
+ for(const a of [-.31,.31]){
+  oval(a,-.24,.055,.034,nightLight>.12?'#fff7d9':'#c4be9e');
+  if(nightLight>.12)lightPool(a,-.24,.13,.09,'#ffe399',nightLight);
+ }
  // Draw the solid roof over the side panels and front sign.
  poly('#447295',[[-.435,-1],[.435,-1],[dx+.435*k,dy-k],[dx-.435*k,dy-k]]);
  for(const edge of [-.43,.43])limb([[edge,-1],[dx+edge*k,dy-k]],.017,'#ffdb43');
@@ -314,7 +368,7 @@ function skatingArm(side,phase,pitch){
  };
  const elbow=projectLink(shoulder,.153,angle,.075);
  const hand=projectLink(elbow,.139,forearmAngle,.027);
- limb([shoulder,elbow],.078,'#f7851e');limb([elbow,hand],.052,'#ad694d');
+ limb([shoulder,elbow],.078,(customOutfit?.base||'#f7851e'));limb([elbow,hand],.052,'#ad694d');
  oval(...elbow,.043,.039,'#263d50');oval(...hand,.039,.043,'#25384a');
 }
 function strokePose(phase){
@@ -354,10 +408,42 @@ function drawSkate(yaw){
  // Raised arch between the middle axles sits on the lip during a grind.
  shape('#526e7c',[[-.017,-.111,.022],[-.017,-.031,.022],[-.017,0,.043],[-.017,.031,.022],[-.017,.111,.022],[.017,.111,.05],[.017,-.111,.05]]);
  shape('#193e50',[[-.044,-.096,.044],[.044,-.096,.044],[.044,.077,.044],[.026,.113,.056],[-.035,.104,.077],[-.044,-.065,.137]]);
- shape('#29e3c1',[[-.037,-.087,.069],[.037,-.087,.069],[.038,-.048,.137],[-.038,-.048,.137]]);
- shape('#138991',[[-.038,-.048,.137],[.038,-.048,.137],[.036,.084,.075],[-.034,.097,.075]]);
+ shape((customOutfit?.base||'#29e3c1'),[[-.037,-.087,.069],[.037,-.087,.069],[.038,-.048,.137],[-.038,-.048,.137]]);
+ shape((customOutfit?.shadow||'#138991'),[[-.038,-.048,.137],[.038,-.048,.137],[.036,.084,.075],[-.034,.097,.075]]);
  limb([project(-.033,-.076,.102),project(.033,-.076,.102)],.012,'#fff1bc');
 }
+const outfitKey='trilho-livre-rgb';
+const outfitChannels=['R','G','B'];
+let outfit=[255,137,35],customOutfit=null;
+try{
+ const saved=JSON.parse(localStorage.getItem(outfitKey));
+ if(Array.isArray(saved)&&saved.length===3&&saved.every(v=>Number.isInteger(v)&&v>=0&&v<=255)){
+  outfit=saved;setOutfit();
+ }
+}catch{}
+function setOutfit(){
+ const color=(scale,light)=>'rgb('+outfit.map(v=>Math.round(v*scale+light)).join(',')+')';
+ customOutfit={base:color(1,0),shadow:color(.67,0),shine:color(.68,81)};
+}
+function previewOutfit(){
+ const preview=el('look'),main=ctx;
+ const [x,y]=point(position,0),unit=Math.min(spacing*.81,h*.19),zoom=154/unit;
+ try{
+  ctx=preview.getContext('2d');ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,preview.width,preview.height);
+  ctx.translate(72,180);ctx.scale(zoom,zoom);ctx.translate(-x,-y+height*spacing);
+  runner();
+ }finally{ctx=main}
+}
+outfitChannels.forEach((key,i)=>{
+ const input=el('color'+key),output=el('value'+key);
+ input.value=outfit[i];output.textContent=outfit[i];
+ input.oninput=()=>{
+  outfit[i]=Number(input.value);output.textContent=outfit[i];setOutfit();
+  try{localStorage.setItem(outfitKey,JSON.stringify(outfit))}catch{}
+  drawScene(objects);previewOutfit();
+ };
+});
 function runner(){
  const [x,y]=point(position,0),u=Math.min(spacing*.81,h*.19);
  const pose=spin>0?Math.sin(Math.PI*(1-spin/grabDuration))**.75:0;
@@ -406,8 +492,8 @@ function runner(){
  if(skating)skatingArm(farArm,stridePhase,skatePitch);
  // Panelled windbreaker and diagonal messenger bag, viewed from behind.
  poly('#203544',[[-.184,-.70],[-.11,-.753],[.10,-.753],[.187,-.70],[.159,-.39],[.08,-.365],[-.145,-.38]]);
- poly('#ff8923',[[-.166,-.69],[-.10,-.73],[.10,-.73],[.164,-.69],[.144,-.41],[-.14,-.402]]);
- poly('#f34844',[[-.155,-.56],[.154,-.655],[.144,-.41],[-.14,-.402]]);
+ poly((customOutfit?.base||'#ff8923'),[[-.166,-.69],[-.10,-.73],[.10,-.73],[.164,-.69],[.144,-.41],[-.14,-.402]]);
+ poly((customOutfit?.shadow||'#f34844'),[[-.155,-.56],[.154,-.655],[.144,-.41],[-.14,-.402]]);
  limb([[-.149,-.548],[.152,-.644]],.019,'#ffe7ad');
  limb([[-.106,-.72],[.115,-.43]],.043,'#193c4a');
  ctx.save();ctx.translate(.022,-.536);ctx.rotate(-.22);
@@ -425,7 +511,7 @@ function runner(){
    -.42+(reach?grabbedBoot[1]+.42:-.29)*pose];
   if(grinding){hand[0]=side*.48-bodyLean*.25;hand[1]=-.63+side*bodyLean}
   const elbow=[side*(.24+.06*pose),-.53-(reach?0:.16)*pose];
-  limb([shoulder,elbow],.078,'#f7851e');limb([elbow,hand],.052,'#ad694d');
+  limb([shoulder,elbow],.078,(customOutfit?.base||'#f7851e'));limb([elbow,hand],.052,'#ad694d');
   oval(...elbow,.043,.039,'#263d50');oval(...hand,.039,.043,'#25384a');
  }
  // The helmet recedes as the skater leans down the avenue.
@@ -434,8 +520,8 @@ function runner(){
  oval(0,-.80,.121,.105,'#9d6046');
  for(const side of [-1,1])oval(side*.136,-.822,.026,.041,'#b97652');
  oval(0,-.883,.159,.133,'#342d39');
- oval(0,-.934,.172,.143,'#223847');oval(-.002,-.94,.164,.133,'#f64656');
- poly('#f9906b',[[-.143,-.976],[-.104,-1.033],[-.051,-1.055],[-.078,-1.005]]);
+ oval(0,-.934,.172,.143,'#223847');oval(-.002,-.94,.164,.133,(customOutfit?.base||'#f64656'));
+ poly((customOutfit?.shine||'#f9906b'),[[-.143,-.976],[-.104,-1.033],[-.051,-1.055],[-.078,-1.005]]);
  poly('#ffe3a1',[[-.028,-1.070],[.004,-1.071],[.052,-.828],[.022,-.818]]);
  for(const side of [-1,1]){
   limb([[side*.088,-1.014],[side*.113,-.973]],.016,'#653e46');
@@ -596,7 +682,7 @@ function syncMusic(){
 el('sound').onclick=()=>{muted=!muted;if(muted)endMusicPreview();syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
 function start(){ringAxisAngle=0;embers=[];contactFlash=sparkCarry=0;lateralBus=null;stridePhase=skatePitch=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){endMusicPreview();el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
-function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
+function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;if(!dead)previewOutfit();
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
  panel.querySelector('h1').textContent=dead?'FIM DE LINHA':'PAUSA';el('info').textContent=Math.floor(distance)+' m · '+rings+' argolas · Recorde '+best+' m';el('play').textContent=dead?'Correr de novo':'Continuar';el('play').focus()}
 el('play').onclick=()=>mode==='paused'?resume():start();el('pause').onclick=()=>stop(false);
@@ -799,6 +885,8 @@ function frame(now){if(mode==='run')tick(Math.min(.04,(now-last)/1000));last=now
  requestAnimationFrame(frame)}
 function drawScene(items){scenery();
  if(nightLight>0){ctx.save();ctx.globalAlpha=nightLight*.54;rect(0,horizon,w,h-horizon,'#091431');ctx.restore()}
+ streetLights();
+ for(const item of items)if(item.kind==='bus')busLights(item);
  items.concat(droppedRings).sort((a,b)=>(b.z-(b.roofOffset||0))-(a.z-(a.roofOffset||0))).forEach(obstacle);runner();drawSparks()}
 async function loadGame(){
  const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
