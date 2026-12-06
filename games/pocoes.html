@@ -115,7 +115,44 @@ function readGame() {
   if (!Number.isInteger(data.level) || !LEVELS[data.level] || !validBoard(data.state, data.level)) return null;
   return data;
 }
-function save(){if (!session.started) return; try{localStorage.setItem(STORAGE,JSON.stringify({level,best,sound,soundVersion:2,symbols,state,history,moves}))}catch{}}
+// Only the session that loaded the current checkpoint may replace it.
+let lastCheckpoint = null;
+let saveWarning = '';
+function warnSave(message) {
+ if (saveWarning === message) return;
+ saveWarning = message;
+ let notice = $('saveNotice');
+ if (!notice) {
+   notice = document.createElement('p');
+   notice.id = 'saveNotice';
+   notice.setAttribute('role','status');
+   $('board').closest('section').append(notice);
+ }
+ notice.textContent = message;
+}
+function save(){
+ if (!session.started) return;
+ try {
+   if (localStorage.getItem(STORAGE) !== lastCheckpoint) {
+     warnSave('Outra aba alterou a partida salva. Reabra o jogo para continuar desse ponto.');
+     return;
+   }
+   const checkpoint = {level,best,sound,soundVersion:2,symbols,state,history,moves};
+   let serialized = JSON.stringify(checkpoint);
+   if (serialized === lastCheckpoint) return;
+   try { localStorage.setItem(STORAGE,serialized); }
+   catch (error) {
+     if (error.name !== 'QuotaExceededError' || !history.length) throw error;
+     serialized = JSON.stringify({...checkpoint,history:[]});
+     localStorage.setItem(STORAGE,serialized);
+   }
+   lastCheckpoint = serialized;
+   if ($('saveNotice')) $('saveNotice').remove();
+   saveWarning = '';
+ } catch {
+   warnSave('O navegador não conseguiu salvar a partida neste aparelho.');
+ }
+}
 function moveCount(s,i,j){if(i===j||i<0||j<0||!s[i]||!s[j])return 0;const a=s[i],b=s[j];if(!a.length||b.length===CAP||b.length&&topColor(a)!==topColor(b))return 0;let n=1;while(n<a.length&&a[a.length-1-n]===topColor(a))n++;return Math.min(n,CAP-b.length)}
 function apply(s,i,j){const n=moveCount(s,i,j);if(!n)return null;const b=s.slice();b[i]=s[i].slice(0,-n);b[j]=s[j].concat(s[i].slice(-n));return b}
 function setMessage(t,cls=''){ $('message').textContent=t;$('message').className='message'+(cls?' '+cls:'') }
@@ -251,6 +288,7 @@ window.alquimiaGame = {
   hasSave: () => !!readGame(),
   activateAudio() { const ctx = ensureAudio(); prepareNoise(); ctx?.resume().catch(() => {}); },
   start(fresh) {
+    try { lastCheckpoint = localStorage.getItem(STORAGE); } catch { lastCheckpoint = null; }
     if (fresh) session.reset();
     else {
       const data = readGame();
