@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "destination": "https://hits.sh/:path*",
+      "source": "/contador/:path*"
+    }
+  ]
+}

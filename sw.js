@@ -1,0 +1,41 @@
+const prefix='alquimia-portal:'+self.registration.scope;
+const version=prefix+'v7';
+const gamePath=/\/games\/(pocoes|tile-fruit|memoria|farmacia-idle|beleza-idle|fazenda-idle)\.html$/;
+const art=['hero','pocoes','tile-fruit','memoria','farmacia-idle','beleza-idle','fazenda-idle'];
+const essential=['index.html','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','css/portal.css','css/game.css','js/catalog.js','js/portal.js','js/game.js','js/puzzle-support.js',...art.map(id=>'assets/art/'+id+'.svg')];
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(version);
+ const previous=(await caches.keys()).filter(key=>key.startsWith(prefix)&&key!==version);
+ const visited=new Set();
+ for(const key of previous)for(const req of await (await caches.open(key)).keys())if(gamePath.test(new URL(req.url).pathname))visited.add(req.url);
+ await cache.addAll([...essential,...visited].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
+ await self.clients.claim();
+})()));
+// A direct first visit can precede control by the worker.
+self.addEventListener('message',event=>{
+ const url=event.source?.url && new URL(event.source.url);
+ if(event.data==='cache-current-game'&&url?.origin===self.location.origin&&gamePath.test(url.pathname)){
+   event.waitUntil((async()=>{const cache=await caches.open(version);if(!await cache.match(url.href,{ignoreSearch:true}))await cache.add(url.origin+url.pathname)})());
+ }
+});
+self.addEventListener('fetch',event=>{
+ const req=event.request,url=new URL(req.url);
+ if(req.method!=='GET'||url.origin!==self.location.origin)return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(version);
+  const key=url.pathname.endsWith('/')?new URL('index.html',url).href:url.origin+url.pathname;
+  const cached=await cache.match(key);if(cached)return cached;
+  try{
+   const response=await fetch(req);
+   if(response.ok&&gamePath.test(url.pathname))await cache.put(key,response.clone());
+   return response;
+  }catch{
+   if(req.mode==='navigate')return new Response('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Jogo indisponível offline</title><main><h1>Este jogo precisa de conexão na primeira visita.</h1><p>Depois de aberto online, ele ficará disponível neste aparelho.</p><a href="../index.html">Voltar ao catálogo</a></main></html>',{headers:{'Content-Type':'text/html;charset=utf-8'}});
+   return Response.error();
+  }
+ })());
+});
+

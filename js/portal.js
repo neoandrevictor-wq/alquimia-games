@@ -1,0 +1,47 @@
+const icon=(path)=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24">'+path+'</svg>';
+const chatIcon=icon('<path d="M20.7 11.6a8.7 8.7 0 0 1-12.9 7.7L3 20.6l1.3-4.7a8.7 8.7 0 1 1 16.4-4.3Z"/><path d="M8.2 7.4c-.8.4-.7 2.1-.1 3.2 1 2 3.6 4.6 6 5 .9.2 2-.4 2.2-1.5l-2.4-1.4-.9 1c-1.5-.8-2.6-1.8-3.3-3.2l.8-.9-1.1-2.2Z"/>');
+const playIcon=icon('<path fill="currentColor" stroke="none" d="m8 5 11 7-11 7z"/>');
+const share=document.querySelector('#share');share.href=whatsapp('./','o portal');share.insertAdjacentHTML('afterbegin',chatIcon);
+function saved(game) {
+  return game.keys.some(key => {
+    try {
+      const data = JSON.parse(localStorage.getItem(key));
+      if (!data) return false;
+      if (game.id === 'pocoes') return Array.isArray(data.state) && data.state.length > 0;
+      if (game.id === 'tile-fruit') return Array.isArray(data.history);
+      if (game.id === 'memoria') return Array.isArray(data.game?.deck) && data.game.deck.length > 0;
+      return data.branches?.length > 0 || data.farms?.length > 0 ||
+        (Array.isArray(data.stocks) && typeof data.cash === 'number');
+    } catch {
+      return false;
+    }
+  });
+}
+function render(filter){
+  const games=catalog.filter(g=>filter===0||g.group===filter-1);
+  document.querySelector('#total').textContent=games.length+' jogos';
+  document.querySelector('#games').innerHTML=games.map(g=>{
+    const url='games/'+g.id+'.html';
+    return `<article><a href="${url}" tabindex="-1" aria-hidden="true"><img loading="lazy" class="art" alt="" src="assets/art/${g.id}.svg"></a><div class="details"><div class="meta"><span>${categories[g.group]}</span><span>v${g.version}</span></div><h3>${g.name}</h3><p>${g.description}</p>${saved(g)?'<span class="saved">Progresso salvo</span>':''}<div class="card-actions"><a class="play" href="${url}" aria-label="Jogar ${g.name}">${playIcon} Jogar</a><a class="share-icon" target="_blank" rel="noopener" href="${whatsapp(url,g.name)}" aria-label="Compartilhar ${g.name} pelo WhatsApp">${chatIcon}</a></div></div></article>`;
+  }).join('');
+}
+const filters=[...document.querySelectorAll('.filters button')];
+filters.forEach((btn,i)=>btn.onclick=()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render(i)});
+window.addEventListener('pageshow',()=>render(filters.findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+showCounter(document.querySelector('.counter'));
+
+let installEvent;
+const install = document.querySelector('#install');
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installEvent = event;
+  install.hidden = false;
+});
+install.onclick = async () => {
+  if (!installEvent) return;
+  const event = installEvent;
+  install.hidden = true;
+  installEvent = null;
+  await event.prompt();
+};
+window.addEventListener('appinstalled', () => { install.hidden = true; installEvent = null; });

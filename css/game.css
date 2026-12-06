@@ -1,0 +1,26 @@
+#ag-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(430px,calc(100% - 24px));height:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:1px solid #cdba87;border-radius:19px;background:#fffbed;color:#163f33;box-shadow:0 16px 90px #091f2aac;font:normal var(--ag-font,100%)/1.45 "Segoe UI",sans-serif;text-align:center;z-index:2147483646}
+#ag-dialog:not([open]){display:none}#ag-dialog::backdrop{background:#092a23df}#ag-dialog .ag-art{height:85px;background-size:cover;background-position:center}#ag-dialog .ag-inner{padding:18px 24px 22px}#ag-dialog .ag-brand{display:flex;align-items:center;justify-content:center;gap:7px;font:600 1.05em Georgia,serif;color:#456348}#ag-dialog .ag-brand img{width:32px;height:32px}#ag-dialog h2{color:inherit;font:bold 2em/1.12 Georgia,serif;margin:12px 0 4px}#ag-dialog p{color:inherit;font:inherit;margin:8px 0}#ag-dialog .ag-version{font-size:.9em;color:#526657}#ag-dialog .ag-buttons{display:grid;gap:8px;margin:16px auto 10px}
+#ag-dialog button,#ag-toggle{font:600 1em/1.25 "Segoe UI",sans-serif;border-radius:9px;min-height:44px;padding:9px 13px;border:1px solid #9cafa1;cursor:pointer;color:#183f33;background:#f7f6e8;touch-action:manipulation;width:auto;height:auto}
+#ag-dialog .ag-main,#ag-toggle{color:white;background:#1c503f}#ag-dialog button:disabled{color:#616b62;background:#e5e7dd;cursor:default}#ag-dialog a{color:#19533e;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}#ag-dialog label{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;min-height:44px;font:inherit;color:inherit}#ag-dialog input[type=range]{width:46%;accent-color:#226244}#ag-dialog input[type=checkbox]{width:22px;height:22px}#ag-dialog select{font:inherit;padding:4px;color:#173c31;background:white}#ag-dialog .ag-counter{display:block;font-size:.875em}#ag-dialog output{background:#14251b;color:#8af28f;font-family:monospace;padding:3px 6px}#ag-toggle{position:fixed;right:10px;bottom:10px;z-index:999}#ag-toggle[hidden]{display:none}
+html.ag-paused *,html.ag-reduce *{animation-play-state:paused!important}html.ag-reduce *,html.ag-reduce *::before,html.ag-reduce *::after{transition-duration:0s!important}html.ag-contrast #ag-dialog{color:#000;background:#fff}html.ag-contrast body> :not(#ag-dialog){filter:contrast(1.25)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:0s!important}}#ag-dialog :focus-visible,#ag-toggle:focus-visible{outline:3px solid #bc7b0f;outline-offset:2px}
+
+html:has(#ag-dialog[open]),html:has(#ag-dialog[open]) body,#ag-dialog{touch-action:pan-y}
+#ag-dialog output{background:#080e0a;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#ag-dialog{background:#17231e;color:#e6e6d8;border-color:#405147;color-scheme:dark}
+#ag-dialog .ag-brand,#ag-dialog .ag-version{color:#b1c3b7}
+#ag-dialog button,#ag-dialog select{background:#213229;color:#e6e6d8;border-color:#688773}
+#ag-dialog .ag-main{background:#285c48;color:#ecf2e9}
+#ag-dialog button:disabled{background:#243129;color:#a8b5ab;border-color:#49594e}
+#ag-dialog a{color:#bde6ca}
+html.ag-contrast #ag-dialog{background:#080e0a;color:#fff}
+html.ag-contrast #ag-dialog :is(button,select,a,label,.ag-version,.ag-brand){color:#fff}
+
+/* Superfícies de leitura do HUD e dos diálogos internos. */
+body :is(.panel,.dialog,.modal,.cashbox,.balance,.goal,.hint,.stat,.upgrade,.branch-card,.branch,.expansion,.expand,.item,.advmetric,.advform,.contractcard,.stockrow,.sceneinfo,.offline,.instruction,.win,.v2notice,.branch-tag,.dock button,.tools button,.paging button,.network-paging button,.v2tabs button,.secondary,.close,.iconbtn,.uicon,.helpstep strong,.buy.locked,.buy.done,.action.done) {
+  background: #17231e !important;
+  color: #e6e6d8 !important;
+  border-color: #52665a !important;
+  box-shadow: 0 3px 12px #0004;
+}
+body :is(.panel,.dialog,.modal,.cashbox,.balance,.goal,.hint,.stat,.upgrade,.branch-card,.branch,.expansion,.expand,.item,.advmetric,.advform,.contractcard,.stockrow,.sceneinfo,.offline,.instruction,.win,.v2notice,.branch-tag,.dock button,.tools button,.paging button,.network-paging button,.v2tabs button,.secondary,.close,.iconbtn,.uicon,.helpstep strong,.buy.locked,.buy.done,.action.done) :is(h1,h2,h3,h4,p,small,label,.goal-title,.goal-text,.goal-head,.eyebrow,.sub,.version,.small-label,.helpstep span) { color: #c7d2c9 !important; }
+body :is(.branch.current,.branch-card.current,.v2tabs .selected,.tools button[aria-pressed=true],.instruction.success) { border-color: #9edbb4 !important; }

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#41264e"><title>Beleza Idle — Fábrica de cosméticos</title>
+<style>
+:root{--ink:#3e294b;--muted:#6c5677;--mint:#e6a3da;--green:#894a9c;--paper:#fff8fc;--gold:#ffd77b;--shadow:0 7px 0 #422a5020,0 13px 28px #143b3520;--safe:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#e8d7e9;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none;touch-action:none}button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #f4ac42;outline-offset:3px}button:active{transform:translateY(2px)}button[disabled]{opacity:.5;cursor:default}#app{height:100%;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff0f5,#cfb9dd)}#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#gameUI{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;padding:clamp(8px,1.8vw,18px);padding-bottom:calc(10px + var(--safe));gap:8px}#gameUI button,#gameUI .interactive{pointer-events:auto}.hidden{display:none!important}.topbar{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.brand{display:flex;gap:9px;align-items:center;font-weight:900;letter-spacing:-.04em;font-size:calc(19px * var(--idle-type-scale, 1));line-height:1}.brand .cross{width:35px;height:35px;background:#9b59ad;border:2px solid #fafff8;border-radius:11px;color:white;display:grid;place-items:center;font-size:calc(29px * var(--idle-type-scale, 1));box-shadow:0 3px 0 #754087}.brand small{display:block;font-size:calc(9px * var(--idle-type-scale, 1));letter-spacing:.14em;color:#765785;margin-top:5px;font-weight:800}.cashbox{display:flex;align-items:center;gap:9px;background:#fffef6;border:2px solid #fff;padding:7px 13px;border-radius:15px;box-shadow:var(--shadow);min-width:108px}.coin{display:grid;place-items:center;width:30px;height:30px;flex:none;background:linear-gradient(#ffe495,#ffbc49);border:2px solid #dfa23c;border-radius:50%;font-weight:1000;color:#94571a;box-shadow:inset 0 0 0 2px #ffeaa1}.cashbox small{display:block;font-size:calc(9px * var(--idle-type-scale, 1));font-weight:850;letter-spacing:.13em;color:#789081}.cashbox b{font-size:clamp(18px,3vw,25px);font-weight:950;line-height:1.05;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.topactions{display:flex;gap:6px}.iconbtn{display:grid;place-items:center;width:43px;height:43px;border:2px solid white;border-radius:13px;background:#f7fffa;box-shadow:0 4px 0 #cab5d2;font-size:calc(20px * var(--idle-type-scale, 1));font-weight:900}.goal{align-self:flex-start;background:#fcfff9ef;box-shadow:var(--shadow);border:1.5px solid white;border-radius:15px;padding:10px 13px;max-width:260px;width:fit-content}.goal-head{font-size:calc(9px * var(--idle-type-scale, 1));letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#6b8c7f;display:flex;justify-content:space-between;gap:12px;align-items:center}.goal-title{font-weight:850;font-size:calc(14px * var(--idle-type-scale, 1));margin:4px 0}.goal-text{color:#58786c;font-size:calc(11px * var(--idle-type-scale, 1));line-height:1.3}.progress{height:6px;background:#e2eee4;border-radius:99px;margin-top:7px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ac69c1,#f1b5df);border-radius:99px;transition:width .2s}.bottom{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.dock{display:flex;gap:7px;align-items:stretch;justify-content:center;flex:1;max-width:580px;margin:0 auto}.dock button{min-width:0;flex:1;display:flex;align-items:center;justify-content:center;gap:6px;flex-direction:column;background:#f9fff9;border:2px solid #fff;border-radius:15px;padding:7px 5px 6px;box-shadow:0 4px 0 #c7afcf,0 8px 18px #3e294b19;font-size:calc(11px * var(--idle-type-scale, 1));font-weight:850;white-space:nowrap}.dock button strong{font-size:calc(22px * var(--idle-type-scale, 1));line-height:1}.dock .special{background:#75448c;color:#fff;border-color:#c79ad4;box-shadow:0 4px 0 #57316b}.dock .sub{font-size:calc(9px * var(--idle-type-scale, 1));font-weight:750;color:#628174}.dock .special .sub{color:#f6ddfa}.dock .hasmoney{background:#fff1be;border-color:#fff9dd;box-shadow:0 4px 0 #cfaa60}.joystick{width:100px;height:100px;flex:none;border-radius:50%;border:2px solid #f8fff9a8;background:#88569a33;box-shadow:inset 0 0 0 8px #ecfff52e;position:relative;pointer-events:auto;touch-action:none;display:grid;place-items:center}.joyknob{width:45px;height:45px;border-radius:50%;background:linear-gradient(#f9fff6,#b9dacb);border:2px solid #f9fff6;box-shadow:0 4px 10px #1f52434a;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}.joyhint{font-size:calc(9px * var(--idle-type-scale, 1));letter-spacing:.13em;color:#6b487c;font-weight:900;position:absolute;top:-17px;left:0;right:0;text-align:center}.carryHUD{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);background:#422a50e8;color:white;border:1px solid #ffffff33;border-radius:99px;padding:6px 13px;font-size:calc(11px * var(--idle-type-scale, 1));font-weight:800;white-space:nowrap}.hint{position:absolute;bottom:174px;left:50%;transform:translateX(-50%);padding:7px 13px;border-radius:99px;background:#fffdf5eb;font-size:calc(11px * var(--idle-type-scale, 1));font-weight:800;box-shadow:0 3px 15px #164f3f25;white-space:nowrap;max-width:93vw;text-overflow:ellipsis;overflow:hidden}.toast{position:absolute;top:22%;left:50%;transform:translate(-50%,-8px);opacity:0;transition:.18s;pointer-events:none;background:#422a50ee;color:white;border:1px solid #ffffff50;box-shadow:0 8px 24px #3e294b33;padding:11px 18px;border-radius:16px;font-weight:750;font-size:calc(13px * var(--idle-type-scale, 1));z-index:15;text-align:center;max-width:86vw}.toast.show{transform:translate(-50%,0);opacity:1}.overlay{position:absolute;inset:0;display:grid;place-items:center;z-index:20;padding:18px;background:#113c356b;backdrop-filter:blur(5px);overflow:auto;touch-action:pan-y}.panel{width:min(480px,100%);max-height:100%;overflow:auto;background:#fafff8;border:3px solid #fff;box-shadow:0 9px 0 #163e3644,0 24px 60px #153e3555;border-radius:25px;padding:22px;touch-action:pan-y}.panel h2{margin:0;font-size:calc(25px * var(--idle-type-scale, 1));letter-spacing:-.05em}.panel p{color:#698378;font-size:calc(13px * var(--idle-type-scale, 1));line-height:1.5;margin:8px 0 15px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.close{border:0;background:#eee3f3;border-radius:11px;width:36px;height:36px;font-size:calc(22px * var(--idle-type-scale, 1));font-weight:700}.upgrade-list{display:grid;gap:9px}.upgrade{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:9px;background:#f4ebf5;border:1px solid #e7d5e9;border-radius:14px;padding:9px}.upgrade .uicon{background:#fff;border:1px solid #dceade;border-radius:12px;width:46px;height:46px;display:grid;place-items:center;font-size:calc(24px * var(--idle-type-scale, 1))}.upgrade h3{font-size:calc(13px * var(--idle-type-scale, 1));margin:0 0 3px;line-height:1.2}.upgrade small{display:block;color:#6a8475;font-size:calc(10px * var(--idle-type-scale, 1));line-height:1.3}.buy{border:0;border-radius:10px;background:#9253a8;color:white;font-size:calc(12px * var(--idle-type-scale, 1));font-weight:900;padding:10px 12px;box-shadow:0 3px 0 #68367d;white-space:nowrap}.buy.done{background:#d4e7d8;color:#62806b;box-shadow:none}.buy.locked{background:#dde6da;color:#718578;box-shadow:none}.primary{border:0;background:linear-gradient(#bc80ca,#8f4ba5);color:white;font-size:calc(18px * var(--idle-type-scale, 1));font-weight:900;border-radius:17px;padding:15px 24px;box-shadow:0 6px 0 #653575,0 10px 23px #14534333;width:100%}.secondary{border:1px solid #cce1d2;background:#f2e7f4;font-size:calc(14px * var(--idle-type-scale, 1));font-weight:800;border-radius:13px;padding:11px 16px;width:100%}.danger{color:#ae5046}.settingsbuttons{display:grid;gap:9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}.stat{background:#f4eaf4;border-radius:12px;padding:10px 5px;text-align:center}.stat b{display:block;font-size:calc(19px * var(--idle-type-scale, 1));letter-spacing:-.05em}.stat small{font-size:calc(10px * var(--idle-type-scale, 1));color:#6d8779}.start{position:absolute;inset:0;z-index:10;display:flex;align-items:center;padding:clamp(20px,5vw,72px);background:linear-gradient(90deg,#3f2452f5 0%,#59316bdf 32%,#70468660 62%,#70468608 100%);color:white}.start-content{width:min(410px,48%);display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-height:100%;overflow:auto;touch-action:pan-y;padding-bottom:8px}.start-tag{font-size:calc(10px * var(--idle-type-scale, 1));font-weight:850;letter-spacing:.19em;color:#f2c4ef;display:flex;align-items:center;gap:7px}.start-tag i{width:8px;height:8px;border-radius:50%;background:#f6d2ee;box-shadow:0 0 12px #f6d2ee}.logo-mark{width:60px;height:60px;display:grid;place-items:center;border:2px solid #efd1f2;border-radius:19px;background:linear-gradient(#c987c9,#9553a8);box-shadow:0 6px 0 #6e3c83;color:#fff;font-size:calc(53px * var(--idle-type-scale, 1));font-weight:850;line-height:1}.start h1{font-size:clamp(45px,7vw,94px);line-height:.88;margin:0;letter-spacing:-.08em;font-weight:950;text-shadow:0 4px 0 #123d35}.start h1 span{color:#ffc4e9}.start .subtitle{font-size:clamp(13px,1.7vw,18px);line-height:1.5;color:#f5dff4;margin:0;max-width:340px}.start .primary{background:linear-gradient(#ffe294,#ffc45c);color:#5c421d;box-shadow:0 6px 0 #c88830,0 14px 25px #0a362b55}.start .secondary{background:#ffffff12;color:#e9fff0;border:1px solid #ffffff38}.start-buttons{display:grid;gap:11px;width:min(310px,100%);margin-top:5px}.start-footer{font-size:calc(10px * var(--idle-type-scale, 1));color:#ddc4e7;letter-spacing:.04em}.start-badge{position:absolute;right:24px;top:24px;background:#fafff5eb;border-radius:12px;padding:10px 14px;color:#6c3c83;font-weight:850;font-size:calc(11px * var(--idle-type-scale, 1));box-shadow:0 6px 20px #244c3f25}.helpstep{display:flex;gap:12px;align-items:flex-start;margin:11px 0}.helpstep strong{font-size:calc(23px * var(--idle-type-scale, 1));background:#e5f3e8;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}.helpstep b{font-size:calc(13px * var(--idle-type-scale, 1))}.helpstep span{display:block;font-size:calc(12px * var(--idle-type-scale, 1));line-height:1.4;color:#688074;margin-top:2px}.offline{background:#e6f5e8;color:#2d825e;padding:13px;border-radius:14px;font-weight:850;margin:15px 0}.version{font-size:calc(10px * var(--idle-type-scale, 1));color:#88a195;margin-top:12px;text-align:center}
+@media(max-width:650px) and (orientation:portrait){.start{align-items:flex-end;justify-content:center;background:linear-gradient(0deg,#3f2452 0%,#57316bf7 38%,#57316b70 67%,#57316b10 100%);padding:23px 24px calc(27px + var(--safe))}.start-content{width:100%;gap:11px}.start h1{font-size:clamp(54px,15vw,84px)}.logo-mark{width:46px;height:46px;font-size:calc(40px * var(--idle-type-scale, 1));border-radius:14px}.start-buttons{width:100%}.start-badge{top:15px;right:13px}.topbar{gap:5px;align-items:center}.brand{font-size:calc(15px * var(--idle-type-scale, 1));gap:5px}.brand .cross{width:28px;height:28px;font-size:calc(24px * var(--idle-type-scale, 1));border-radius:8px}.brand small{font-size:calc(7px * var(--idle-type-scale, 1));letter-spacing:.1em;margin-top:3px}.cashbox{padding:6px 8px;min-width:85px;gap:5px}.coin{width:23px;height:23px}.cashbox b{font-size:calc(19px * var(--idle-type-scale, 1))}.iconbtn{width:36px;height:36px;font-size:calc(17px * var(--idle-type-scale, 1));border-radius:11px}.topactions{gap:4px}.goal{max-width:235px;padding:8px 11px}.goal-title{font-size:calc(13px * var(--idle-type-scale, 1))}.bottom{flex-direction:column;align-items:stretch;gap:10px}.joystick{width:83px;height:83px;margin-left:4px}.joyknob{width:39px;height:39px}.dock{width:100%;max-width:none;gap:5px}.dock button{font-size:calc(10px * var(--idle-type-scale, 1));padding:7px 3px}.dock button strong{font-size:calc(20px * var(--idle-type-scale, 1))}.dock .sub{font-size:calc(9px * var(--idle-type-scale, 1))}.carryHUD{bottom:100px;left:auto;right:10px;transform:none}.hint{bottom:194px}.panel{padding:17px}.start-footer{font-size:calc(10px * var(--idle-type-scale, 1))}}
+@media(max-height:480px) and (orientation:landscape){#gameUI{padding:7px 9px}.goal{padding:6px 10px;max-width:225px}.goal-title{font-size:calc(12px * var(--idle-type-scale, 1))}.goal-text{font-size:calc(10px * var(--idle-type-scale, 1))}.goal-head{font-size:calc(8px * var(--idle-type-scale, 1))}.brand{font-size:calc(16px * var(--idle-type-scale, 1))}.brand .cross{width:29px;height:29px;font-size:calc(25px * var(--idle-type-scale, 1))}.cashbox{padding:4px 9px}.cashbox b{font-size:calc(19px * var(--idle-type-scale, 1))}.iconbtn{width:35px;height:35px;font-size:calc(17px * var(--idle-type-scale, 1))}.joystick{width:76px;height:76px}.joyknob{width:35px;height:35px}.dock{max-width:405px;margin:0 0 0 auto}.dock button{padding:5px 4px;font-size:calc(10px * var(--idle-type-scale, 1));flex-direction:row;gap:5px}.dock button strong{font-size:calc(18px * var(--idle-type-scale, 1))}.dock button .sub{display:none}.carryHUD{bottom:54px}.hint{bottom:86px;font-size:calc(10px * var(--idle-type-scale, 1))}.start{padding:18px 4vw}.toast{top:15%;font-size:calc(11px * var(--idle-type-scale, 1));padding:7px 11px}.start-content{gap:8px;width:44%}.start h1{font-size:clamp(40px,9vh,65px)}.logo-mark{width:40px;height:40px;font-size:calc(33px * var(--idle-type-scale, 1));border-radius:12px}.start .subtitle{font-size:calc(12px * var(--idle-type-scale, 1))}.start .primary{padding:10px;font-size:calc(16px * var(--idle-type-scale, 1))}.start .secondary{padding:7px;font-size:calc(12px * var(--idle-type-scale, 1))}.start-buttons{gap:8px;margin-top:0}.start-footer{font-size:calc(9px * var(--idle-type-scale, 1))}.panel{padding:15px}.overlay{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body:not(.zoom-original) .brand{font-size:calc(22px * var(--idle-type-scale, 1));letter-spacing:-.025em;line-height:1.1}
+body:not(.zoom-original) .brand small{font-size:calc(12px * var(--idle-type-scale, 1));letter-spacing:.04em;color:#31594d}
+body:not(.zoom-original) .cashbox{padding:8px 14px;min-width:120px}
+body:not(.zoom-original) .cashbox small{font-size:calc(13px * var(--idle-type-scale, 1));letter-spacing:.04em;color:#385c4e}
+body:not(.zoom-original) .cashbox b{font-size:calc(30px * var(--idle-type-scale, 1));line-height:1.05}
+body:not(.zoom-original) .coin{font-size:calc(20px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .iconbtn{width:48px;height:48px;font-size:calc(25px * var(--idle-type-scale, 1));border-radius:12px;flex:none}
+body:not(.zoom-original) .goal{max-width:330px;padding:11px 15px}
+body:not(.zoom-original) .goal-head{font-size:calc(14px * var(--idle-type-scale, 1));letter-spacing:.06em;color:#365c4d}
+body:not(.zoom-original) .goal-title{font-size:calc(20px * var(--idle-type-scale, 1));line-height:1.2;margin:5px 0}
+body:not(.zoom-original) .goal-text{font-size:calc(17px * var(--idle-type-scale, 1));line-height:1.3;color:#284d41}
+body:not(.zoom-original) .progress{height:8px}
+body:not(.zoom-original) .dock{max-width:760px;gap:8px}
+body:not(.zoom-original) .dock button{min-height:64px;padding:9px 6px;font-size:calc(17px * var(--idle-type-scale, 1));gap:4px;line-height:1.2;white-space:normal;font-weight:850}
+body:not(.zoom-original) .dock button strong{font-size:calc(27px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .dock .sub{font-size:calc(15px * var(--idle-type-scale, 1));color:#355c4d;line-height:1.15}
+body:not(.zoom-original) .dock .special .sub{color:#e1fff0}
+body:not(.zoom-original) .joyhint{font-size:calc(14px * var(--idle-type-scale, 1));letter-spacing:.06em;color:#285649;top:-23px}
+body:not(.zoom-original) .joystick{width:100px;height:100px}
+body:not(.zoom-original) .joyknob{width:48px;height:48px}
+body:not(.zoom-original) .bottom{position:relative}
+body:not(.zoom-original) .status-area{display:contents}
+body:not(.zoom-original) .status-text{display:contents}
+body:not(.zoom-original) .carryHUD{position:fixed;font-size:calc(17px * var(--idle-type-scale, 1));bottom:120px;padding:8px 13px;line-height:1.3}
+body:not(.zoom-original) .hint{position:fixed;font-size:calc(17px * var(--idle-type-scale, 1));bottom:175px;padding:9px 13px;line-height:1.35;white-space:normal;text-align:center;width:max-content;max-width:80vw;color:#3e294b}
+body:not(.zoom-original) .toast{font-size:calc(18px * var(--idle-type-scale, 1));line-height:1.35;padding:12px 18px;top:26%;width:max-content;max-width:92vw}
+body:not(.zoom-original) .panel{width:min(560px,100%);padding:22px;scrollbar-gutter:stable;overflow-wrap:anywhere}
+body:not(.zoom-original) .panel h2{font-size:calc(28px * var(--idle-type-scale, 1));line-height:1.15;letter-spacing:-.025em}
+body:not(.zoom-original) .panel p{font-size:calc(18px * var(--idle-type-scale, 1));line-height:1.45;color:#35574b}
+body:not(.zoom-original) .close{width:48px;height:48px;flex:none;font-size:calc(30px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .panelhead{align-items:flex-start}
+body:not(.zoom-original) .upgrade-list{gap:12px}
+body:not(.zoom-original) .upgrade{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px}
+body:not(.zoom-original) .upgrade .uicon{width:44px;height:44px;font-size:calc(24px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .upgrade h3{font-size:calc(19px * var(--idle-type-scale, 1));line-height:1.25}
+body:not(.zoom-original) .upgrade small{font-size:calc(16px * var(--idle-type-scale, 1));line-height:1.35;color:#36584b}
+body:not(.zoom-original) .buy{min-height:48px;min-width:60px;font-size:calc(18px * var(--idle-type-scale, 1));padding:10px 12px;background:#167457}
+body:not(.zoom-original) .buy.done,body:not(.zoom-original) .buy.locked{color:#38594a}
+body:not(.zoom-original) .primary,body:not(.zoom-original) .secondary{min-height:54px;line-height:1.25;font-size:calc(20px * var(--idle-type-scale, 1));padding:14px 18px}
+body:not(.zoom-original) .primary{background:linear-gradient(#198969,#12664f)}
+body:not(.zoom-original) .secondary{font-size:calc(18px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .settingsbuttons{gap:12px}
+body:not(.zoom-original) .stat{padding:12px 5px;min-width:0;overflow-wrap:anywhere}
+body:not(.zoom-original) .stat b{font-size:calc(24px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .stat small{font-size:calc(15px * var(--idle-type-scale, 1));color:#36594b}
+body:not(.zoom-original) .helpstep{margin:17px 0}
+body:not(.zoom-original) .helpstep strong{width:44px;height:44px}
+body:not(.zoom-original) .helpstep b{font-size:calc(20px * var(--idle-type-scale, 1));line-height:1.25}
+body:not(.zoom-original) .helpstep span{font-size:calc(18px * var(--idle-type-scale, 1));line-height:1.45;color:#35574b}
+body:not(.zoom-original) .offline{font-size:calc(18px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .version{font-size:calc(15px * var(--idle-type-scale, 1));color:#36594b}
+body:not(.zoom-original) .danger{color:#8c3028}
+body:not(.zoom-original) .start-content{gap:14px}
+body:not(.zoom-original) .start-tag{font-size:calc(15px * var(--idle-type-scale, 1));letter-spacing:.1em}
+body:not(.zoom-original) .start .subtitle{font-size:calc(20px * var(--idle-type-scale, 1));line-height:1.45;max-width:390px;color:#f2fff7}
+body:not(.zoom-original) .start .secondary{font-size:calc(19px * var(--idle-type-scale, 1));background:#ffffff20}
+body:not(.zoom-original) .start-footer{font-size:calc(15px * var(--idle-type-scale, 1));color:#e3f8ee;line-height:1.4}
+body:not(.zoom-original) .start-badge{font-size:calc(15px * var(--idle-type-scale, 1));letter-spacing:0}
+body:not(.zoom-original) .start-buttons{width:min(380px,100%)}
+@media(max-width:650px) and (orientation:portrait){body:not(.zoom-original) #gameUI{padding:8px;gap:8px;padding-bottom:calc(10px + var(--safe))}
+body:not(.zoom-original) .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;align-items:center}
+body:not(.zoom-original) .brand{font-size:calc(18px * var(--idle-type-scale, 1));gap:5px;line-height:1.1}
+body:not(.zoom-original) .brand .cross{width:28px;height:28px;font-size:calc(24px * var(--idle-type-scale, 1));flex:none}
+body:not(.zoom-original) .brand small{display:none}
+body:not(.zoom-original) .cashbox{min-width:72px;padding:6px 9px;gap:5px}
+body:not(.zoom-original) .cashbox .coin{width:24px;height:24px;font-size:calc(17px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .cashbox small{font-size:calc(12px * var(--idle-type-scale, 1));letter-spacing:0}
+body:not(.zoom-original) .cashbox b{font-size:calc(25px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .topactions{gap:4px}
+body:not(.zoom-original) .iconbtn{width:44px;height:46px;font-size:calc(23px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .goal{max-width:100%;padding:9px 12px}
+body:not(.zoom-original) .goal-head{font-size:calc(13px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .goal-title{font-size:calc(19px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .goal-text{font-size:calc(17px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .bottom{flex-direction:column;gap:6px}
+body:not(.zoom-original) .status-area{display:flex;align-items:center;gap:12px;min-height:85px;pointer-events:none}
+body:not(.zoom-original) .status-text{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px;align-items:flex-end}
+body:not(.zoom-original) .joystick{width:80px;height:80px;margin:0 0 0 4px}
+body:not(.zoom-original) .joyknob{width:42px;height:42px}
+body:not(.zoom-original) .joyhint{font-size:calc(13px * var(--idle-type-scale, 1));top:-20px}
+body:not(.zoom-original) .carryHUD,body:not(.zoom-original) .hint{position:static;transform:none;max-width:100%;font-size:calc(16px * var(--idle-type-scale, 1));white-space:normal;line-height:1.3;width:fit-content;overflow:visible;padding:7px 10px}
+body:not(.zoom-original) .hint{font-weight:750;text-align:right}
+body:not(.zoom-original) .dock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:none}
+body:not(.zoom-original) .dock button{grid-column:span 2;min-height:58px;font-size:calc(16px * var(--idle-type-scale, 1));padding:6px 4px;gap:2px;flex-direction:row;flex-wrap:wrap;align-content:center;column-gap:4px}
+body:not(.zoom-original) .dock button:nth-child(n/**/+4){grid-column:span 3}
+body:not(.zoom-original) .dock button strong{font-size:calc(23px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .dock button .sub{flex-basis:100%;font-size:calc(14px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .dock button span:not(.sub){white-space:nowrap}
+body:not(.zoom-original) .start{padding:18px 20px calc(20px + var(--safe));background:linear-gradient(0deg,#3f2452 0%,#57316bfc 46%,#57316b70 75%,#57316b10 100%)}
+body:not(.zoom-original) .start-content{gap:10px}
+body:not(.zoom-original) .start-badge{font-size:calc(13px * var(--idle-type-scale, 1));top:10px;right:10px;padding:8px 10px}
+body:not(.zoom-original) .start .subtitle{font-size:calc(19px * var(--idle-type-scale, 1));line-height:1.4}
+body:not(.zoom-original) .start-buttons{width:100%;gap:9px}
+body:not(.zoom-original) .start-footer{font-size:calc(14px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .start h1{font-size:clamp(48px,14vw,77px)}
+body:not(.zoom-original) .panel{padding:15px}
+body:not(.zoom-original) .panel h2{font-size:calc(25px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .overlay{padding:10px}
+body:not(.zoom-original) .upgrade{grid-template-columns:36px minmax(0,1fr);gap:7px 10px;padding:11px}
+body:not(.zoom-original) .upgrade .uicon{width:36px;height:36px;font-size:calc(20px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .upgrade .buy{grid-column:2;justify-self:start;min-width:100px}
+body:not(.zoom-original) .stat b{font-size:calc(22px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .stat small{font-size:calc(14px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .helpstep{gap:9px}}
+@media(max-width:375px) and (orientation:portrait){body:not(.zoom-original) .brand .cross{display:none}
+body:not(.zoom-original) .brand{font-size:calc(17px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .cashbox{padding:5px 7px}
+body:not(.zoom-original) .cashbox .coin{display:none}
+body:not(.zoom-original) .iconbtn{width:44px}
+body:not(.zoom-original) .dock button{font-size:calc(15px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .dock button strong{font-size:calc(20px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .goal-text{font-size:calc(16px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .start .subtitle{font-size:calc(18px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .start-footer{font-size:calc(13px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .status-area{min-height:77px}
+body:not(.zoom-original) .joystick{width:72px;height:72px}
+body:not(.zoom-original) .carryHUD,body:not(.zoom-original) .hint{font-size:calc(15px * var(--idle-type-scale, 1))}}
+@media(max-height:480px) and (orientation:landscape){body:not(.zoom-original) #gameUI{padding:7px 9px;gap:5px}
+body:not(.zoom-original) .brand{font-size:calc(20px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .brand small{display:none}
+body:not(.zoom-original) .brand .cross{width:34px;height:34px;font-size:calc(27px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .topbar{align-items:center}
+body:not(.zoom-original) .cashbox{padding:5px 10px;min-width:95px}
+body:not(.zoom-original) .cashbox small{font-size:calc(12px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .cashbox b{font-size:calc(26px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .iconbtn{width:46px;height:46px;font-size:calc(23px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .goal{max-width:225px;padding:8px 10px}
+body:not(.zoom-original) .goal-title{font-size:calc(18px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .goal-head{font-size:calc(12px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .goal-text{font-size:calc(16px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .bottom{gap:9px}
+body:not(.zoom-original) .joystick{width:80px;height:80px}
+body:not(.zoom-original) .joyknob{width:42px;height:42px}
+body:not(.zoom-original) .joyhint{font-size:calc(13px * var(--idle-type-scale, 1));top:-18px}
+body:not(.zoom-original) .dock{max-width:calc(100% - 94px);gap:5px}
+body:not(.zoom-original) .dock button{font-size:calc(16px * var(--idle-type-scale, 1));min-height:52px;flex-direction:column;gap:2px;padding:5px 4px}
+body:not(.zoom-original) .dock button strong{font-size:calc(20px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .dock button .sub{display:none}
+body:not(.zoom-original) .carryHUD{font-size:calc(16px * var(--idle-type-scale, 1));bottom:64px;padding:6px 10px;left:auto;right:8px;transform:none}
+body:not(.zoom-original) .hint{bottom:104px;left:auto;right:8px;transform:none;font-size:calc(16px * var(--idle-type-scale, 1));padding:6px 10px;max-width:48vw;text-align:right}
+body:not(.zoom-original) .toast{top:17%;font-size:calc(17px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .start{padding:12px 4vw}
+body:not(.zoom-original) .start-content{width:48%;gap:7px}
+body:not(.zoom-original) .start h1{font-size:clamp(38px,10vh,55px)}
+body:not(.zoom-original) .start .subtitle{font-size:calc(17px * var(--idle-type-scale, 1));line-height:1.3}
+body:not(.zoom-original) .start-tag{font-size:calc(12px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .start .primary,body:not(.zoom-original) .start .secondary{min-height:48px;font-size:calc(18px * var(--idle-type-scale, 1));padding:9px 12px}
+body:not(.zoom-original) .start-footer{font-size:calc(13px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .start-badge{font-size:calc(13px * var(--idle-type-scale, 1));padding:8px 10px}
+body:not(.zoom-original) .start-buttons{gap:7px}
+body:not(.zoom-original) .panel{padding:15px}
+body:not(.zoom-original) .overlay{padding:9px}}
+@media(max-width:650px) and (orientation:portrait){body:not(.zoom-original) .toast{top:var(--toast-top,26%);font-size:calc(17px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .dock button .sub{font-weight:800}}
+@media(max-width:350px) and (orientation:portrait){body:not(.zoom-original) .dock button{min-height:58px;font-size:calc(16px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .dock button:nth-child(-n/**/+3) strong{display:none}
+body:not(.zoom-original) .goal{padding:8px 10px}
+body:not(.zoom-original) .goal-title{margin:3px 0}
+body:not(.zoom-original) .goal-head{font-size:calc(13px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .carryHUD,body:not(.zoom-original) .hint{font-size:calc(16px * var(--idle-type-scale, 1))}}
+.networkbtn{background:#fff3cf!important;color:#604713;border-color:#fff9e6!important;box-shadow:0 4px 0 #c9a35e!important}
+.networkbtn .sub{color:#644b20!important}
+.networkbtn.ready{background:#ffdb7f!important}
+body:not(.zoom-original) .cashbox{min-width:0}
+body:not(.zoom-original) .cashbox b{white-space:nowrap}
+body:not(.zoom-original) .cashbox small{letter-spacing:0}
+body:not(.zoom-original) .brand{min-width:0}
+body:not(.zoom-original) .brand #branchName{white-space:nowrap}
+.network-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.network-summary .stat{border:1px solid #d3e5d8}
+.network-summary .stat b{font-size:calc(25px * var(--idle-type-scale, 1));line-height:1.2}
+.network-summary .stat small{font-size:calc(16px * var(--idle-type-scale, 1))}
+.expansion{background:#fff2ce;border:1px solid #ead18c;border-radius:16px;padding:13px;margin:13px 0 18px}
+.expansion h3{font-size:calc(21px * var(--idle-type-scale, 1));margin:0 0 6px}
+.expansion p{margin:6px 0 10px;font-size:calc(17px * var(--idle-type-scale, 1));color:#624d22}
+.expansion .progress{background:#e8d8a8;margin-bottom:12px}
+.expansion .primary{background:linear-gradient(#ffdc82,#efb94a);color:#513b11;box-shadow:0 4px 0 #be923a;min-height:58px}
+.expansion .primary:disabled{opacity:.67;box-shadow:none}
+.branch-list{display:grid;gap:12px}
+.branch-card{padding:13px;background:#f4eaf4;border:2px solid #e9d9ec;border-radius:15px;min-width:0}
+.branch-card.current{border-color:#9a55ad;background:#f4e1f6}
+.branch-head{display:flex;justify-content:space-between;gap:9px;align-items:center;flex-wrap:wrap}
+.branch-head h3{font-size:calc(21px * var(--idle-type-scale, 1));line-height:1.2;margin:0}
+.branch-tag{font-size:calc(15px * var(--idle-type-scale, 1));font-weight:800;color:#623a78;background:#e9d9ed;border-radius:8px;padding:5px 8px}
+.branch-info{font-size:calc(17px * var(--idle-type-scale, 1));color:#4d315f;line-height:1.45;margin:8px 0 10px}
+.branch-info b{color:#3a234b}
+.branch-card .secondary{background:#fff;min-height:52px;color:#6a3982}
+.branch-card .secondary[disabled]{opacity:1;background:#ead5ef;color:#59356c}
+.network-paging{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+.network-paging button{border:1px solid #e4d3e8;background:#f4e9f4;border-radius:10px;min-height:46px;min-width:48px;font-weight:900;font-size:calc(20px * var(--idle-type-scale, 1))}
+.network-paging span{font-size:calc(16px * var(--idle-type-scale, 1));font-weight:800}
+.network-note{font-size:calc(16px * var(--idle-type-scale, 1))!important}
+.network-live{font-variant-numeric:tabular-nums}
+.network-title{font-size:calc(22px * var(--idle-type-scale, 1));margin:15px 0 10px}
+.network-brief{font-weight:750}
+.network-status{display:block;margin-top:3px}
+@media(max-width:650px) and (orientation:portrait){body:not(.zoom-original) .dock button:nth-child(n){grid-column:span 2}
+body:not(.zoom-original) .cashbox small{font-size:calc(11px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .cashbox b{font-size:calc(25px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .brand #branchName{white-space:normal}
+body:not(.zoom-original) .dock button:nth-child(n) strong{display:inline}
+.network-summary .stat b{font-size:calc(23px * var(--idle-type-scale, 1))}
+.branch-head h3{font-size:calc(20px * var(--idle-type-scale, 1))}
+.branch-card{padding:11px}
+.branch-info{font-size:calc(17px * var(--idle-type-scale, 1))}
+.expansion .primary{font-size:calc(19px * var(--idle-type-scale, 1))}}
+@media(max-width:375px) and (orientation:portrait){body:not(.zoom-original) .brand{font-size:calc(16px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .cashbox small{font-size:calc(10px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .cashbox b{font-size:calc(23px * var(--idle-type-scale, 1))}
+body:not(.zoom-original) .topactions .iconbtn{width:39px;height:44px}
+body:not(.zoom-original) .dock button:nth-child(n) strong{display:none}
+body:not(.zoom-original) .dock button{font-size:calc(15px * var(--idle-type-scale, 1))}
+.network-summary .stat b{font-size:calc(21px * var(--idle-type-scale, 1))}}
+@media(max-height:480px) and (orientation:landscape){body:not(.zoom-original) .dock button{font-size:calc(15px * var(--idle-type-scale, 1))}
+.network-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.network-summary .stat b{font-size:calc(20px * var(--idle-type-scale, 1))}
+.network-summary .stat small{font-size:calc(14px * var(--idle-type-scale, 1))}}
+
+/* V1.1: original V1.1 sizes in overview, with the sixth network button. */
+html,body{touch-action:auto}
+body:not(.zoom-original){font-size:calc(18px * var(--idle-type-scale, 1));--muted:#594065}
+body.zoom-original{font-size:calc(16px * var(--idle-type-scale, 1))}
+body.zoom-original .status-area,body.zoom-original .status-text{display:contents}
+body.zoom-original .brand,body.zoom-original .cashbox{min-width:0}
+body.zoom-original .cashbox b{white-space:nowrap}
+body.zoom-original .dock button{white-space:normal;overflow-wrap:anywhere}
+body.zoom-original .dock button .sub{line-height:1.15}
+body.zoom-original .network-summary .stat b{font-size:calc(19px * var(--idle-type-scale, 1))}
+body.zoom-original .network-summary .stat small{font-size:calc(10px * var(--idle-type-scale, 1))}
+body.zoom-original .expansion h3,body.zoom-original .branch-head h3{font-size:calc(15px * var(--idle-type-scale, 1))}
+body.zoom-original .expansion p,body.zoom-original .branch-info{font-size:calc(12px * var(--idle-type-scale, 1))}
+body.zoom-original .branch-tag,body.zoom-original .network-paging span{font-size:calc(11px * var(--idle-type-scale, 1))}
+body.zoom-original .network-paging button{font-size:calc(16px * var(--idle-type-scale, 1));min-width:36px;min-height:36px}
+body.zoom-original .network-note{font-size:calc(12px * var(--idle-type-scale, 1))!important}
+body.zoom-original .expansion .primary,body.zoom-original .branch-card .secondary{min-height:0}
+@media(max-width:650px) and (orientation:portrait){
+ body.zoom-original .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+ body.zoom-original .brand #branchName{white-space:normal}
+ body.zoom-original .dock{display:flex;gap:4px}
+ body.zoom-original .dock button{padding:7px 2px 6px;gap:4px}
+ body.zoom-original .dock button .sub{font-size:calc(9px * var(--idle-type-scale, 1))}
+ body.zoom-original .cashbox{min-width:0}
+ body.zoom-original .cashbox small{font-size:calc(8px * var(--idle-type-scale, 1));letter-spacing:0}
+}
+@media(max-width:350px) and (orientation:portrait){
+ body.zoom-original .brand .cross{display:none}
+ body.zoom-original .cashbox .coin{display:none}
+ body.zoom-original .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ body.zoom-original .dock button{flex-direction:row;flex-wrap:wrap;min-height:34px;gap:3px;padding:4px 2px}
+ body.zoom-original .dock button .sub{flex-basis:100%}
+ body.zoom-original .carryHUD{bottom:125px}
+ body.zoom-original .hint{bottom:218px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ body.zoom-original .dock{max-width:min(490px,calc(100% - 88px))}
+ body.zoom-original .dock button{min-width:0;flex-wrap:wrap;gap:3px;padding:5px 3px}
+ body.zoom-original .dock button strong{font-size:calc(18px * var(--idle-type-scale, 1))}
+}
+
+/* Beauty factory identity. */
+.goal-text,.panel p,.upgrade small,.helpstep span,.stat small,.dock .sub,.goal-head{color:#61466c}
+.cashbox small{color:#6b5573}.brand small{color:#714b80}.dock .special .sub{color:#f6ddfa}
+.start .subtitle{color:#f9e9f9}.start-footer{color:#ead4f0}.start h1{text-shadow:0 4px 0 #40264e}
+.panel{background:#fffafd}.start .logo-mark{font-size:calc(45px * var(--idle-type-scale, 1))}.brand .cross{font-size:calc(25px * var(--idle-type-scale, 1))}
+@media(max-width:650px) and (orientation:portrait){.start .subtitle{max-width:100%}}
+
+body:not(.zoom-original) .primary{background:linear-gradient(#a961ba,#824396)}
+body:not(.zoom-original) .start .primary,.start .primary{background:linear-gradient(#ffe9a7,#ffc85f);color:#5c371c;box-shadow:0 6px 0 #c88830,0 14px 25px #31184155}
+body:not(.zoom-original) .expansion .primary{background:linear-gradient(#ffdc82,#efb94a);color:#513b11}
+@media(max-width:650px) and (orientation:portrait){.brand .cross{display:none}.brand #branchName{font-size:inherit}.brand small{display:none}}
+
+#start, #ag-toggle {display:none!important}
+</style><link rel="stylesheet" href="../css/game.css"><link rel="icon" href="../assets/icon.svg"></head><body><main id="app"><canvas id="world" aria-label="Fábrica de cosméticos isométrica. Toque em um local para caminhar."></canvas>
+<div id="gameUI" class="hidden"><header class="topbar"><div class="brand"><span class="cross">✦</span><div><span id="branchName">Fábrica 01</span><small>MINHA REDE</small></div></div><div class="cashbox"><span class="coin">$</span><div><small>CAIXA DA REDE</small><b id="cash">40</b></div></div><div class="topactions"><button class="iconbtn" id="zoom" aria-label="Alternar tamanho da interface" title="Alternar tamanho da interface">⌕</button><button class="iconbtn" id="sound" aria-label="Som">♫</button><button class="iconbtn" id="menu" aria-label="Menu">⚙</button></div></header><div class="goal"><div class="goal-head"><span id="goalLevel">MISSÃO 01</span><span id="goalFraction">0/1</span></div><div class="goal-title" id="goalTitle">Primeiros passos</div><div class="goal-text" id="goalText">Pegue matéria-prima no almoxarifado.</div><div class="progress"><i id="goalBar" style="width:0%"></i></div></div><div class="bottom"><div class="status-area"><div class="joystick" id="joystick"><span class="joyhint">ANDAR</span><div class="joyknob" id="knob"></div></div><div class="status-text"><div id="hint" class="hint hidden"></div><div class="carryHUD" id="carryHUD">📦 Insumos: 0 / 6</div></div></div><div class="dock"><button id="goStock"><strong>📦</strong><span>Insumos</span><span class="sub">Buscar</span></button><button id="goShelf"><strong>🧴</strong><span>Produzir</span><span class="sub" id="shelfSub">0 insumos</span></button><button id="goRegister"><strong>🧾</strong><span>Embalar</span><span class="sub" id="queueSub">0 para embalar</span></button><button id="goMoney"><strong>💵</strong><span>Receber</span><span class="sub" id="moneySub">$0</span></button><button id="shop" class="special"><strong>↑</strong><span>Melhorias</span><span class="sub" id="shopSub">Equipe e máquinas</span></button><button id="network" class="networkbtn"><strong>🏭</strong><span>Rede</span><span class="sub" id="networkSub">1 fábrica</span></button></div></div></div>
+<section class="start" id="start"><div class="start-badge">✦ JOGUE GRÁTIS • SEM ANÚNCIOS</div><div class="start-content"><div class="start-tag"><i></i> SIMULADOR TYCOON</div><div class="logo-mark">✦</div><h1>Beleza<br><span>Idle.</span></h1><p class="subtitle">Produza cosméticos, embale pedidos e construa seu império da beleza. Abra novas fábricas e compartilhe os lucros!</p><div class="start-buttons"><button class="primary" id="play">▶ Começar a jogar</button><button class="secondary" id="helpStart">Como jogar</button></div><div class="start-footer">Grátis · Sem cadastro · Jogue offline · V1.1 · Rede infinita</div></div></section>
+<div class="toast" id="toast" role="status"></div><div class="overlay hidden" id="modal"><section class="panel" id="panel"></section></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('world'),ctx=canvas.getContext('2d'),SAVE='beleza-idle-network-v1',LEGACY='beleza-idle-legacy-v1',clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),lerp=(a,b,t)=>a+(b-a)*t,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),money=n=>Math.floor(n).toLocaleString('pt-BR');
+const W=13,H=10,ST={supply:{x:1.8,y:2.35},register:{x:10.55,y:3.95},cash:{x:11.85,y:6.45},stocker:{x:1.7,y:5.5},cashier:{x:3.6,y:7.65},manager:{x:7.3,y:8.65},entrance:{x:12.65,y:9.35},packWorker:{x:10.55,y:5.98}};
+const shelfDefs=[{x:4.0,y:1.05,w:2.05,h:.88,name:'Xampus',color:'#71cec7',price:12,cap:12},{x:7.0,y:1.05,w:2.05,h:.88,name:'Cremes',color:'#db9fdf',price:22,cap:14},{x:10.0,y:1.05,w:2.05,h:.88,name:'Perfumes',color:'#f3b08d',price:36,cap:16}];
+const front=i=>({x:shelfDefs[i].x+shelfDefs[i].w*.5,y:2.57});
+const upgrades=[{id:'stocker',icon:'📦',name:'Abastecedor',desc:'Leva matéria-prima até as máquinas.',cost:80,pad:true},{id:'cashier',icon:'📦',name:'Embalador',desc:'Embala e despacha pedidos automaticamente.',cost:140,pad:true},{id:'shelf2',icon:'🫙',name:'Linha de cremes',desc:'Produz cremes com receita de $22 por pedido.',cost:240,requires:'stocker'},{id:'speed',icon:'👟',name:'Tênis confortáveis',desc:'Caminhe 35% mais rápido.',cost:120},{id:'bag',icon:'🛒',name:'Caixa maior',desc:'Leve 12 insumos por viagem.',cost:160},{id:'shelf3',icon:'🌸',name:'Linha de perfumes',desc:'Produz perfumes com receita de $36 por pedido.',cost:480,requires:'shelf2'},{id:'manager',icon:'💼',name:'Gerente',desc:'Recolhe os pagamentos automaticamente.',cost:420,pad:true,requires:'cashier'},{id:'service',icon:'⚡',name:'Embalagem expressa',desc:'Reduz o tempo de embalagem em 45%.',cost:350,requires:'cashier'},{id:'capacity',icon:'🏭',name:'Tanques maiores',desc:'Mais 8 espaços de insumos e de produtos por linha.',cost:550,requires:'shelf3'},{id:'marketing',icon:'🚚',name:'Mais distribuição',desc:'Acelera as esteiras e aumenta a frequência de despachos.',cost:750,requires:'manager'}];
+// A single wallet is shared by all independently saved branches.
+function fresh(id=1){return{id,pending:0,sales:0,earned:0,carry:0,stocks:[3,0,0],raw:[0,0,0],process:[0,0,0],produced:0,owned:{},picks:0,filled:0,collected:0,mission:0,x:3.4,y:4.3,seconds:0,backlog:[],inTransit:[],shipments:[],beltClock:0,packProgress:0,shipClock:0,bgSale:0,bgFill:0,bgCursor:0,bgRawCursor:0};}
+const nonneg=n=>Number.isFinite(Number(n))?Math.max(0,Number(n)):0;
+function cleanCargo(a,max){return Array.isArray(a)?a.filter(v=>v&&Number.isInteger(v.item)&&v.item>=0&&v.item<3).slice(0,max).map(v=>({item:v.item,remaining:clamp(nonneg(v.remaining),0,10),duration:clamp(nonneg(v.duration)||1,0.1,10)})):[]}
+function cleanBranch(raw,id){let v=raw&&typeof raw==='object'?raw:{},s={...fresh(id),...v,id,owned:{...(v.owned||{})}};delete s.cash;delete s.sound;delete s.stamp;for(let k of ['pending','sales','earned','carry','picks','filled','produced','collected','mission','seconds','bgSale','bgFill','bgCursor','bgRawCursor'])s[k]=nonneg(s[k]);s.mission=Math.floor(s.mission);s.bgCursor=Math.floor(s.bgCursor);s.bgRawCursor=Math.floor(s.bgRawCursor);s.stocks=[0,1,2].map(i=>Math.min(shelfDefs[i].cap+(s.owned.capacity?8:0),Math.floor(nonneg(v.stocks?.[i]??(i===0?3:0)))));s.raw=[0,1,2].map(i=>Math.min(shelfDefs[i].cap+(s.owned.capacity?8:0),Math.floor(nonneg(v.raw?.[i]))));s.process=[0,1,2].map(i=>clamp(nonneg(v.process?.[i]),0,[.88,1.12,1.4][i]));s.backlog=Array.isArray(v.backlog)?v.backlog.filter(i=>Number.isInteger(i)&&i>=0&&i<3).slice(0,6):[];s.inTransit=cleanCargo(v.inTransit,6);s.inTransit=s.inTransit.slice(0,Math.max(0,6-s.backlog.length));s.shipments=cleanCargo(v.shipments,4);s.beltClock=clamp(nonneg(v.beltClock),0,1);s.packProgress=clamp(nonneg(v.packProgress),0,1.9);s.shipClock=clamp(nonneg(v.shipClock),0,4.8);s.x=Number.isFinite(v.x)?clamp(v.x,.35,W-.35):3.4;s.y=Number.isFinite(v.y)?clamp(v.y,.35,H-.35):4.3;return s}
+function load(){try{const v=JSON.parse(localStorage.getItem(SAVE));if(v&&Array.isArray(v.branches)&&v.branches.length){let branches=v.branches.map((b,i)=>cleanBranch(b,i+1));return{cash:nonneg(v.cash),branches,current:clamp(Math.floor(nonneg(v.current)),0,branches.length-1),sound:v.sound!==false,stamp:nonneg(v.stamp)||Date.now()}}}catch(e){}try{const v=JSON.parse(localStorage.getItem(LEGACY));if(v&&typeof v.cash==='number'&&Array.isArray(v.stocks))return{cash:nonneg(v.cash),branches:[cleanBranch(v,1)],current:0,sound:v.sound!==false,stamp:nonneg(v.stamp)||Date.now()}}catch(e){}return null}
+let saved=load(),network=saved||{cash:40,branches:[fresh()],current:0,sound:true,stamp:Date.now()},S=network.branches[network.current],active=false,started=false,paused=false,modalType='',sound=network.sound!==false,offline=0,networkClock=Date.now(),sleeping=false,networkPage=0;
+function bindWallet(){Object.defineProperty(S,'cash',{configurable:true,enumerable:false,get:()=>network.cash,set:v=>{network.cash=nonneg(v)}})}bindWallet();
+let player={x:S.x,y:S.y,path:[],walk:0,color:'#9054a6',role:'player',carry:0},stocker=null,cashier=null,manager=null,saleTimer=0,stockTimer=0,fillTimer=0,cashTimer=0,hireCharge=0,hireId='',clock=0,particles=[],floaters=[],target=null,targetStation=null,clickables=[],keys={},joy={x:0,y:0},last=performance.now(),saveTimer=0,hudTimer=0,toastTimer=0,lastHint='',uid=0,goalCache='';
+const has=id=>!!S.owned[id],opened=i=>i===0||has('shelf'+(i+1)),capacity=i=>shelfDefs[i].cap+(has('capacity')?8:0),bagCap=()=>has('bag')?12:6,serviceTime=()=>has('service')?1.05:1.9;
+const branchName=s=>'Fábrica '+String(s.id).padStart(2,'0'),nextCost=()=>1200+400*(network.branches.length-1),branchOpen=s=>[0,1,2].filter(i=>i===0||s.owned['shelf'+(i+1)]),branchCap=(s,i)=>shelfDefs[i].cap+(s.owned.capacity?8:0),staffCount=s=>['stocker','cashier','manager'].filter(k=>s.owned[k]).length;
+function shortMoney(n){if(n<1e6)return money(n);for(let [v,unit] of [[1e12,'tri'],[1e9,'bi'],[1e6,'mi']])if(n>=v)return (n/v).toLocaleString('pt-BR',{maximumFractionDigits:1})+' '+unit;return money(n)}
+function salesInterval(s){return s.owned.marketing?(s.owned.service?3.1:3.6):(s.owned.service?4.0:4.8)}
+function rate(s){let o=branchOpen(s);return s.owned.stocker&&s.owned.cashier?60/salesInterval(s)*o.reduce((n,i)=>n+shelfDefs[i].price,0)/o.length:0}
+function snapshot(){return{...S,x:player.x,y:player.y}}
+function stashBranch(){Object.assign(S,snapshot())}
+function restoreScene(){Object.assign(player,{x:S.x,y:S.y,path:[],walk:0,face:1});if(blocked(player.x,player.y))Object.assign(player,nearest(player));stocker=cashier=manager=null;saleTimer=S.packProgress;stockTimer=fillTimer=cashTimer=hireCharge=0;hireId='';target=targetStation=null;particles=[];floaters=[];lastHint='';keys={};joy={x:0,y:0};$('knob').style.transform='translate(-50%,-50%)';$('hint').classList.add('hidden');syncStaff();}
+// Simulate absent branches without rendering or running costly pathfinding.
+// Cashiers sell available stock, stockers replenish. All absent branches deposit automatically.
+function depositBranch(s){const n=s.pending;if(n<=0)return 0;s.pending=0;s.collected+=n;network.cash+=n;return n}
+function autoDeposits(s){return s!==S||!!s.owned.manager}
+const productionTime=i=>[.88,1.12,1.4][i];
+const BUFFER_CAP=6,SHIP_CAP=4;
+const inputRoute=i=>{let x=shelfDefs[i].x+1.73;return [{x,y:1.40},{x,y:.48},{x:12.35,y:.48},{x:12.35,y:5.00},{x:11.35,y:5.00}]};
+const outputRoute=[{x:9.52,y:5.15},{x:9.52,y:7.30},{x:10.75,y:7.30}];
+function pathLength(r){let n=0;for(let i=1;i<r.length;i++)n+=dist(r[i-1],r[i]);return n}
+function pointOnBelt(r,t){let d=pathLength(r)*clamp(t,0,1);for(let i=1;i<r.length;i++){let a=r[i-1],b=r[i],l=dist(a,b);if(d<=l)return{x:lerp(a.x,b.x,d/l),y:lerp(a.y,b.y,d/l)};d-=l}return r[r.length-1]}
+function completeShipment(s,i,visual){let value=shelfDefs[i].price;s.sales++;s.earned+=value;s.pending+=value;if(visual){floatText(10.75,7.30,'+$'+value,'#247a50');burst(ST.cash.x,ST.cash.y,'#ffe08a',7);fx('sale')}}
+function updateFactoryFlow(s,dt,canPack,visual=false){
+  // Items, not people, travel through the bounded buffers. No sale until dispatch.
+  for(let t of s.inTransit)t.remaining=Math.max(0,t.remaining-dt);
+  for(let j=0;j<s.inTransit.length;){let t=s.inTransit[j];if(t.remaining<=1e-8&&s.backlog.length<BUFFER_CAP){s.backlog.push(t.item);s.inTransit.splice(j,1)}else j++}
+  s.beltClock=Math.max(0,s.beltClock-dt);
+  if(s.beltClock<=0&&s.backlog.length+s.inTransit.length<BUFFER_CAP){let ids=branchOpen(s);for(let j=0;j<ids.length;j++){let k=(s.bgCursor+j)%ids.length,i=ids[k];if(s.stocks[i]<=0)continue;s.stocks[i]--;let duration=pathLength(inputRoute(i))/(s.owned.marketing?7:5.2);s.inTransit.push({item:i,duration,remaining:duration});s.bgCursor=(k+1)%ids.length;s.beltClock=s.owned.marketing?.38:.55;break}}
+  if(canPack&&s.backlog.length&&s.shipments.length<SHIP_CAP){s.packProgress+=dt;let time=s.owned.service?1.05:1.9;if(s.packProgress>=time){s.packProgress=Math.max(0,s.packProgress-time);let item=s.backlog.shift(),duration=s.owned.marketing?1.1:1.6;s.shipments.push({item,duration,remaining:duration});if(visual){burst(10.5,5.1,'#d7b1e7',4);fx('fill')}}}
+  else if(!s.backlog.length)s.packProgress=0;
+  for(let t of s.shipments)t.remaining=Math.max(0,t.remaining-dt);
+  s.shipClock=Math.max(0,s.shipClock-dt);
+  if(s.shipments.length&&s.shipments[0].remaining<=1e-8&&s.shipClock<=0){completeShipment(s,s.shipments.shift().item,visual);s.shipClock=salesInterval(s);}
+  if(visual)saleTimer=s.packProgress;
+}
+function produce(s,sec,visual=false){for(let i of branchOpen(s)){let cap=branchCap(s,i),t=productionTime(i),n=Math.min(s.raw[i],cap-s.stocks[i]);if(n<=0){s.process[i]=0;continue}let work=s.process[i]+sec,done=Math.min(n,Math.floor(work/t));if(done>0){s.raw[i]-=done;s.stocks[i]+=done;s.produced+=done;if(visual){burst(front(i).x,front(i).y,shelfDefs[i].color,3);floatText(front(i).x,front(i).y,'+'+done+' pronto','#76458b');}}s.process[i]=done>=n?0:work-done*t}}
+function chooseSupplyLine(s){let ids=branchOpen(s),n=ids.length,best=-1,min=Infinity;for(let j=0;j<n;j++){let k=(s.bgRawCursor+j)%n,i=ids[k],f=s.raw[i]/branchCap(s,i);if(f<min){min=f;best=k}}s.bgRawCursor=(best+1)%n;return ids[best]}
+function simulateBranch(s,sec){if(sec<=0){if(autoDeposits(s))depositBranch(s);return;}let ids=branchOpen(s),o=s.owned;
+// Same belt, packaging and dispatch state as the visible factory; half-second batches.
+while(sec>1e-8){let dt=Math.min(.5,sec);sec-=dt;if(o.stocker){let f=s.bgFill+dt*.82,n=Math.floor(f);s.bgFill=f-n;while(n-->0){let k=chooseSupplyLine(s);if(s.raw[k]>=branchCap(s,k))break;s.raw[k]++;s.filled++}}else s.bgFill=0;
+produce(s,dt);updateFactoryFlow(s,dt,!!o.cashier);s.seconds+=dt;}if(autoDeposits(s))depositBranch(s)}
+function advanceNetwork(now=Date.now(),includeCurrent=false,force=false){let sec=clamp((now-networkClock)/1000,0,7200);if(sec<=0||(!force&&sec<.5))return 0;networkClock=now;let before=network.cash;if(includeCurrent)stashBranch();for(let b of network.branches)if(includeCurrent||b!==S)simulateBranch(b,sec);if(includeCurrent)restoreScene();return network.cash-before}
+function save(){if(!started)return;if(!menuPaused)advanceNetwork(Date.now(),sleeping||!active);network.stamp=sleeping?networkClock:Date.now();network.sound=sound;try{localStorage.setItem(SAVE,JSON.stringify({...network,branches:network.branches.map(b=>b===S?snapshot():b)}))}catch(e){if(!storageWarned){storageWarned=true;showToast('Armazenamento indisponível. O progresso pode não ser salvo.')}}}
+let storageWarned=false;
+function offlineGain(){if(!saved)return 0;let sec=clamp((Date.now()-network.stamp)/1000,0,7200),before=network.cash;for(let b of network.branches)simulateBranch(b,sec>=1?sec:0);return network.cash-before}
+function switchBranch(index){if(!Number.isInteger(index)||index<0||index>=network.branches.length)return false;advanceNetwork(Date.now(),false,true);if(index!==network.current){let previous=S;stashBranch();network.current=index;S=network.branches[index];depositBranch(previous);bindWallet();restoreScene();camOffset=0;}closeModal();save();refreshHUD();showToast('Você está na '+branchName(S)+'.');return true}
+function openBranch(){advanceNetwork(Date.now());let cost=nextCost();if(network.cash<cost){showToast('Faltam $'+money(cost-network.cash)+' para abrir a filial.');fx('error');return false}network.cash-=cost;network.branches.push(fresh(network.branches.length+1));switchBranch(network.branches.length-1);fx('buy');showToast(branchName(S)+' inaugurada!');return true}
+function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');toastTimer=2.5;}
+let audio=null,master=null;function unlock(){try{if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.22*effectLevel;master.connect(audio.destination)}if(audio.state==='suspended')audio.resume().catch(()=>{})}catch(e){}}
+function tone(f,d=.13,delay=0,type='sine',vol=.15){if(!sound||!audio||!master)return;try{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function fx(kind){if(kind==='cash'){[523.25,659.25,783.99].forEach((f,i)=>tone(f,.15,i*.048,'sine',.22))}else if(kind==='buy'){[392,523.25,659.25,783.99].forEach((f,i)=>tone(f,.24,i*.08,'triangle',.18))}else if(kind==='sale'){tone(659.25,.12,0,'triangle');tone(880,.16,.065)}else if(kind==='pick'){tone(440,.065,0,'triangle',.09)}else if(kind==='fill'){tone(587.33,.08,0,'sine',.1)}else if(kind==='error'){tone(160,.12,0,'triangle',.12)}else tone(523.25,.08,0,'sine',.11)}
+function soundButton(){ $('sound').textContent=sound?'♫':'♪̸';$('sound').setAttribute('aria-label',sound?'Desativar som':'Ativar som') }
+function toggleSound(){sound=!sound;S.sound=sound;soundButton();if(sound){unlock();fx('click')}save()}
+// Collision and A* routing over a half-unit grid.
+function blocked(x,y){if(x<.28||x>W-.28||y<.28||y>H-.28)return true;const boxes=[{x:.75,y:.65,w:2.1,h:1.02},{x:9.3,y:4.65,w:2.35,h:.82},{x:5.55,y:.25,w:6.95,h:.46},{x:12.12,y:.48,w:.46,h:4.75},{x:11.35,y:4.77,w:1.0,h:.46},{x:9.29,y:5.52,w:.46,h:1.78},{x:9.52,y:7.07,w:1.42,h:.46},{x:11.15,y:8.05,w:1.35,h:1.6},{x:.37,y:3.05,w:.73,h:1.75},...shelfDefs.filter((s,i)=>opened(i))];return boxes.some(b=>x>b.x-.18&&x<b.x+b.w+.18&&y>b.y-.18&&y<b.y+b.h+.18)}
+const step=.5,NX=26,NY=20,cell=(x,y)=>({x:clamp(Math.floor(x/step),0,NX-1),y:clamp(Math.floor(y/step),0,NY-1)}),center=(x,y)=>({x:(x+.5)*step,y:(y+.5)*step});
+function nearest(p){if(!blocked(p.x,p.y))return{x:p.x,y:p.y};let best=null,bd=Infinity;for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){let a=center(x,y),d=dist(a,p);if(d<bd&&!blocked(a.x,a.y)){bd=d;best=a}}return best||{x:3.4,y:4.3}}
+function lineFree(a,b){let n=Math.ceil(dist(a,b)/.14);for(let i=1;i<=n;i++){let t=i/n;if(blocked(lerp(a.x,b.x,t),lerp(a.y,b.y,t)))return false}return true}
+function route(a,b){b=nearest(b);if(lineFree(a,b))return[b];let st=cell(a.x,a.y),end=cell(b.x,b.y),sid=st.y*NX+st.x,eid=end.y*NX+end.x;let g=new Float32Array(NX*NY).fill(Infinity),came=new Int16Array(NX*NY).fill(-1),open=[sid],seen=new Uint8Array(NX*NY);g[sid]=0;const h=id=>Math.hypot(id%NX-end.x,Math.floor(id/NX)-end.y);let found=false;while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(g[open[i]]+h(open[i])<g[open[bi]]+h(open[bi]))bi=i;let id=open.splice(bi,1)[0];if(id===eid){found=true;break}if(seen[id])continue;seen[id]=1;let x=id%NX,y=Math.floor(id/NX);for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){let xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=NX||yy>=NY)continue;let ni=yy*NX+xx,c=center(xx,yy);if(seen[ni]||blocked(c.x,c.y))continue;if(dx&&dy){let c1=center(xx,y),c2=center(x,yy);if(blocked(c1.x,c1.y)||blocked(c2.x,c2.y))continue}let v=g[id]+Math.hypot(dx,dy);if(v<g[ni]){g[ni]=v;came[ni]=id;open.push(ni)}}}if(!found)return[];let pts=[b],id=eid;while(id!==sid&&id>=0){pts.unshift(center(id%NX,Math.floor(id/NX)));id=came[id]}let result=[],cur=a;while(pts.length){let j=pts.length-1;while(j>0&&!lineFree(cur,pts[j]))j--;cur=pts[j];result.push(cur);pts.splice(0,j+1)}return result}
+function setPath(e,p){e.path=route(e,p);e.dest=p;return e.path.length>0}
+function follow(e,dt,speed){if(!e.path||!e.path.length)return false;let p=e.path[0],d=dist(e,p),v=speed*dt;if(d<=v+.015){e.x=p.x;e.y=p.y;e.path.shift()}else{e.x+=(p.x-e.x)/d*v;e.y+=(p.y-e.y)/d*v;e.face=(p.x-e.x)-(p.y-e.y)>0?1:-1}e.walk+=dt*11;return true}
+function go(p,id=null){if(!active||paused)return;unlock();target=nearest(p);targetStation=id;setPath(player,target);hireCharge=0;hireId='';fx('click')}
+function chooseShelf(){let ids=shelfDefs.map((_,i)=>i).filter(opened);ids.sort((a,b)=>S.raw[a]/capacity(a)-S.raw[b]/capacity(b)||S.stocks[a]/capacity(a)-S.stocks[b]/capacity(b)||dist(player,front(a))-dist(player,front(b)));return ids[0]}
+function getUpgrade(id){return upgrades.find(u=>u.id===id)}function available(u){return !u.requires||has(u.requires)}
+function buy(id){let u=getUpgrade(id);if(!u||has(id)||!available(u))return false;if(S.cash<u.cost){showToast('Faltam $'+money(u.cost-S.cash)+' para '+u.name.toLowerCase()+'.');fx('error');return false}S.cash-=u.cost;S.owned[id]=true;if(id==='shelf2')S.raw[1]=3;if(id==='shelf3')S.raw[2]=3;if(blocked(player.x,player.y)){Object.assign(player,nearest(player));player.path=[];target=null}syncStaff();burst(player.x,player.y,'#ffe195',18);floatText(player.x,player.y,'✓ '+u.name,'#217f61');fx('buy');showToast(u.name+' desbloqueado!');save();refreshHUD();if(modalType==='shop')renderShop();return true}
+function syncStaff(){if(has('stocker')&&!stocker)stocker={x:ST.stocker.x,y:ST.stocker.y,path:[],walk:0,role:'stocker',color:'#4796cc',carry:0,task:'supply',timer:0};if(has('cashier')&&!cashier)cashier={x:ST.cashier.x,y:ST.cashier.y,path:[],walk:0,role:'cashier',color:'#a47acd',carry:0};if(has('manager')&&!manager)manager={x:ST.manager.x,y:ST.manager.y,path:[],walk:0,role:'manager',color:'#d79b4c',carry:0};}
+function startGame(){unlock();if(!started){offline=offlineGain();started=true;networkClock=Date.now();restoreScene()}else if(!active)advanceNetwork(Date.now(),true);active=true;paused=false;save();$('start').classList.add('hidden');$('gameUI').classList.remove('hidden');syncZoomUI();refreshHUD();measureHUD();if(offline){showToast('Sua rede ganhou $'+money(offline)+' enquanto você estava fora!');offline=0}else if(S.picks===0)showToast('Pegue insumos e abasteça a máquina!');}
+function serve(dt){let worker=cashier&&dist(cashier,ST.packWorker)<.43,here=dist(player,ST.register)<.72;updateFactoryFlow(S,dt,worker||here,true)}
+function collect(){if(S.pending<=0)return;let n=S.pending;S.pending=0;S.cash+=n;S.collected+=n;floatText(ST.cash.x,ST.cash.y,'+$'+money(n),'#197749');burst(ST.cash.x,ST.cash.y,'#ffdc6f',12);fx('cash');}
+function updateStaff(dt){if(stocker){let e=stocker;let moved=follow(e,dt,2.8);if(!moved){if(e.task==='supply'){if(dist(e,ST.supply)>.3)setPath(e,ST.supply);else{e.timer+=dt;if(e.timer>.48){e.carry=10;e.timer=0;e.task='fill';e.shelf=chooseSupplyLine(S);setPath(e,front(e.shelf))}}}else{let i=e.shelf;if(dist(e,front(i))>.4)setPath(e,front(i));else{e.timer+=dt;if(e.timer>.2){e.timer=0;if(S.raw[i]<capacity(i)&&e.carry>0){S.raw[i]++;e.carry--;S.filled++}else{let j=chooseSupplyLine(S);if(e.carry>0&&S.raw[j]<capacity(j)){e.shelf=j;setPath(e,front(j))}else if(e.carry===0){e.task='supply';setPath(e,ST.supply)}else{e.shelf=j;if(dist(e,front(j))>.4)setPath(e,front(j))}}}}}}}if(cashier){if(!follow(cashier,dt,2.6)&&dist(cashier,ST.packWorker)>.3)setPath(cashier,ST.packWorker)}if(manager){if(!follow(manager,dt,2.7)){if(dist(manager,ST.cash)>.4)setPath(manager,ST.cash);else if(S.pending>0){cashTimer+=dt;if(cashTimer>.9){cashTimer=0;collect()}}}}}
+function playerMove(dt){let sx=joy.x,sy=joy.y;if(keys.ArrowLeft||keys.a)sx--;if(keys.ArrowRight||keys.d)sx++;if(keys.ArrowUp||keys.w)sy--;if(keys.ArrowDown||keys.s)sy++;let n=Math.hypot(sx,sy),v=has('speed')?4.65:3.45;if(n>.08){player.path=[];target=null;targetStation=null;let dx=sx/Math.max(1,n),dy=sy/Math.max(1,n);let wx=dx+dy/.57,wy=-dx+dy/.57,nn=Math.hypot(wx,wy)||1;wx/=nn;wy/=nn;let x=player.x+wx*v*dt*Math.min(1,n),y=player.y+wy*v*dt*Math.min(1,n);if(!blocked(x,player.y))player.x=x;if(!blocked(player.x,y))player.y=y;player.walk+=dt*13;player.face=dx>=0?1:-1}else{if(!follow(player,dt,v)&&target&&dist(player,target)<.4)target=null}}
+function interactions(dt){let hint='';if(dist(player,ST.supply)<.75){hint=S.carry>=bagCap()?'Caixa cheia! Vá à máquina.':'Pegando insumos…';stockTimer+=dt;if(stockTimer>=.12&&S.carry<bagCap()){stockTimer=0;S.carry++;S.picks++;fx('pick');burst(ST.supply.x,ST.supply.y,'#f2e6bc',2)}}else stockTimer=0;let si=-1;for(let i=0;i<3;i++)if(opened(i)&&dist(player,front(i))<.76)si=i;if(si>=0){hint=S.carry===0?'Busque mais matéria-prima.':S.raw[si]>=capacity(si)?'Tanque cheio!':'Abastecendo máquina…';fillTimer+=dt;if(fillTimer>=.135&&S.carry>0&&S.raw[si]<capacity(si)){fillTimer=0;S.carry--;S.raw[si]++;S.filled++;fx('fill');burst(front(si).x,front(si).y,'#a5eccb',3)}}else fillTimer=0;if(dist(player,ST.register)<.72)hint=S.backlog.length?'Embalando cosméticos…':'Aguardando a esteira…';if(dist(player,ST.cash)<.8){if(S.pending>0)collect();hint='Pagamento recolhido!'}let u=upgrades.find(u=>u.pad&&!has(u.id)&&available(u)&&dist(player,ST[u.id])<.62);if(u){hint=S.cash>=u.cost?'Contratando '+u.name.toLowerCase()+'…':'Faltam $'+money(u.cost-S.cash)+' para contratar.';if(S.cash>=u.cost){if(hireId!==u.id){hireId=u.id;hireCharge=0}hireCharge+=dt;if(hireCharge>.85){buy(u.id);hireCharge=0;hireId=''}}}else{hireId='';hireCharge=0}if(hint!==lastHint){lastHint=hint;$('hint').textContent=hint;$('hint').classList.toggle('hidden',!hint)}}
+const missions=[{title:'Primeiros passos',text:'Pegue matéria-prima no estoque.',max:6,val:()=>S.picks},{title:'Ligue a produção',text:'Leve os insumos à máquina de xampus.',max:6,val:()=>S.filled},{title:'Primeira produção',text:'As máquinas transformam os insumos em cosméticos.',max:6,val:()=>S.produced},{title:'Embale os pedidos',text:'Embale 3 cosméticos e aguarde a expedição.',max:3,val:()=>S.sales},{title:'Hora de receber',text:'Passe sobre o dinheiro da expedição.',max:24,val:()=>S.collected},{title:'Primeira contratação',text:'Contrate o abastecedor por $80.',max:1,val:()=>+has('stocker')},{title:'Automatize a embalagem',text:'Contrate o embalador por $140.',max:1,val:()=>+has('cashier')},{title:'Nova linha',text:'Desbloqueie os cremes nas melhorias.',max:1,val:()=>+has('shelf2')},{title:'Equipe completa',text:'Contrate um gerente para recolher os pagamentos.',max:1,val:()=>+has('manager')},{title:'Perfumes de luxo',text:'Abra a linha de perfumes.',max:1,val:()=>+has('shelf3')},{title:'Império da beleza',text:'Despache 100 caixas de cosméticos.',max:100,val:()=>S.sales}];
+function checkMission(){let m=missions[S.mission];while(m&&m.val()>=m.max){S.mission++;S.cash+=S.mission<=4?10:25;showToast('Missão concluída! +$'+(S.mission<=4?10:25));fx('buy');m=missions[S.mission];save()}}
+function refreshHUD(){if(!started)return;$('cash').textContent=shortMoney(S.cash);$('cash').title='$'+money(S.cash);$('branchName').textContent=branchName(S);$('networkSub').textContent=network.branches.length+' '+(network.branches.length===1?'fábrica':'fábricas');$('network').classList.toggle('ready',S.cash>=nextCost());$('carryHUD').textContent='📦 Insumos: '+S.carry+' / '+bagCap();$('shelfSub').title='Insumos → produtos prontos';$('shelfSub').textContent=(S.stocks.filter((_,i)=>opened(i)).reduce((a,b)=>a+b,0)+S.inTransit.length)+' prontos';$('queueSub').textContent=S.backlog.length+' para embalar';$('moneySub').textContent='$'+money(S.pending);$('goMoney').classList.toggle('hasmoney',S.pending>0);$('shopSub').textContent=upgrades.some(u=>!has(u.id)&&available(u)&&S.cash>=u.cost)?'Disponível!':'Equipe e máquinas';let m=missions[S.mission];$('goalLevel').textContent=m?'MISSÃO '+String(S.mission+1).padStart(2,'0'):'EXPANSÃO DA REDE';$('goalTitle').textContent=m?m.title:'Abra a próxima fábrica';$('goalText').textContent=m?m.text:'Junte $'+money(nextCost())+' e toque em Rede.';$('goalFraction').textContent=m?Math.min(m.max,m.val())+'/'+m.max:network.branches.length+' filiais';$('goalBar').style.width=(m?clamp(m.val()/m.max*100,0,100):clamp(S.cash/nextCost()*100,0,100))+'%';}
+function showModal(type){modalType=type;paused=true;$('modal').classList.remove('hidden');if(type==='shop')renderShop();else if(type==='help')renderHelp();else if(type==='network'){networkPage=Math.floor(network.current/8);renderNetwork()}else renderMenu()}
+function closeModal(){modalType='';paused=false;$('modal').classList.add('hidden')}
+function head(title){return '<div class="panelhead"><h2>'+title+'</h2><button class="close" id="closePanel" aria-label="Fechar">×</button></div>'}
+function bindClose(){$('closePanel').onclick=closeModal}
+function branchStatus(b){let n=staffCount(b);return n===3?'Automática':b.owned.cashier&&b.owned.stocker?'Produção automática':n?'Equipe parcial':'Manual'}
+function networkTotals(){return network.branches.reduce((a,b)=>{a.earned+=b.earned;a.sales+=b.sales;a.pending+=b.pending;if(staffCount(b)===3)a.automatic++;a.rate+=autoDeposits(b)?rate(b):0;return a},{earned:0,sales:0,pending:0,automatic:0,rate:0})}
+function renderNetwork(){let maxPage=Math.ceil(network.branches.length/8)-1;networkPage=clamp(networkPage,0,maxPage);let first=networkPage*8,branches=network.branches.slice(first,first+8);$('panel').innerHTML=head('Minha rede de fábricas')+'<p>Um único caixa para todas as unidades. As outras filiais depositam suas vendas automaticamente. Contrate abastecedores e embaladores para manter a produção.</p><div class="network-summary"><div class="stat"><b id="netCash" class="network-live"></b><small>Saldo da rede</small></div><div class="stat"><b id="netCount"></b><small>Fábricas</small></div><div class="stat"><b id="netAuto"></b><small>Automáticas</small></div><div class="stat"><b id="netRate"></b><small>Receita/min estimada</small></div><div class="stat"><b id="netEarned"></b><small>Receita acumulada</small></div><div class="stat"><b id="netPending"></b><small>A recolher</small></div></div><div class="expansion"><h3>🏭 Nova fábrica</h3><p id="netTarget"></p><div class="progress"><i id="netProgress"></i></div><button id="openBranch" class="primary"></button><p class="network-note">Cada fábrica começa com uma linha de xampus e pode desbloquear novas máquinas.</p></div><h3 class="network-title">Suas unidades</h3><div class="branch-list">'+branches.map(b=>'<article class="branch-card '+(b===S?'current':'')+'"><div class="branch-head"><h3>'+branchName(b)+'</h3><span class="branch-tag" id="bstatus'+b.id+'"></span></div><div class="branch-info" id="binfo'+b.id+'"></div><button class="secondary" data-branch="'+(b.id-1)+'" '+(b===S?'disabled':'')+'>'+(b===S?'✓ Você está aqui':'Visitar fábrica')+'</button></article>').join('')+'</div>'+(maxPage>0?'<div class="network-paging"><button id="prevPage" aria-label="Página anterior" '+(networkPage===0?'disabled':'')+'>‹</button><span>Página '+(networkPage+1)+' de '+(maxPage+1)+'</span><button id="nextPage" aria-label="Próxima página" '+(networkPage===maxPage?'disabled':'')+'>›</button></div>':'')+'<p class="network-note">As filiais que você não está visitando depositam o dinheiro automaticamente, mesmo sem gerente. Na unidade atual, recolha o dinheiro ou contrate um gerente. Ganhos fora do jogo são calculados por até 2 horas.</p>';bindClose();$('openBranch').onclick=()=>{unlock();openBranch()};$('panel').querySelectorAll('[data-branch]').forEach(b=>b.onclick=()=>switchBranch(Number(b.dataset.branch)));if($('prevPage'))$('prevPage').onclick=()=>{networkPage--;renderNetwork();$('panel').scrollTop=0};if($('nextPage'))$('nextPage').onclick=()=>{networkPage++;renderNetwork();$('panel').scrollTop=0};updateNetworkPanel()}
+function updateNetworkPanel(){if(modalType==='shop'&&$('shopBalance'))$('shopBalance').textContent='$'+money(network.cash);if(modalType!=='network'||!$('netCash'))return;let t=networkTotals(),cost=nextCost(),remaining=Math.max(0,cost-network.cash);$('netCash').textContent='$'+money(network.cash);$('netCount').textContent=money(network.branches.length);$('netAuto').textContent=money(t.automatic);$('netRate').textContent='$'+money(t.rate);$('netEarned').textContent='$'+money(t.earned);$('netPending').textContent='$'+money(t.pending);$('netTarget').textContent=remaining?'Faltam $'+money(remaining)+' para inaugurar a próxima unidade.':'Você já tem dinheiro para inaugurar uma nova unidade!';$('netProgress').style.width=clamp(network.cash/cost*100,0,100)+'%';$('openBranch').textContent='Abrir '+branchName({id:network.branches.length+1})+' · $'+money(cost);$('openBranch').disabled=remaining>0;for(let b of network.branches.slice(networkPage*8,networkPage*8+8)){let status=$('bstatus'+b.id),info=$('binfo'+b.id);if(!status||!info)continue;status.textContent=b===S?'Unidade atual':branchStatus(b);let stock=branchOpen(b).reduce((n,i)=>n+b.stocks[i],0);info.innerHTML='<b>Equipe:</b> '+staffCount(b)+'/3 · <b>Prontos:</b> '+stock+'<br><b>Insumos:</b> '+branchOpen(b).reduce((n,i)=>n+b.raw[i],0)+' · <b>Produzidos:</b> '+money(b.produced)+'<br><b>Pedidos:</b> '+money(b.sales)+' · <b>Receita:</b> $'+money(b.earned)+'<br><b>A recolher:</b> $'+money(b.pending)+'<br><b>Já depositado:</b> $'+money(b.collected)+(b.owned.stocker&&b.owned.cashier?'<span class="network-status">~$'+money(rate(b))+'/min '+(autoDeposits(b)?'para a rede':'em vendas')+'</span>':'')+(b!==S?'<span class="network-status">Depósito automático</span>':'')}}
+function renderShop(){$('panel').innerHTML=head('Melhorias · '+branchName(S))+'<p>As melhorias valem somente para esta unidade. Caixa da rede: <b id="shopBalance">$'+money(S.cash)+'</b></p><div class="upgrade-list">'+upgrades.map(u=>{let owned=has(u.id),locked=!available(u),poor=S.cash<u.cost;return '<div class="upgrade"><div class="uicon">'+u.icon+'</div><div><h3>'+u.name+'</h3><small>'+u.desc+(locked?' Requer '+getUpgrade(u.requires).name+'.':'')+'</small></div><button data-buy="'+u.id+'" class="buy '+(owned?'done':locked||poor?'locked':'')+'" '+(owned||locked?'disabled':'')+'>'+(owned?'✓ Feito':locked?'🔒': '$'+money(u.cost))+'</button></div>'}).join('')+'</div>';bindClose();$('panel').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{unlock();let u=getUpgrade(b.dataset.buy);if(S.cash<u.cost){showToast('Faltam $'+money(u.cost-S.cash)+'.');fx('error');return}if(u.pad){closeModal();go(ST[u.id],u.id)}else buy(u.id)})}
+function renderHelp(){$('panel').innerHTML=head('Como jogar')+'<p>Toque no chão, use o joystick ou as setas/WASD. Os botões do rodapé também levam você até cada setor.</p>'+[['📦','Busque insumos','Vá ao almoxarifado para carregar matéria-prima.'],['🧴','Produza cosméticos','Leve os insumos a uma máquina. O número acima da máquina mostra insumos → produtos prontos. Ela produz mesmo quando você está longe.'],['📦','Embale e despache','As esteiras levam os cosméticos à bancada. Fique na área de embalagem para fechar as caixas. A esteira de saída leva as caixas à expedição, onde o pagamento é liberado.'],['💵','Receba o pagamento','Caminhe até a pilha de dinheiro para recolher a receita.'],['👥','Contrate a equipe','O abastecedor repõe insumos, o embalador despacha pedidos e o gerente recolhe a receita.'],['🏭','Amplie sua rede','Abra novas fábricas com o saldo comum. As unidades fora da sua visita depositam automaticamente.']].map(s=>'<div class="helpstep"><strong>'+s[0]+'</strong><div><b>'+s[1]+'</b><span>'+s[2]+'</span></div></div>').join('')+'<button id="helpOK" class="primary" style="margin-top:12px">Entendi!</button>';bindClose();$('helpOK').onclick=closeModal}
+function renderMenu(){let totals=networkTotals();$('panel').innerHTML=head('Sua rede')+'<div class="stats"><div class="stat"><b>'+money(totals.sales)+'</b><small>Pedidos</small></div><div class="stat"><b>$'+money(totals.earned)+'</b><small>Receita da rede</small></div><div class="stat"><b>'+network.branches.length+'</b><small>Fábricas</small></div></div><div class="settingsbuttons"><button class="primary" id="resume">Continuar jogando</button><button class="secondary" id="menuNetwork">Gerenciar fábricas</button><button class="secondary" id="menuSound">Som: '+(sound?'ligado':'desligado')+'</button><button class="secondary" id="menuHelp">Como jogar</button><button class="secondary" id="share">Compartilhar no WhatsApp</button><button class="secondary" id="home">Voltar à tela inicial</button><button class="secondary danger" id="reset">Reiniciar progresso</button></div><div class="version">Beleza Idle • V1.1 • Jogo fictício, sem anúncios.</div>';bindClose();$('resume').onclick=closeModal;$('menuNetwork').onclick=()=>showModal('network');$('menuSound').onclick=()=>{toggleSound();renderMenu()};$('menuHelp').onclick=()=>showModal('help');$('share').onclick=()=>{let url=location.protocol==='file:'?'':location.href.split('#')[0];let msg='Conheça Beleza Idle, um jogo gratuito e sem anúncios!'+(url?' '+url:'');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')};$('home').onclick=()=>{save();closeModal();active=false;syncZoomUI();$('gameUI').classList.add('hidden');$('start').classList.remove('hidden');$('play').textContent='▶ Continuar jogando'};$('reset').onclick=()=>{$('panel').innerHTML=head('Reiniciar toda a rede?')+'<p>Isso apaga todo o seu progresso salvo neste navegador.</p><div class="settingsbuttons"><button class="primary" id="cancelReset">Cancelar</button><button class="secondary danger" id="confirmReset">Apagar e começar de novo</button></div>';bindClose();$('cancelReset').onclick=renderMenu;$('confirmReset').onclick=()=>{try{localStorage.removeItem(SAVE);localStorage.removeItem(LEGACY)}catch(e){}location.reload()}}}
+// Input
+$('play').textContent=saved?'▶ Continuar jogando':'▶ Começar a jogar';$('play').onclick=startGame;$('helpStart').onclick=()=>showModal('help');$('sound').onclick=toggleSound;$('menu').onclick=()=>{save();showModal('menu')};$('shop').onclick=()=>showModal('shop');$('network').onclick=()=>{save();showModal('network')};$('goStock').onclick=()=>go(ST.supply,'supply');$('goShelf').onclick=()=>go(front(chooseShelf()),'shelf'+chooseShelf());$('goRegister').onclick=()=>go(ST.register,'register');$('goMoney').onclick=()=>go(ST.cash,'cash');$('modal').addEventListener('pointerdown',e=>{if(e.target===$('modal'))closeModal()});soundButton();
+window.addEventListener('keydown',e=>{if(menuPaused||e.key==='Escape')return;let k=e.key.length===1?e.key.toLowerCase():e.key;if(['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)){keys[k]=true;if(active)e.preventDefault()}if(e.key==='Escape'){if(paused)closeModal();else if(active)showModal('menu')}});window.addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false});window.addEventListener('blur',()=>{keys={};joy={x:0,y:0};$('knob').style.transform='translate(-50%,-50%)';save()});
+let joyPointer=null;function joyAt(e){let r=$('joystick').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.34),y=(e.clientY-r.top-r.height/2)/(r.width*.34),d=Math.hypot(x,y);joy={x:x/Math.max(1,d),y:y/Math.max(1,d)};$('knob').style.transform='translate(calc(-50% + '+joy.x*r.width*.27+'px),calc(-50% + '+joy.y*r.height*.27+'px))'}$('joystick').onpointerdown=e=>{e.preventDefault();unlock();joyPointer=e.pointerId;$('joystick').setPointerCapture(e.pointerId);joyAt(e)};$('joystick').onpointermove=e=>{if(e.pointerId===joyPointer)joyAt(e)};function endJoy(e){if(e.pointerId!==joyPointer)return;joyPointer=null;joy={x:0,y:0};$('knob').style.transform='translate(-50%,-50%)'}$('joystick').onpointerup=endJoy;$('joystick').onpointercancel=endJoy;$('joystick').onlostpointercapture=endJoy;
+canvas.addEventListener('pointerdown',e=>{if(!active||paused)return;let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=clickables.filter(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h).pop();if(hit){if((hit.id==='shelf1'&&!opened(1))||(hit.id==='shelf2'&&!opened(2))){showModal('shop');return}go(hit.p,hit.id);return}let p=unproject(x,y);if(p.x>=-.4&&p.y>=-.4&&p.x<=W+.4&&p.y<=H+.4)go({x:clamp(p.x,.35,W-.35),y:clamp(p.y,.35,H-.35)})});window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(started){if(document.hidden){if(menuPaused)networkClock=Date.now();else advanceNetwork(Date.now(),false,true);sleeping=true;save()}else{let elapsed=Date.now()-networkClock,gain=advanceNetwork(Date.now(),true);sleeping=false;if(elapsed>60000&&gain>0)showToast('Sua rede ganhou $'+money(gain)+' durante sua ausência.');save();refreshHUD();updateNetworkPanel()}}last=performance.now()});
+// Isometric renderer: hand-built vector scenery and animated characters.
+let CW=1,CH=1,scale=1,ox=0,oy=0,dpr=1,zoomMode=null,camOffset=0;const ISO=.54;function resize(){let r=canvas.getBoundingClientRect();CW=r.width;CH=r.height;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(CW*dpr);canvas.height=Math.round(CH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);syncZoomUI()}function zoomedIn(){return zoomMode===null?true:zoomMode}function classicZoom(){return active&&!zoomedIn()}function syncZoomUI(){let near=zoomedIn(),button=$('zoom');button.textContent=near?'−':'+';button.setAttribute('aria-label',near?'Diminuir letras':'Aumentar letras');button.title=near?'Diminuir letras':'Aumentar letras';$('gameUI').classList.toggle('zoom-out',!near);document.body.classList.toggle('zoom-original',active&&!near)}window.addEventListener('resize',resize);resize();$('zoom').onclick=()=>{zoomMode=!zoomedIn();syncZoomUI();measureHUD()};
+// The accessible HUD defines the camera safe area in both interface modes.
+let hudTop=155,hudBottom=190,hudSide=225,compactHUD={top:155,bottom:190,side:225};
+function readHUD(){const g=document.querySelector('.goal').getBoundingClientRect(),t=document.querySelector('.topbar').getBoundingClientRect(),b=document.querySelector('.dock').getBoundingClientRect();return{top:Math.ceil((CH>CW*1.15?g.bottom:t.bottom)+12),bottom:Math.ceil(CH-b.top+12),side:Math.ceil(g.right+8)}}
+function measureHUD(){if($('gameUI').classList.contains('hidden'))return;const actual=readHUD(),compact=classicZoom();let near=actual;if(compact){compactHUD=actual;document.body.classList.remove('zoom-original');try{near=readHUD()}finally{document.body.classList.add('zoom-original')}}hudTop=near.top;hudBottom=near.bottom;hudSide=near.side;$('app').style.setProperty('--toast-top',actual.top+'px')}
+if(typeof ResizeObserver!=='undefined'){const hudObserver=new ResizeObserver(measureHUD);for(const e of [document.querySelector('.topbar'),document.querySelector('.goal'),document.querySelector('.dock'),$('gameUI')])hudObserver.observe(e)}window.addEventListener('resize',measureHUD);
+function camera(){let portrait=CH>CW*1.15,small=CH<480;let left=active?(portrait?12:small?Math.min(hudSide,CW*.32):35):portrait?10:CW*.40,right=CW-12;let top=active?(portrait||small?hudTop:Math.max(110,hudTop)):portrait?48:24,bottom=active?CH-hudBottom:portrait?CH*.46:CH-20;let ww=Math.max(180,right-left),hh=Math.max(120,bottom-top);scale=Math.min(ww/(W+H+1.5),hh/((W+H)*ISO+3.1));if(active&&!portrait&&!small)scale=Math.min(scale,49);if(active){scale*=portrait?1.62:1.36;scale=Math.min(scale,hh/((W+H)*ISO+2.4)*1.08)}ox=(left+right)/2-(W-H)*scale/2;oy=top+(hh-((W+H)*ISO+2.4)*scale)/2+2.15*scale;let desired=0;if(active){let px=ox+(player.x-player.y)*scale;let lim=Math.max(0,((W+H)*scale-(right-left))/2);desired=clamp((left+right)/2-px,-lim,lim)}camOffset=active?lerp(camOffset,desired,.15):0;ox+=camOffset;}
+// Keep the previous compact text sizes even though the world stays enlarged.
+function fontScale(){if(!classicZoom())return scale;let portrait=CH>CW*1.15,small=CH<480,left=portrait?12:small?100:35,right=CW-12,top=Math.max(portrait?155:small?67:115,compactHUD.top),bottom=CH-Math.max(portrait?190:small?55:100,compactHUD.bottom);let v=Math.min(Math.max(180,right-left)/(W+H+1.5),Math.max(120,bottom-top)/((W+H)*ISO+3.1));return !portrait&&!small?Math.min(v,49):v}
+
+function p(x,y,z=0){return{x:ox+(x-y)*scale,y:oy+(x+y)*scale*ISO-z*scale}}
+function unproject(x,y){let a=(x-ox)/scale,b=(y-oy)/(scale*ISO);return{x:(a+b)/2,y:(b-a)/2}}
+function poly(points,fill,stroke=null,lw=1){ctx.beginPath();points.forEach((a,i)=>i?ctx.lineTo(a.x,a.y):ctx.moveTo(a.x,a.y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}}
+function line(a,b,color,w=1){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()}
+function roundRect(x,y,w,h,r,fill,stroke=null){ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(r,w/2,h/2));if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
+function ellipse(x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
+function cube(x,y,z,w,h,d,top,frontC,side,stroke=null){const a=p(x,y,z+d),b=p(x+w,y,z+d),c=p(x+w,y+h,z+d),e=p(x,y+h,z+d);poly([e,c,p(x+w,y+h,z),p(x,y+h,z)],frontC,stroke);poly([b,c,p(x+w,y+h,z),p(x+w,y,z)],side,stroke);poly([a,b,c,e],top,stroke)}
+function groundRect(x,y,w,h,col,stroke=null,z=0){poly([p(x,y,z),p(x+w,y,z),p(x+w,y+h,z),p(x,y+h,z)],col,stroke)}
+function text(str,x,y,size,color='#234e42',weight=800,align='center'){ctx.font=weight+' '+size+'px system-ui, sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(str,x,y)}
+function shadow(x,y,w=1,h=.6){let a=p(x,y);ellipse(a.x,a.y,w*scale*.72,h*scale*.45,'#345c4d26')}
+function floor(){// grassy island and shop foundation
+const sh=[p(-.35,-.35,-.25),p(W+.35,-.35,-.25),p(W+.35,H+.35,-.25),p(-.35,H+.35,-.25)];ctx.save();ctx.shadowColor='#235b4a42';ctx.shadowBlur=scale*.9;ctx.shadowOffsetY=scale*.5;poly(sh,'#c0a7d1');ctx.restore();cube(0,0,-.24,W,H,.24,'#f6f0f5','#b9a4ca','#9a82ae');for(let x=0;x<W;x++)for(let y=0;y<H;y++){let c=(x+y)%2?'#e7dfec':'#f4edf5';groundRect(x,y,1,1,c,'#dfd0e5')}groundRect(0,0,W,.14,'#bba5cd');groundRect(0,0,.14,H,'#bba5cd');groundRect(10.75,7.75,2.16,2.16,'#ced1da','#b1a6b8');for(let j=0;j<6;j++){groundRect(10.82,7.8+j*.34,.17,.19,'#f6ce69');groundRect(12.66,7.8+j*.34,.17,.19,'#f6ce69')}groundRect(.45,.42,2.72,1.57,'#e9d9bd','#d4b884');groundRect(9.08,4.36,2.75,1.46,'#e3d6ea','#c8afd1');for(let i=0;i<13;i++){groundRect(3.25+i*.39,3.18,.23,.065,'#d3b470');groundRect(3.25+i*.39,4.04,.23,.065,'#d3b470')}for(let i=0;i<5;i++)groundRect(.45,2.12+i*.60,.065,.32,'#d3b470');
+// Low rear walls leave the store fully visible.
+cube(-.12,-.15,0,W+.24,.19,1.77,'#f8fffa','#d9c9e3','#b1a0c2');cube(-.15,0,0,.2,5.2,1.55,'#f6fff5','#cbb8d7','#ded0ea');cube(-.1,-.02,.23,W+.1,.06,.17,'#b675c1','#a86fb5','#8f559e');cube(.02,.02,.23,.06,5.13,.17,'#b675c1','#a86fb5','#8f559e');
+// Wall signage and windows.
+for(let i=0;i<3;i++){let x=4.1+i*2.95;let a=p(x,-.0,.62),b=p(x+1.65,-.0,.62),c=p(x+1.65,-.0,1.43),d=p(x,-.0,1.43);poly([a,b,c,d],'#d9e8f2','#a2a8c4');line(p(x+.83,0,.63),p(x+.83,0,1.42),'#f7fff9',Math.max(1,scale*.045));line(p(x,0,1.03),p(x+1.65,0,1.03),'#f7fff9',Math.max(1,scale*.045))}
+let sp=p(2,-.01,1.14);ctx.save();ctx.translate(sp.x,sp.y);ctx.transform(1,ISO,0,1,0,0);roundRect(-scale*.72,-scale*.34,scale*1.44,scale*.68,scale*.1,'#9053a3');text('BELEZA',0,0,Math.max(5,fontScale()*.16),'white',900);ctx.restore();
+// entrance lettering
+let en=p(12.3,9.18,.02);text('DOCA',en.x,en.y,(classicZoom()?Math.max(6,fontScale()*.15):Math.max(13,scale*.24)),'#563669',900);}
+function label(s,pt,opts={}){if(!active)return{w:0,h:0};let classic=classicZoom(),fs=classic?(opts.fs||Math.max(9,Math.min(14,fontScale()*.34))):Math.round(Math.max(15,Math.min(22,(opts.fs||scale*.34)*1.35)));ctx.font='850 '+fs+'px system-ui';let w=ctx.measureText(s).width+(classic?16:18),h=fs+(classic?10:12),x=pt.x-w/2,y=pt.y-h/2;roundRect(x,y,w,h,Math.min(classic?8:9,h/2),opts.bg||'#fafff6',opts.stroke||'#a4c4b4');text(s,pt.x,pt.y+.5,fs,opts.color||'#174d3e',850);if(opts.p&&active){let hitW=Math.max(44,w+10),hitH=Math.max(44,h+10);clickables.push({x:pt.x-hitW/2,y:pt.y-hitH/2,w:hitW,h:hitH,p:opts.p,id:opts.id})};return{w,h}}
+function pad(pt,w,h,color,txt,id,sub){groundRect(pt.x-w/2,pt.y-h/2,w,h,color+'35',color);let pp=p(pt.x,pt.y,.04);let rw=w*scale*.63,rh=h*scale*.29;ellipse(pp.x,pp.y,rw,rh,color+'15');let a=p(pt.x,pt.y,.02);text(txt,a.x,a.y,Math.max(8,fontScale()*.27),'#356b56',900);if(sub)label(sub,p(pt.x,pt.y-.12,.47),{p:pt,id,bg:'#fffdf1',stroke:color,fs:Math.max(8,Math.min(12,fontScale()*.28))});if(active)clickables.push({x:a.x-scale*.8,y:a.y-scale*.45,w:scale*1.6,h:scale*.9,p:pt,id})}
+function cylinder(x,y,z,r,h,top,side,edge){let a=p(x,y,z),b=p(x,y,z+h),rx=r*scale*1.13,ry=r*scale*.46;roundRect(b.x-rx,b.y,rx*2,h*scale,Math.min(ry,4),side);ellipse(a.x,a.y,rx,ry,side);ellipse(b.x,b.y,rx,ry,edge||side);ellipse(b.x,b.y-1,rx*.88,ry*.83,top);line({x:b.x-rx*.6,y:b.y+ry*.6},{x:b.x-rx*.6,y:a.y-ry*.45},'#ffffff55',Math.max(1,scale*.045))}
+function drawWarehouseRack(){let x=.37,y=3.05,w=.73,h=1.75;shadow(x+.4,y+.85,.5,.9);for(let z of [.10,.58,1.06]){cube(x,y,z,w,h,.07,'#c5c8d5','#9294a7','#808397');for(let i=0;i<3;i++){let q=y+.28+i*.56;cube(x+.10,q-.18,z+.07,.48,.38,.30,'#ecd0ab','#c4a080','#a98163');groundRect(x+.31,q-.18,.08,.38,'#faebc9',null,z+.37)}}for(let xx of [x,x+w-.065])for(let yy of [y,y+h-.065])cube(xx,yy,0,.065,.065,1.50,'#b2b5c4','#787d91','#646b80');}
+function drawSupply(){shadow(1.8,1.3,1.3,.6);cube(.75,.65,0,2.1,1.02,.14,'#d2bccf','#b59ab8','#927a9a');for(let i=0;i<3;i++){let x=1.10+i*.68,y=1.18;let cs=[['#e1f9ef','#85bfb6','#6daba5'],['#f9e8fb','#c8a0d5','#a981b8'],['#fff1db','#ddbd85','#cda36a']][i];cylinder(x,y,.15,.26,.76,cs[0],cs[1],cs[2]);cylinder(x,y,.91,.12,.08,'#fffdf8','#9b9cab','#9b9cab');let q=p(x,y,.53);roundRect(q.x-scale*.15,q.y-scale*.08,scale*.30,scale*.17,2,'#ffffffc9');text('✦',q.x,q.y,scale*.14,'#6d477b',900)}let a=p(1.8,1.05,1.45);label('INSUMOS',a,{p:ST.supply,id:'supply',bg:'#fff2e1',stroke:'#d5ad83'});}
+function product(x,y,z,i,j=0){let cols=[['#dbfffb','#83d3ce','#53a8a7'],['#fff3ff','#d6a4df','#a47bb7'],['#fff2c9','#eeb59f','#cf8c8e']][i];if(i===1){cylinder(x+.13,y+.13,z,.145,.17,cols[0],cols[1],cols[2]);cylinder(x+.13,y+.13,z+.17,.15,.065,'#fffaff','#bca5ca','#bca5ca')}else{let h=i===2?.27:.39;cube(x,y,z,.27,.27,h,cols[0],cols[1],cols[2]);cube(x+.07,y+.06,z+h,.13,.15,.07,i===2?'#f7d07b':'#faf7fe','#d8bad6','#b49fbb');if(i===0)cube(x+.055,y+.045,z+h+.07,.22,.11,.055,'#fff','#cfb8da','#a18ab0');let a=p(x+.13,y+.28,z+h*.43);if(scale>14)line({x:a.x-scale*.055,y:a.y},{x:a.x+scale*.055,y:a.y},'#fff',Math.max(1,scale*.035))}}
+function drawShelf(i,preview=false){let s=shelfDefs[i],on=preview?i<2:opened(i),stock=preview?8-i:S.stocks[i],raw=preview?5:S.raw[i];if(!on){groundRect(s.x,s.y,s.w,s.h,'#eadcf177','#bfadd1');let a=p(s.x+s.w/2,s.y+s.h/2,.1);text('＋',a.x,a.y,scale*.58,'#b394c8',800);text(s.name,a.x,a.y+scale*.38,classicZoom()?Math.max(7,fontScale()*.25):Math.max(13,scale*.30),'#654179',850);label('🔒 '+(i===1?'240':'480'),p(s.x+s.w/2,s.y+.45,.72),{p:front(i),id:'shelf'+i,bg:'#f7eef9',stroke:'#c5b0d6',fs:Math.max(8,fontScale()*.27)});return}
+let x=s.x,y=s.y;shadow(x+s.w/2,y+.8,1.35,.5);cube(x,y,0,s.w,s.h,.23,'#e1d9e8','#b6a7c1','#9f8bb1');
+// Mixer, input gauge, output conveyor and finished cosmetics.
+cube(x+.05,y+.04,.23,.85,.78,.43,'#f6f2f9','#cbc2d6','#aa9bb7');cylinder(x+.48,y+.43,.65,.35,.74,'#f8f1fb','#c8bfd3','#a89bb5');cylinder(x+.48,y+.43,1.39,.16,.12,'#f4eaf8','#ad9bbd','#9b86b0');let gauge=p(x+.48,y+.43,1.02);roundRect(gauge.x-scale*.21,gauge.y-scale*.105,scale*.42,scale*.21,3,'#544661');roundRect(gauge.x-scale*.16,gauge.y-scale*.05,scale*.32*clamp(raw/capacity(i),0,1),scale*.10,2,s.color);let pipe=p(x+.7,y+.43,1.27),out=p(x+1.08,y+.43,.88);line(pipe,out,'#9e91ad',Math.max(3,scale*.10));
+cube(x+.93,y+.09,.23,1.07,.68,.36,'#dacfe4','#b4a5c3','#9a8aaa');cube(x+.91,y+.06,.59,1.12,.74,.07,'#626478','#45485f','#40445b');for(let j=0;j<7;j++)groundRect(x+.98+j*.145,y+.10,.052,.65,'#aeb2c1',null,.666);let moving=raw>0&&stock<capacity(i),phase=preview?((clock*.7)%1):moving?clamp(S.process[i]/productionTime(i),0,1):0;for(let j=0;j<Math.min(3,Math.ceil(stock/4));j++)product(x+1.02+((j*.34+phase*.20)% .78),y+.30,.67,i,j);if(moving){let q=p(x+.48,y+.43,1.58);ellipse(q.x,q.y,scale*.06,scale*.035,'#67ddbb');}
+let name=p(x+s.w/2,y+s.h+.03,1.44);let fs=classicZoom()?Math.max(7,fontScale()*.25):Math.round(Math.max(13,Math.min(18,scale*.34)));let width=Math.max(scale*.85,fs*s.name.length*.64+8);roundRect(name.x-width/2,name.y-fs*.65,width,fs*1.3,3,'#fff9fd','#c9b4d1');text(s.name,name.x,name.y,fs,'#573569',900);
+if(active){let pt=p(x+s.w/2,y+.38,1.94);label(raw+' → '+stock,pt,{p:front(i),id:'shelf'+i,bg:raw===0?'#ffefdf':'#fdf7ff',stroke:raw===0?'#d4aa8c':'#c5a2d2',fs:Math.max(9,Math.min(13,fontScale()*.32))});let f=p(front(i).x,front(i).y,.01);clickables.push({x:f.x-scale*.85,y:f.y-scale*.45,w:scale*1.7,h:scale*.9,p:front(i),id:'shelf'+i});if(moving){let q=p(x+s.w/2,y+.42,1.70),w=scale*.82;roundRect(q.x-w/2,q.y,w,4,2,'#d8c7e2');roundRect(q.x-w/2,q.y,w*phase,4,2,'#9b61b2')}}}
+function carton(x,y,z=0){cube(x-.18,y-.17,z,.36,.34,.30,'#f2d5ac','#c89c6d','#ad8058');groundRect(x-.045,y-.17,.09,.34,'#fff1cb',null,z+.302);let q=p(x,y+.17,z+.14);line({x:q.x-scale*.05,y:q.y},{x:q.x+scale*.05,y:q.y},'#fff7e7',Math.max(1,scale*.035))}
+function beltSegment(a,b,out=false){let horizontal=Math.abs(b.x-a.x)>.01,x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),l=dist(a,b),w=.46,base=.25,top=.37;cube(horizontal?x:x-w/2,horizontal?y-w/2:y,0,horizontal?l:w,horizontal?w:l,base,'#d5d2df','#a09aaa','#8a8499');cube(horizontal?x:x-w/2,horizontal?y-w/2:y,base,horizontal?l:w,horizontal?w:l,.12,'#555b70','#45475b','#393e51');let shift=(clock*(out?1.5:2.2))%.24;for(let v=shift;v<l;v+=.24){if(horizontal)groundRect(x+v,y-w/2+.06,Math.min(.065,l-v),w-.12,'#aeb7c8',null,top+.003);else groundRect(x-w/2+.06,y+v,w-.12,Math.min(.065,l-v),'#aeb7c8',null,top+.003)}let c='#e0b663';if(horizontal){line(p(x,y-w/2,top+.035),p(x+l,y-w/2,top+.035),c,Math.max(1,scale*.035));line(p(x,y+w/2,top+.035),p(x+l,y+w/2,top+.035),c,Math.max(1,scale*.035))}else{line(p(x-w/2,y,top+.035),p(x-w/2,y+l,top+.035),c,Math.max(1,scale*.035));line(p(x+w/2,y,top+.035),p(x+w/2,y+l,top+.035),c,Math.max(1,scale*.035))}}
+function drawConveyors(preview=false){let ids=preview?[0,1]:branchOpen(S);for(let i of ids){let r=inputRoute(i);beltSegment(r[0],r[1])}let r=inputRoute(0);for(let j=2;j<r.length;j++)beltSegment(r[j-1],r[j]);for(let j=1;j<outputRoute.length;j++)beltSegment(outputRoute[j-1],outputRoute[j],true);}
+function cargoItems(preview=false){let a=preview?[{item:0,duration:1,remaining:.25},{item:1,duration:1,remaining:.65}]:S.inTransit;let out=[];for(let t of a){let q=pointOnBelt(inputRoute(t.item),1-t.remaining/t.duration);out.push({d:q.x+q.y,f:()=>product(q.x-.135,q.y-.135,.38,t.item)})}let packed=preview?[{item:0,duration:1,remaining:.45}]:S.shipments;for(let t of packed){if(t.remaining<=0)continue;let q=pointOnBelt(outputRoute,1-t.remaining/t.duration);out.push({d:q.x+q.y,f:()=>carton(q.x,q.y,.38)})}return out}
+function drawDock(preview=false){let x=11.15,y=8.05;shadow(x+.65,y+.8,1,.6);cube(x,y,0,1.35,1.60,.17,'#aaa3b7','#8e869d','#726a81');cube(x+.09,y+.10,.17,1.17,.99,.80,'#f7f3f9','#c7bfda','#aba1c3');cube(x+.09,y+1.14,.17,1.17,.37,.55,'#a574bd','#8a5da4','#724a8d');let q=p(x+.67,y+1.51,.52);roundRect(q.x-scale*.25,q.y-scale*.10,scale*.50,scale*.18,2,'#d3edf3');for(let yy of [y+.31,y+1.23]){let a=p(x+1.38,yy,.13);ellipse(a.x,a.y,scale*.14,scale*.19,'#494657')}let door=p(x+.67,y+.11,.61);text('BELEZA',door.x,door.y,Math.max(5,fontScale()*.15),'#734387',900);cube(10.34,7.52,0,.87,.55,.095,'#dfbd91','#b29270','#9d7d5c');for(let i=0;i<Math.min(4,preview?2:S.shipments.filter(t=>t.remaining<=0).length);i++)carton(10.55+i%2*.36,7.75, .10+Math.floor(i/2)*.30);if(active){let a=p(10.35,7.60,1.12);label('EXPEDIÇÃO '+S.shipments.filter(t=>t.remaining<=0).length,a,{bg:'#fff7e8',stroke:'#d6b77e',fs:Math.max(8,fontScale()*.27)});}}
+function counter(){shadow(10.4,5.2,1.3,.6);cube(9.3,4.65,0,2.35,.82,.65,'#d6c8e5','#ac92c2','#8f76a7');cube(9.24,4.59,.65,2.47,.94,.14,'#fcf6ff','#d4c7de','#b8a7c8');cube(9.40,4.72,.79,1.24,.53,.09,'#646778','#44485b','#414457');for(let i=0;i<8;i++)groundRect(9.45+i*.14,4.77,.06,.43,'#afb4c3',null,.89);let waiting=active?S.backlog:[0,1,0,1];for(let i=0;i<Math.min(waiting.length,6);i++)product(10.75+(i%3)*.26,4.70+Math.floor(i/3)*.28,.80,waiting[i]);if((active&&saleTimer>0)||!active)carton(9.72,5.04,.90);let q=p(10.52,4.95,1.78);label('EMBALAGEM'+(active?' '+S.backlog.length:''),q,{p:ST.register,id:'register',bg:'#fff8fd',stroke:'#ceb3d7'});let a=p(9.95,5.48,.35);text('✦',a.x,a.y,scale*.36,'#fff5ff',950);if(active&&saleTimer>0){let t=p(10.5,4.1,1.62);roundRect(t.x-scale*.55,t.y,scale*1.1,5,3,'#dccde3');roundRect(t.x-scale*.55,t.y,scale*1.1*clamp(saleTimer/serviceTime(),0,1),5,3,'#a363b6')}}
+
+function cashPile(preview=false){let a=ST.cash,n=preview?48:S.pending;groundRect(a.x-.58,a.y-.48,1.16,.96,'#cde7b7','#83b77f');let layers=Math.min(7,Math.ceil(n/12));for(let i=0;i<layers;i++){let x=a.x-.27+(i%2)*.11,y=a.y-.18+(i%3)*.07,z=i*.075;cube(x,y,z,.52,.34,.075,'#9bdf95','#5aaf68','#408d55');groundRect(x+.20,y,.10,.34,'#f1e3b1',null,z+.076)}let pos=p(a.x,a.y,.56+layers*.04);label('$'+money(n),pos,{p:a,id:'cash',bg:n?'#fff2c7':'#f2f8e9',stroke:n?'#e0bd60':'#a9c7a1',color:'#457747'});}
+function plant(x,y){shadow(x,y,.4,.3);cube(x-.19,y-.19,0,.38,.38,.36,'#f1cead','#c18e68','#a57255');let a=p(x,y,.67),r=scale*.22;ellipse(a.x-r*.45,a.y+r*.3,r*.76,r,'#398e67');ellipse(a.x+r*.42,a.y+r*.2,r*.73,r*.96,'#59ad79');ellipse(a.x,a.y-r*.55,r*.72,r*1.1,'#77c58a')}
+function drawPerson(e,preview=false){let a=p(e.x,e.y),s=scale*1.16,walking=e.path?.length||e.role==='player'&&(Math.hypot(joy.x,joy.y)>.08||Object.values(keys).some(Boolean));let phase=e.walk||0,bob=walking?Math.abs(Math.sin(phase))*.045*s:0;let f=e.face||1;shadow(e.x,e.y,.39,.43);ctx.save();ctx.translate(a.x,a.y-bob);let skin=e.skin||'#efbf98',hair=e.role==='player'?'#3e322c':e.role==='cashier'?'#563b39':e.role==='stocker'?'#574538':'#665044';let sw=walking?Math.sin(phase)*s*.11:0;line({x:-s*.095,y:-s*.35},{x:-s*.13-sw,y:-s*.055},'#37534e',s*.115);line({x:s*.095,y:-s*.35},{x:s*.13+sw,y:-s*.055},'#37534e',s*.115);ellipse(-s*.13-sw,-s*.035,s*.095,s*.048,'#24423a');ellipse(s*.13+sw,-s*.035,s*.095,s*.048,'#24423a');roundRect(-s*.22,-s*.73,s*.44,s*.43,s*.13,e.color||'#549d83');if(e.role!=='customer'){roundRect(-s*.11,-s*.67,s*.23,s*.28,s*.04,'#f0fff0');text('✦',0,-s*.53,s*.18,'#9c59b2',950)}line({x:-s*.19,y:-s*.66},{x:-s*.27-sw*.45,y:-s*.38},e.color,s*.11);line({x:s*.19,y:-s*.66},{x:s*.27+sw*.45,y:-s*.38},e.color,s*.11);ellipse(-s*.27-sw*.45,-s*.37,s*.064,s*.078,skin);ellipse(s*.27+sw*.45,-s*.37,s*.064,s*.078,skin);ellipse(0,-s*.91,s*.25,s*.26,skin);ctx.beginPath();ctx.ellipse(0,-s*.97,s*.26,s*.20,0,Math.PI,2*Math.PI);ctx.lineTo(s*.23,-s*.93);ctx.quadraticCurveTo(s*.05,-s*1.12,-s*.24,-s*.92);ctx.fillStyle=hair;ctx.fill();ellipse(-s*.075+f*s*.025,-s*.90,s*.024,s*.032,'#493a32');ellipse(s*.075+f*s*.025,-s*.90,s*.024,s*.032,'#493a32');ctx.beginPath();ctx.arc(f*s*.03,-s*.83,s*.06,0,Math.PI);ctx.strokeStyle='#a76e57';ctx.lineWidth=Math.max(.7,s*.019);ctx.stroke();if(e.role==='customer'||e.role==='stocker'||e.role==='cashier'){roundRect(-s*.23,-s*1.105,s*.46,s*.12,s*.05,'#e3dcf1');roundRect(-s*.28,-s*.995,s*.56,s*.055,s*.025,'#c6b8df')}if(e.role==='player'){let count=preview?3:S.carry;for(let i=0;i<Math.min(4,Math.ceil(count/2));i++){let yy=-s*.43-i*s*.105;roundRect(s*.19,yy,s*.33,s*.14,s*.025,'#dcb480','#b68e5f');line({x:s*.35,y:yy},{x:s*.35,y:yy+s*.14},'#f5d9aa',Math.max(1,s*.025))}}else if(e.carry||e.item!=null){roundRect(s*.18,-s*.49,s*.22,s*.24,s*.035,'#f4deb0','#c6ab7b')}ctx.restore();if(e.role==='player'){let pos=p(e.x,e.y,1.42);poly([{x:pos.x-5,y:pos.y-3},{x:pos.x+5,y:pos.y-3},{x:pos.x,y:pos.y+4}],'#16886a');}if(e.role==='stocker'||e.role==='cashier'||e.role==='manager'){let pos=p(e.x,e.y,1.27);ellipse(pos.x,pos.y,Math.max(3,s*.09),Math.max(3,s*.09),'#6ada9c')}
+}
+function burst(x,y,c,n){for(let i=0;i<n;i++)particles.push({x,y,z:.3,vx:(Math.random()-.5)*1.5,vy:(Math.random()-.5)*1.5,vz:1+Math.random()*1.6,t:.65+Math.random()*.35,c})}
+function floatText(x,y,s,c){floaters.push({x,y,s,c,t:1.3,z:1.0})}
+function updateFX(dt){particles.forEach(a=>{a.x+=a.vx*dt;a.y+=a.vy*dt;a.z+=a.vz*dt;a.vz-=4*dt;a.t-=dt});particles=particles.filter(a=>a.t>0&&a.z>-.1);floaters.forEach(a=>{a.t-=dt;a.z+=dt*.7});floaters=floaters.filter(a=>a.t>0)}
+function effects(){for(let a of particles){let q=p(a.x,a.y,a.z);ctx.globalAlpha=clamp(a.t*2,0,1);ellipse(q.x,q.y,Math.max(1.5,scale*.07),Math.max(1.5,scale*.07),a.c);ctx.globalAlpha=1}for(let a of floaters){let q=p(a.x,a.y,a.z);ctx.globalAlpha=clamp(a.t*2,0,1);ctx.font='900 '+(classicZoom()?Math.max(11,fontScale()*.4):Math.round(Math.max(18,scale*.48)))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeText(a.s,q.x,q.y);ctx.fillStyle=a.c;ctx.fillText(a.s,q.x,q.y);ctx.globalAlpha=1}}
+function render(){camera();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,CW,CH);let bg=ctx.createRadialGradient(CW*.55,CH*.43,10,CW*.55,CH*.43,Math.max(CW,CH)*.8);bg.addColorStop(0,'#fff0f5');bg.addColorStop(1,'#d0b7dc');ctx.fillStyle=bg;ctx.fillRect(0,0,CW,CH);clickables=[];floor();groundRect(ST.supply.x-.58,ST.supply.y-.4,1.16,.8,'#dfc89c66','#d4b883');for(let i=0;i<3;i++)if(opened(i)||!active&&i<2){let q=front(i);groundRect(q.x-.65,q.y-.39,1.3,.78,'#b6e5cc88','#9bcbb2')}groundRect(ST.register.x-.7,ST.register.y-.48,1.4,.96,'#83cfb477','#7bbb9f');drawConveyors(!active);groundRect(ST.packWorker.x-.34,ST.packWorker.y-.27,.68,.54,'#d3bbdf77','#bda4d0');
+if(active){for(let id of ['stocker','cashier','manager']){let u=getUpgrade(id);if(!has(id)&&available(u)){let pt=ST[id];pad(pt,1.55,1.2,S.cash>=u.cost?'#65b98c':'#a4c3ae','+',id,u.name+' $'+u.cost);if(hireId===id){let q=p(pt.x,pt.y,.15);ctx.strokeStyle='#20956b';ctx.lineWidth=4;ctx.beginPath();ctx.arc(q.x,q.y,scale*.37,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(hireCharge/.85,0,1));ctx.stroke()}}}if(target){let a=p(target.x,target.y,.03);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(a.x,a.y,scale*.27,scale*.15,0,0,Math.PI*2);ctx.stroke();ellipse(a.x,a.y,scale*.085,scale*.045,'#2a9c76')}}
+let items=[{d:2.3,f:drawSupply},{d:4.8,f:drawWarehouseRack},{d:10.4+5.5,f:counter},{d:ST.cash.x+ST.cash.y,f:()=>cashPile(!active)},{d:20.0,f:()=>drawDock(!active)},...cargoItems(!active)];for(let i=0;i<3;i++){let s=shelfDefs[i];items.push({d:s.x+s.w/2+s.y+s.h,f:()=>drawShelf(i,!active)})}if(active){for(let e of [player,stocker,cashier,manager].filter(Boolean))items.push({d:e.x+e.y,f:()=>drawPerson(e)})}else{let demo=[{x:4.0,y:4.7,color:'#9054a6',role:'player',walk:clock*8},{x:10.55,y:5.98,color:'#a47acd',role:'cashier'},{x:5.1,y:2.7,color:'#4796cc',role:'stocker',carry:3},{x:11.85,y:6.45,color:'#d79b4c',role:'manager'}];for(let e of demo)items.push({d:e.x+e.y,f:()=>drawPerson(e,true)})}items.sort((a,b)=>a.d-b.d).forEach(a=>a.f());effects();}
+function tick(now){idleFrame=null;if(menuPaused||document.hidden||!active)return;let dt=clamp((now-last)/1000,0,.05);last=now;if(!reduceMotion)clock+=dt;if(active&&!document.hidden&&(!paused||modalType==='network')){S.seconds+=dt;if(!paused){playerMove(dt);interactions(dt)}updateStaff(dt);produce(S,dt,true);serve(dt);if(!paused)checkMission()}if(started&&!document.hidden){let wall=Date.now();if(wall-networkClock>=1000){advanceNetwork(wall,!active);updateNetworkPanel()}saveTimer+=dt;hudTimer+=dt;if(saveTimer>4){saveTimer=0;save()}if(hudTimer>.16){hudTimer=0;refreshHUD()}}updateFX(dt);if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show')}render();scheduleIdleFrame()}
+
+
+let idleFrame = null;
+let menuPaused = true;
+let effectLevel = 1;
+let reduceMotion = false;
+function scheduleIdleFrame() {
+  if (idleFrame === null && active && !menuPaused && !document.hidden) {
+    idleFrame = requestAnimationFrame(tick);
+  }
+}
+function stopIdleFrame() {
+  cancelAnimationFrame(idleFrame);
+  idleFrame = null;
+  keys = {};
+  joy = {x: 0, y: 0};
+  $('knob').style.transform = 'translate(-50%, -50%)';
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopIdleFrame();
+  else { last = performance.now(); scheduleIdleFrame(); }
+});
+
+$('menu').onclick = () => document.getElementById('ag-toggle').click();
+$('menu').setAttribute('aria-label', 'Menu do jogo');
+$('menu').title = 'Menu do jogo';
+$('sound').onclick = () => showModal('help');
+$('sound').textContent = '?';
+$('sound').title = 'Como jogar';
+$('sound').setAttribute('aria-label', 'Como jogar');
+window.alquimiaGame = {
+  id: 'beleza-idle',
+  music: false,
+  getSound: () => sound,
+  hasSave: () => !!load(),
+  activateAudio: unlock,
+  start(freshGame) {
+    stopIdleFrame();
+    if (freshGame) {
+      started = active = sleeping = false;
+      saved = null;
+      network = {cash: 40, branches: [fresh()], current: 0, sound, stamp: Date.now()};
+      S = network.branches[0];
+      bindWallet();
+      networkPage = saveTimer = hudTimer = offline = 0;
+      goalCache = '';
+      closeModal();
+    }
+    menuPaused = false;
+    last = performance.now();
+    startGame();
+    scheduleIdleFrame();
+  },
+  pause() {
+    if (menuPaused) return;
+    advanceNetwork(Date.now(), false, true); joyPointer = null;
+    menuPaused = true;
+    stopIdleFrame();
+    save();
+  },
+  resume() {
+    if (!menuPaused) return;
+    menuPaused = false;
+    last = performance.now();
+    networkClock = Date.now();
+    scheduleIdleFrame();
+    $('menu').focus({preventScroll:true});
+  },
+  save,
+  options(prefs) {
+    effectLevel = prefs.volume * prefs.effects;
+    reduceMotion = prefs.motion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.style.setProperty('--idle-type-scale', prefs.font / 100);
+    sound = prefs.sound; if(master) master.gain.value = .22 * effectLevel;
+  },
+  extraOptions(container) {
+    const help = document.createElement('details');
+    const title = document.createElement('summary');
+    title.textContent = 'Como jogar';
+    const instructions = document.createElement('p');
+    instructions.textContent = 'Use o controle circular, as setas ou WASD para se mover. Leve insumos às máquinas, embale os pedidos e recolha o dinheiro. A rede compartilha o saldo entre as fábricas.';
+    help.append(title, instructions);
+    container.append(help);
+  }
+};
+</script><script src="../js/catalog.js"></script><script src="../js/game.js"></script></body></html>

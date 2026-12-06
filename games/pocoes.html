@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101d1c">
+<title>Alquimia | O desafio das poções</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1718;--panel:#172725;--line:rgba(187,207,174,.16);--text:#f5f0dc;--muted:#a2b7ad;--jade:#a7e7bb;--gold:#e7c889;--danger:#ffab9e;--bottle-w:76px;--bottle-h:140px;--neck-h:24px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% -10%,#25453c 0,transparent 48%),radial-gradient(ellipse at 100% 95%,#182c28 0,transparent 42%),var(--bg);color:var(--text);overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}button:disabled{cursor:not-allowed;opacity:.4}button:not(:disabled):active{filter:brightness(.95)}.app{max-width:1000px;margin:auto;padding:clamp(12px,3vw,28px) clamp(12px,3.5vw,32px) 22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:13px;min-width:0}.mark{width:49px;height:49px;flex:none;border:1px solid #6b8b6f;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,#354f42,#172b29);box-shadow:inset 0 0 17px #9fdbac13,0 5px 18px #0003;color:var(--gold)}.mark svg{width:29px;height:29px}.eyebrow{font-size:calc((10px) * var(--puzzle-text-scale, 1));letter-spacing:.25em;color:var(--gold);font-weight:700;text-transform:uppercase}.brand h1{font-family:Georgia,serif;font-weight:400;letter-spacing:.045em;font-size:calc((clamp(23px,4.8vw,36px)) * var(--puzzle-text-scale, 1));margin:0;line-height:1.03}.brand p{color:var(--muted);font-size:calc((12px) * var(--puzzle-text-scale, 1));margin:4px 0 0}.icon-btn{height:40px;width:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:#142321b3;color:var(--muted);flex:none}.icon-btn svg,.action svg{width:19px;height:19px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.icon-btn:hover,.action:hover:not(:disabled){background:#263a32;color:var(--text);border-color:#78967b75}.top-actions{display:flex;gap:7px}.icon-btn.on{color:var(--jade);border-color:#87bd9560}.panel{margin-top:23px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(32,49,42,.8),rgba(15,28,28,.88));border-radius:22px;box-shadow:0 20px 60px #0003;overflow:hidden;position:relative}.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr;align-items:center;gap:0;padding:18px 23px;border-bottom:1px solid var(--line)}.stat{min-width:0;text-align:center}.stat+.stat{border-left:1px solid var(--line)}.stat:first-child{text-align:left}.small-label{text-transform:uppercase;color:var(--muted);font-size:calc((10px) * var(--puzzle-text-scale, 1));font-weight:650;letter-spacing:.14em;display:block}.stat-value{font-variant-numeric:tabular-nums;font-size:calc((25px) * var(--puzzle-text-scale, 1));line-height:1.12;display:block;font-weight:600;margin-top:4px}.stat:first-child .stat-value{color:var(--gold)}.stat .total{font-size:calc((13px) * var(--puzzle-text-scale, 1));color:var(--muted);font-weight:400}.level-link{background:none;border:0;padding:0;text-align:left;display:flex;align-items:center;gap:7px}.level-link svg{width:14px;height:14px;color:var(--gold);stroke:currentColor;fill:none;stroke-width:1.8}.progress{height:3px;background:#ffffff0a}.progress>div{height:100%;background:linear-gradient(90deg,#6cae85,#dcdda0);transition:width .18s ease;box-shadow:0 0 9px #a4dfbc50}.intro{text-align:center;padding:21px 14px 6px;min-height:72px}.intro h2{font-family:Georgia,serif;font-size:calc((clamp(19px,3vw,24px)) * var(--puzzle-text-scale, 1));font-weight:400;margin:0 0 5px}.intro p{margin:0;color:var(--muted);font-size:calc((13px) * var(--puzzle-text-scale, 1));line-height:1.5}.board{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:22px 17px;padding:23px 22px 30px;max-width:850px;min-height:223px;margin:auto;isolation:isolate}.board.large{--bottle-w:67px;--bottle-h:123px;gap:17px 11px}.slot{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;border:0;padding:9px 8px 6px;position:relative;min-width:calc(var(--bottle-w) + 16px);border-radius:18px;user-select:none;transition:background .08s ease,transform .08s ease;outline:none}.slot::after{content:"";position:absolute;bottom:25px;width:calc(var(--bottle-w) * .9);height:9px;background:#0006;filter:blur(5px);border-radius:50%;z-index:-1}.slot:hover:not(:disabled){background:#ffffff06}.slot.selected{background:#b6e1b31a;box-shadow:inset 0 0 0 1px #b6e1b344}.slot.selected .bottle{transform:translateY(-12px);filter:drop-shadow(0 0 8px #b0e7b962)}.slot.destination:not(.selected){box-shadow:inset 0 0 0 1px #a9e5ae46}.slot.destination:not(.selected)::before{content:"";position:absolute;top:0;width:5px;height:5px;border-radius:50%;background:var(--jade);box-shadow:0 0 10px var(--jade)}.slot.hint-source,.slot.hint-target{animation:hint 1s ease-in-out infinite alternate;box-shadow:inset 0 0 0 2px var(--gold)}.slot.hint-target{box-shadow:inset 0 0 0 2px var(--jade)}@keyframes hint{to{background:#b5dba72a}}.slot.shake{animation:shake .12s ease-in-out}@keyframes shake{25%,75%{transform:translateX(4px)}50%{transform:translateX(-4px)}}.bottle{position:relative;width:var(--bottle-w);height:calc(var(--bottle-h) + var(--neck-h));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .075s ease-out,filter .075s ease-out;transform-origin:50% 16%;pointer-events:none}.neck{position:absolute;top:7px;left:31%;width:38%;height:29px;border:1.5px solid #a7c8bb88;border-top:0;background:linear-gradient(90deg,#bcdbd219,transparent 45%,#c7f0d92e);z-index:2;border-radius:0 0 5px 5px}.lip{position:absolute;top:0;left:23%;width:54%;height:10px;border:1.5px solid #b5d4c5c0;border-radius:50% / 45%;background:#9bc8bf20;box-shadow:inset 0 2px 1px #d9f6e447,0 2px 3px #0006;z-index:3}.glass{position:relative;width:100%;height:var(--bottle-h);border:1.7px solid #a6c9ba89;border-radius:25px 25px 17px 17px / 23px 23px 17px 17px;overflow:hidden;background:linear-gradient(100deg,#c6e4d60b,transparent 30%,#b8e0d10a 80%,#a5d9c021);box-shadow:inset 2px 0 4px #d7e9dc1c,inset -3px 0 5px #d7e9dc14,0 4px 10px #0004}.glass::before{content:"";position:absolute;top:11px;bottom:15px;left:6px;width:4px;background:linear-gradient(180deg,#fff5,#fff1 45%,transparent);border-radius:5px;z-index:3;pointer-events:none}.glass::after{content:"";position:absolute;top:14px;bottom:10px;right:5px;width:3px;background:linear-gradient(180deg,#fff2,transparent,#fff2);border-radius:5px;z-index:3;pointer-events:none}.liquids{position:absolute;inset:4px 3px 3px;display:flex;flex-direction:column-reverse;border-radius:20px 20px 12px 12px;overflow:hidden}.segment{position:relative;height:25%;flex:none;display:grid;place-items:center;background:linear-gradient(90deg,#0002,transparent 20%,#fff2 58%,#0002 100%),linear-gradient(180deg,var(--light),var(--color) 35%,var(--dark));border-top:1px solid #ffffff35;box-shadow:inset 0 -1px 0 #0002}.segment:first-child{border-bottom-left-radius:10px;border-bottom-right-radius:10px}.segment.top-liquid{border-radius:48% 48% 0 0 / 11% 11% 0 0}.segment.top-liquid::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--light);border-radius:50%;opacity:.7;box-shadow:0 1px 2px #fff3}.segment::after{content:"";position:absolute;right:20%;top:38%;width:3px;height:3px;border-radius:50%;background:#fff6;box-shadow:-12px 6px 0 -1px #fff5,5px -4px 0 -1px #fff8}.segment .symbol{display:none;color:white;font-size:13px;line-height:1;text-shadow:0 1px 2px #0009;position:relative;z-index:1;font-weight:800}.show-symbols .segment .symbol{display:block}.tick{position:absolute;right:0;width:6px;border-top:1px solid #d6e4d132;z-index:2}.complete .glass{border-color:#afe1b7b3;box-shadow:0 0 13px #b9ecb827,inset 0 0 6px #fff1}.complete .bottle::after{content:"✓";position:absolute;right:-8px;top:-5px;width:19px;height:19px;font-size:12px;display:grid;place-items:center;color:#153024;background:#b1e6bb;border:2px solid #263d32;border-radius:50%;z-index:4}.slot-num{margin-top:9px;font-size:11px;line-height:1.2;color:#93aba2;font-variant-numeric:tabular-nums;letter-spacing:.06em}.complete .slot-num{color:var(--jade)}.slot.is-animating .bottle{visibility:hidden}.floating-bottle{position:fixed!important;z-index:20;pointer-events:none;will-change:transform;transition:none!important;filter:drop-shadow(0 8px 12px #0008)}.stream{position:fixed;z-index:19;pointer-events:none;width:5px;border-radius:5px;transform-origin:50% 0;opacity:0;box-shadow:0 0 8px var(--stream-color);background:var(--stream-color)}.message{min-height:42px;padding:6px 15px 13px;text-align:center;color:var(--muted);font-size:calc((13px) * var(--puzzle-text-scale, 1));line-height:1.4}.message.error{color:var(--danger)}.message.good{color:var(--jade)}.message.hint{color:var(--gold)}.controls{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;padding:16px 14px 19px;border-top:1px solid var(--line);background:#0c17182b}.action{min-height:41px;border:1px solid var(--line);border-radius:11px;background:#22332d;color:var(--text);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font-size:calc((13px) * var(--puzzle-text-scale, 1));font-weight:550}.action.primary{color:#163329;background:#b2deb9;border-color:#b2deb9;font-weight:750}.action.primary:hover:not(:disabled){background:#cee9cc;color:#122a22}.action.next{color:var(--jade);background:#243b2e}.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:15px;color:#8ea69b;font-size:calc((12px) * var(--puzzle-text-scale, 1))}.footer button{font-size:calc((12px) * var(--puzzle-text-scale, 1));background:none;border:0;color:#c1d6c5;text-decoration:underline;text-underline-offset:3px;padding:3px 0}.overlay{position:fixed;inset:0;background:#071310c9;backdrop-filter:blur(7px);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}.overlay.open{display:flex}.dialog{width:min(100%,420px);max-height:90vh;overflow:auto;padding:25px;border:1px solid #7ea28c62;background:linear-gradient(145deg,#2b4236,#142625);border-radius:22px;box-shadow:0 18px 70px #0007;text-align:center}.dialog .emblem{width:67px;height:67px;display:grid;place-items:center;margin:0 auto 15px;border:1px solid #d3c38277;border-radius:50%;background:radial-gradient(#e0cb8e29,#182f28);color:var(--gold);font-size:34px}.dialog h2{font-family:Georgia,serif;font-size:calc((29px) * var(--puzzle-text-scale, 1));font-weight:400;margin:0 0 8px}.dialog p{font-size:calc((14px) * var(--puzzle-text-scale, 1));color:var(--muted);line-height:1.6;margin:0 0 16px}.dialog .result{font-size:calc((34px) * var(--puzzle-text-scale, 1));color:var(--gold);font-weight:600;margin:12px 0 2px}.dialog .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}.dialog .actions .action{flex:1;min-width:100px}.level-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:19px 0}.level-cell{aspect-ratio:1;border:1px solid #b9d5bc27;border-radius:10px;background:#192e29;color:var(--muted);font-size:calc((15px) * var(--puzzle-text-scale, 1));position:relative}.level-cell.done{color:var(--jade);border-color:#91c3a15a;background:#31513b}.level-cell.current{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px #e7c88954}.level-cell .check{position:absolute;top:2px;right:4px;font-size:9px;color:var(--jade)}.rules{display:grid;gap:11px;margin:18px 0;text-align:left}.rule{display:flex;align-items:flex-start;gap:11px;line-height:1.5;font-size:calc((13px) * var(--puzzle-text-scale, 1));color:#dbe5d9}.rule b{color:var(--gold);font-size:calc((12px) * var(--puzzle-text-scale, 1));width:22px;height:22px;display:grid;place-items:center;flex:none;border-radius:50%;border:1px solid #c9ba7d6b}.rule span{display:block}.kbd{border:1px solid #97ac9e55;border-radius:4px;padding:1px 5px;font-size:calc((11px) * var(--puzzle-text-scale, 1));color:#d5e1d4}.confetti{position:fixed;top:-15px;width:7px;height:12px;border-radius:2px;pointer-events:none;z-index:45;animation:fall 1.2s linear forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(750deg);opacity:.1}}.sr-only{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(min-width:700px){.board:not(.large){--bottle-w:85px;--bottle-h:153px;gap:25px 22px;min-height:245px}.panel{margin-top:26px}.intro{padding-top:24px}}
+@media(max-width:500px){:root{--bottle-w:57px;--bottle-h:113px;--neck-h:22px}.app{padding:14px 10px 20px}.brand{gap:9px}.mark{width:40px;height:40px;border-radius:12px}.mark svg{width:23px;height:23px}.brand p{font-size:calc((10px) * var(--puzzle-text-scale, 1))}.eyebrow{font-size:calc((9px) * var(--puzzle-text-scale, 1))}.icon-btn{width:34px;height:34px;border-radius:9px}.icon-btn svg{width:17px;height:17px}.top-actions{gap:5px}.panel{margin-top:15px;border-radius:17px}.stats{padding:13px 14px}.stat-value{font-size:calc((22px) * var(--puzzle-text-scale, 1))}.small-label{font-size:calc((9px) * var(--puzzle-text-scale, 1))}.intro{padding-top:16px;min-height:64px}.intro p{font-size:calc((12px) * var(--puzzle-text-scale, 1))}.board{padding:17px 7px 18px;gap:12px 4px;min-height:170px}.board.large{--bottle-w:49px;--bottle-h:99px;--neck-h:20px;gap:10px 2px}.slot{padding:7px 5px 4px;min-width:calc(var(--bottle-w) + 10px);border-radius:12px}.glass{border-radius:20px 20px 13px 13px / 17px 17px 13px 13px}.neck{height:24px}.lip{height:8px}.slot-num{margin-top:6px;font-size:10px}.message{font-size:calc((12px) * var(--puzzle-text-scale, 1));min-height:34px;padding-bottom:9px}.controls{gap:6px;padding:12px 8px}.action{font-size:calc((12px) * var(--puzzle-text-scale, 1));padding:0 10px;gap:6px;min-height:38px}.action svg{width:17px;height:17px}.footer{font-size:calc((10px) * var(--puzzle-text-scale, 1));gap:7px;margin-top:11px}.footer button{font-size:calc((11px) * var(--puzzle-text-scale, 1))}.dialog{padding:21px}.dialog h2{font-size:calc((26px) * var(--puzzle-text-scale, 1))}}
+@media(max-width:345px){.board{--bottle-w:50px;--bottle-h:100px}.board.large{--bottle-w:43px;--bottle-h:88px}.brand p{display:none}.top-actions{gap:3px}.icon-btn{width:32px;height:32px}.action{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Responsive feedback: avoid expensive animated filters and slow easing at onset. */
+.slot{touch-action:manipulation;transition:background .08s linear}
+.slot:active{filter:none!important}
+.bottle{transition:transform .105s cubic-bezier(.16,.8,.25,1);will-change:transform}
+.slot.selected .bottle{filter:none}
+.slot.selected{box-shadow:inset 0 0 0 1px #b6e1b344,0 0 7px #b0e7b91f}
+.floating-bottle{filter:none;will-change:transform}
+@media(prefers-reduced-motion:reduce){.bottle{transition:none!important}}
+/* Musical note labels: enharmonic spellings share the same liquid and pitch. */
+.segment .symbol{font-size:14px;font-weight:800;text-align:center;line-height:1.03;white-space:nowrap;letter-spacing:-.015em;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000,0 0 5px #0009}
+.segment .symbol.enharmonic{font-size:10px;line-height:1.03}
+.segment .symbol span{display:block}
+@media(max-width:500px){.segment .symbol{font-size:13px}.segment .symbol.enharmonic{font-size:10px}}
+</style>
+<link rel="stylesheet" href="../css/game.css">
+<style>#soundBtn{display:none!important}</style>
+</head>
+<body>
+<main class="app" id="app">
+<header class="top">
+<div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5h10M17 5v12L7 32q-1.5 3 2 3h22q3.5 0 2-3L23 17V5M11 27h18M17 31h.1M23 23h.1"/><path d="M30 5v8M26 9h8M8 11v5M5.5 13.5h5"/></svg></div><div><div class="eyebrow">Laboratório arcano</div><h1>ALQUIMIA</h1><p>O desafio das poções · V1.4 · Edição musical</p></div></div>
+<div class="top-actions">
+<button class="icon-btn" id="symbolsBtn" title="Mostrar notas musicais" aria-label="Mostrar notas musicais" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
+<button class="icon-btn" id="soundBtn" title="Ativar som" aria-label="Ativar som" aria-pressed="false"></button>
+<button class="icon-btn" id="helpBtn" title="Como jogar" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg></button>
+</div>
+</header>
+<section class="panel" aria-label="Tabuleiro de poções">
+<div class="stats">
+<div class="stat"><span class="small-label">Fase</span><button class="level-link" id="levelBtn" title="Escolher fase"><span class="stat-value" id="levelText">01 <span class="total">/ 24</span></span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button></div>
+<div class="stat"><span class="small-label">Movimentos</span><span class="stat-value" id="movesText">0</span></div>
+<div class="stat"><span class="small-label">Recorde</span><span class="stat-value" id="bestText">—</span></div>
+</div>
+<div class="progress" role="progressbar" aria-label="Poções completas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill" style="width:0%"></div></div>
+<div class="intro"><h2 id="chapterText">O aprendiz</h2><p>Separe as cores. Cada frasco deve conter uma única poção.</p></div>
+<div id="board" class="board" role="group" aria-label="Frascos"></div>
+<div class="message" id="message" aria-live="polite">Escolha um frasco para começar.</div>
+<div class="controls">
+<button class="action" id="undoBtn"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg>Desfazer</button>
+<button class="action" id="resetBtn"><svg viewBox="0 0 24 24"><path d="M20 7a9 9 0 1 0 1 9M20 3v5h-5"/></svg>Reiniciar</button>
+<button class="action" id="hintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 15c0-2-3-3-3-7a7 7 0 1 1 14 0c0 4-3 5-3 7v1H8v-1Z"/></svg>Dica</button>
+<button class="action next" id="nextBtn"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>Próxima fase</button>
+</div>
+</section>
+<footer class="footer"><span id="campaignText">0 de 24 fases concluídas</span><span>Salvamento local · Offline · <button id="rulesLink">Regras</button></span></footer>
+</main>
+<div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle"><div class="dialog"><div class="emblem">✧</div><div class="eyebrow">Transmutação concluída</div><h2 id="winTitle">Poções perfeitas!</h2><p id="winSubtitle">Todas as cores foram separadas.</p><div class="result" id="winMoves">0</div><span class="small-label">Movimentos</span><div class="actions"><button class="action" id="winReplay">Jogar de novo</button><button class="action primary" id="winNext">Próxima fase</button></div><div class="actions" style="margin-top:9px"><button class="action" id="winClose">Ver tabuleiro</button></div></div></div>
+<div class="overlay" id="levelOverlay" role="dialog" aria-modal="true" aria-labelledby="levelTitle"><div class="dialog"><div class="eyebrow">Grimório de desafios</div><h2 id="levelTitle">Escolher fase</h2><p>24 desafios com 3 a 12 cores. Você pode jogar qualquer fase.</p><div class="level-grid" id="levelGrid"></div><div class="actions"><button class="action" id="levelClose">Voltar</button></div></div></div>
+<div class="overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog"><div class="eyebrow">Manual do alquimista</div><h2 id="helpTitle">Como jogar</h2><div class="rules"><div class="rule"><b>1</b><span>Toque em um frasco com líquido para selecioná-lo. Depois, toque no frasco de destino.</span></div><div class="rule"><b>2</b><span>Só é possível despejar em um frasco vazio ou cuja cor do topo seja igual à cor selecionada.</span></div><div class="rule"><b>3</b><span>As camadas consecutivas da mesma cor são transferidas juntas, até o limite de quatro camadas.</span></div><div class="rule"><b>4</b><span>Complete todos os frascos coloridos com quatro camadas da mesma cor. Os dois frascos auxiliares devem ficar vazios.</span></div><div class="rule"><b>♪</b><span>Cada cor tem uma nota musical afinada em A4 = 440 Hz. Ouça a nota ao selecionar ou despejar uma poção. Toque no botão de nota musical para mostrar as cifras de C a B, com sustenidos (♯) e bemóis (♭). As duas grafias de um semitom têm a mesma altura.</span></div><div class="rule"><b>5</b><span>Use Desfazer quando precisar voltar e Dica para encontrar um movimento que leva a uma solução. No computador, use <span class="kbd" style="display:inline">U</span> para desfazer e <span class="kbd" style="display:inline">H</span> para dica.</span></div></div><div class="actions"><button class="action primary" id="helpClose">Começar</button></div></div></div>
+<script src="../js/puzzle-support.js"></script>
+<script>
+(() => {
+
+'use strict';
+const session = new PuzzleSession('pocoes');
+let loudness = 1;
+const LEVELS = [{"board":[[0,1,2,1],[0,0,2,1],[2,0,1,2],[],[]],"path":[[1,3],[0,4],[4,3],[0,4],[3,0],[2,1],[0,3],[2,3],[2,0],[4,2],[1,2],[0,1]]},{"board":[[0,1,0,1],[0,2,1,2],[2,2,0,1],[],[]],"path":[[2,3],[1,4],[3,1],[1,3],[4,1],[0,3],[0,2],[0,3],[2,4],[1,2],[4,0],[0,1]]},{"board":[[0,2,0,3],[0,1,3,1],[2,2,2,0],[1,3,1,3],[],[]],"path":[[1,4],[3,1],[4,3],[3,5],[1,3],[0,4],[3,4],[5,3],[1,3],[2,0],[0,1],[0,2],[1,0]]},{"board":[[1,2,0,2],[1,2,1,0],[3,3,2,0],[3,3,1,0],[],[]],"path":[[3,4],[2,4],[0,5],[5,2],[1,4],[0,4],[1,3],[2,1],[0,5],[1,5],[1,0],[3,0],[3,2]]},{"board":[[2,2,1,0],[2,4,4,3],[0,3,1,0],[4,0,3,1],[4,2,1,3],[],[]],"path":[[4,5],[3,4],[5,3],[2,6],[2,5],[3,2],[0,3],[6,3],[0,5],[4,5],[0,4],[2,0],[3,2],[1,0],[1,3],[4,1],[3,4]]},{"board":[[4,2,0,1],[0,1,1,0],[3,3,3,4],[4,2,0,2],[3,4,2,1],[],[]],"path":[[4,6],[0,5],[6,5],[1,0],[1,5],[3,4],[0,1],[4,0],[3,1],[3,6],[2,3],[0,6],[4,3],[0,3],[2,4]]},{"board":[[3,2,1,0],[0,4,4,5],[2,2,5,1],[5,3,3,1],[0,4,2,3],[4,5,0,1],[],[]],"path":[[5,7],[0,5],[2,0],[3,6],[7,6],[0,6],[4,3],[0,4],[3,0],[1,2],[2,3],[4,2],[1,4],[5,1],[5,3],[4,5],[1,4]]},{"board":[[1,1,2,0],[1,0,5,3],[2,0,5,4],[4,3,4,3],[0,2,2,1],[5,5,4,3],[],[]],"path":[[3,6],[5,7],[3,5],[1,3],[7,3],[3,6],[2,3],[5,3],[2,5],[1,5],[2,1],[0,1],[0,2],[4,0],[4,2],[1,4],[1,0]]},{"board":[[0,0,4,5],[1,1,1,5],[6,4,0,2],[1,3,3,2],[3,2,6,5],[4,2,3,6],[0,6,4,5],[],[]],"path":[[6,8],[0,7],[8,7],[6,0],[4,7],[4,6],[5,6],[3,4],[5,3],[1,7],[4,5],[3,4],[3,1],[5,3],[0,5],[2,3],[2,0],[2,5],[6,2],[0,6]]},{"board":[[6,6,0,1],[5,5,2,4],[3,3,5,0],[2,6,1,4],[6,1,5,2],[1,2,3,4],[0,0,3,4],[],[]],"path":[[3,7],[6,7],[5,7],[0,3],[5,6],[1,7],[2,0],[1,5],[4,5],[2,4],[6,2],[0,6],[4,1],[3,4],[3,0],[5,3],[4,5],[0,4]]},{"board":[[3,1,2,5],[0,0,7,4],[5,6,5,4],[6,2,5,3],[1,1,1,3],[6,6,0,4],[2,2,3,4],[7,7,0,7],[],[]],"path":[[1,8],[5,8],[6,8],[2,8],[3,6],[7,1],[5,7],[2,3],[2,5],[0,2],[3,2],[3,0],[3,5],[1,9],[7,1],[7,9],[6,7],[4,7],[0,6],[0,4],[0,7]]},{"board":[[3,0,0,7],[6,2,0,7],[2,4,2,6],[5,5,4,1],[4,4,6,1],[5,5,6,1],[0,2,3,7],[1,3,7,3],[],[]],"path":[[6,8],[7,6],[1,8],[7,8],[6,7],[0,8],[1,0],[6,1],[0,6],[7,0],[3,7],[5,7],[2,5],[2,1],[4,7],[2,3],[1,2],[4,1],[5,1],[3,4],[5,3]]},{"board":[[8,2,4,5],[1,1,1,6],[4,1,0,5],[3,3,3,7],[0,6,8,5],[2,4,8,0],[7,7,7,0],[3,6,2,8],[6,2,4,5],[],[]],"path":[[2,9],[0,9],[8,10],[0,8],[4,10],[10,9],[5,2],[7,4],[0,7],[5,0],[8,5],[7,8],[4,0],[4,7],[1,7],[2,4],[6,4],[2,1],[5,2],[8,5],[3,6],[7,8],[7,3]]},{"board":[[5,5,7,3],[4,4,3,6],[3,8,7,6],[1,6,3,6],[2,2,2,0],[0,0,5,8],[8,1,1,8],[0,2,7,1],[7,4,4,5],[],[]],"path":[[3,10],[1,9],[3,1],[2,10],[10,3],[7,10],[2,7],[6,2],[10,6],[3,9],[6,3],[5,6],[2,6],[8,5],[1,2],[0,2],[8,1],[7,8],[0,8],[5,0],[4,5],[7,4],[7,5]]},{"board":[[9,9,3,2],[5,5,7,8],[3,3,6,7],[8,0,2,4],[2,2,6,7],[1,1,8,5],[0,0,3,4],[1,1,8,0],[6,6,5,4],[9,9,7,4],[],[]],"path":[[8,11],[3,10],[5,8],[11,10],[9,10],[6,10],[0,3],[1,5],[0,6],[9,1],[0,9],[2,11],[1,11],[4,11],[8,1],[4,2],[3,4],[2,8],[6,2],[7,3],[3,6],[7,3],[5,3],[7,5]]},{"board":[[8,9,9,8],[4,4,6,4],[5,2,4,7],[6,6,6,2],[7,1,8,9],[0,0,2,5],[1,7,8,9],[3,7,3,1],[5,3,3,1],[0,0,2,5],[],[]],"path":[[0,11],[4,0],[6,10],[0,10],[11,4],[6,0],[4,0],[7,4],[8,4],[2,6],[7,8],[1,2],[6,7],[4,6],[7,4],[8,7],[5,8],[3,5],[1,3],[2,1],[9,8],[2,9],[8,2],[5,8],[9,8],[9,5]]},{"board":[[1,1,1,3],[0,8,5,7],[5,0,0,8],[8,8,9,10],[3,5,9,3],[2,2,1,0],[9,6,6,4],[4,4,7,5],[6,10,7,4],[10,10,9,7],[2,2,3,6],[],[]],"path":[[1,11],[7,12],[12,1],[11,7],[7,11],[8,7],[6,7],[10,6],[8,11],[4,10],[9,11],[9,4],[3,9],[8,9],[6,8],[4,6],[3,6],[1,4],[1,3],[2,3],[5,1],[2,1],[4,2],[0,4],[5,0],[10,4],[5,10]]},{"board":[[4,5,5,9],[8,4,9,0],[7,4,6,1],[10,5,3,0],[5,4,9,3],[7,7,7,2],[9,10,0,10],[3,6,10,0],[1,1,1,3],[2,2,2,8],[6,6,8,8],[],[]],"path":[[7,11],[6,12],[11,6],[12,7],[6,11],[1,11],[0,1],[7,6],[3,11],[8,3],[2,8],[7,2],[3,7],[4,7],[3,0],[6,3],[4,6],[1,6],[4,1],[0,4],[1,0],[10,1],[2,10],[2,0],[9,1],[5,9],[5,2]]},{"board":[[9,4,8,2],[7,7,1,6],[3,3,7,3],[8,0,8,2],[1,6,6,9],[10,11,11,5],[10,10,10,7],[11,1,1,4],[5,5,5,11],[6,3,9,4],[0,9,0,2],[4,8,0,2],[],[]],"path":[[11,12],[10,13],[13,12],[11,10],[3,12],[0,12],[3,11],[0,11],[9,0],[10,3],[10,9],[3,10],[11,3],[0,11],[9,0],[7,11],[4,0],[1,4],[2,9],[1,7],[2,1],[9,2],[4,9],[7,4],[8,7],[5,8],[6,1],[5,7],[5,6]]},{"board":[[11,11,6,3],[6,6,3,9],[0,0,7,4],[5,1,1,8],[11,11,3,4],[9,9,9,2],[7,7,10,8],[8,8,0,7],[10,5,5,1],[2,2,0,4],[3,2,10,4],[1,5,6,10],[],[]],"path":[[9,12],[10,12],[4,12],[0,4],[2,12],[7,2],[7,9],[11,10],[11,0],[3,7],[8,3],[11,8],[3,11],[8,3],[6,7],[6,8],[2,6],[9,2],[10,8],[5,10],[1,5],[10,9],[1,10],[0,1],[4,10],[4,0]]},{"board":[[9,8,2,11],[8,4,0,10],[6,6,1,7],[7,10,10,9],[4,9,1,6],[5,5,8,8],[11,11,1,3],[4,4,5,5],[0,0,7,0],[1,6,2,3],[2,2,9,3],[10,7,11,3],[],[]],"path":[[10,12],[9,12],[3,10],[1,3],[8,1],[11,12],[0,11],[2,8],[6,12],[9,0],[2,6],[4,9],[9,2],[4,9],[10,4],[6,9],[0,10],[11,6],[5,0],[7,5],[8,11],[1,8],[7,1],[0,13],[4,0],[1,4],[13,1],[3,7],[11,3],[7,11]]},{"board":[[1,1,9,10],[0,0,1,3],[2,2,8,3],[10,10,2,8],[11,11,10,4],[11,11,0,5],[9,9,8,2],[5,0,6,3],[9,5,7,8],[7,4,4,1],[6,6,5,7],[4,7,6,3],[],[]],"path":[[11,12],[1,12],[9,1],[7,12],[2,12],[11,7],[8,2],[4,9],[10,8],[8,11],[10,8],[0,4],[5,8],[7,10],[7,5],[8,7],[8,0],[11,8],[9,11],[9,8],[3,13],[6,3],[6,13],[2,13],[0,6],[1,0],[3,2],[4,3],[5,1],[5,4]]},{"board":[[5,5,7,10],[1,1,4,5],[7,11,11,4],[4,4,5,10],[1,0,2,10],[3,9,7,11],[9,1,8,9],[8,8,8,3],[2,2,10,7],[11,0,2,0],[6,6,6,9],[0,3,3,6],[],[]],"path":[[8,12],[0,8],[12,0],[3,12],[4,12],[1,3],[8,12],[8,4],[4,8],[9,4],[9,8],[9,4],[2,1],[5,2],[2,9],[5,2],[0,2],[6,5],[10,5],[3,0],[11,10],[1,3],[7,11],[6,7],[6,1],[5,6],[11,5],[4,11],[4,1]]},{"board":[[1,1,2,6],[3,3,3,8],[2,2,10,4],[7,7,10,3],[6,0,6,2],[11,11,11,5],[4,8,8,9],[10,4,5,7],[9,9,5,4],[5,8,0,6],[11,10,9,0],[1,1,7,0],[],[]],"path":[[0,12],[4,0],[12,4],[4,12],[9,13],[4,9],[4,12],[12,13],[9,12],[10,12],[6,10],[11,12],[7,11],[9,6],[7,9],[8,7],[5,9],[8,9],[10,8],[2,7],[10,2],[10,5],[6,10],[7,6],[1,10],[3,1],[2,7],[3,7],[0,2],[11,3],[11,0]]}];
+const CAP=4;
+const COLORS=[
+ {name:'Rubi',color:'#e34e58',light:'#ff8e86',dark:'#ad253d',note:'C',flat:null,midi:60},
+ {name:'Safira',color:'#3f83e8',light:'#83b8ff',dark:'#2350a8',note:'D',flat:null,midi:62},
+ {name:'Ouro',color:'#e9b835',light:'#ffe58a',dark:'#ae7915',note:'E',flat:null,midi:64},
+ {name:'Esmeralda',color:'#40bc73',light:'#91f0ac',dark:'#208652',note:'F',flat:null,midi:65},
+ {name:'Ametista',color:'#9e68e2',light:'#d8a1ff',dark:'#673ca7',note:'G',flat:null,midi:67},
+ {name:'Coral',color:'#f38a3d',light:'#ffbd7a',dark:'#b95725',note:'A',flat:null,midi:69},
+ {name:'Turquesa',color:'#27bec0',light:'#94f4e8',dark:'#138288',note:'B',flat:null,midi:71},
+ {name:'Rosa',color:'#e75d9f',light:'#ffa8ce',dark:'#ac3572',note:'C♯',flat:'D♭',midi:61},
+ {name:'Lima',color:'#a8c944',light:'#e1f99c',dark:'#6b8b28',note:'D♯',flat:'E♭',midi:63},
+ {name:'Pérola',color:'#d6d6e8',light:'#fefcff',dark:'#898ba7',note:'F♯',flat:'G♭',midi:66},
+ {name:'Cobre',color:'#a66d49',light:'#d7a17e',dark:'#6c402d',note:'G♯',flat:'A♭',midi:68},
+ {name:'Índigo',color:'#5555bd',light:'#9894ef',dark:'#36347e',note:'A♯',flat:'B♭',midi:70}
+];
+const noteName=c=>COLORS[c].note+(COLORS[c].flat?'/'+COLORS[c].flat:'');
+const noteHz=c=>440*Math.pow(2,(COLORS[c].midi-69)/12);
+const $=id=>document.getElementById(id);
+const copy=s=>s.map(t=>t.slice());
+const full=t=>t.length===CAP&&t.every(c=>c===t[0]);
+const won=s=>s.every(t=>!t.length||full(t));
+const topColor=t=>t[t.length-1];
+const key=s=>s.map(t=>t.map(v=>v.toString(16)).join('')).join('|');
+const canonical=s=>s.map(t=>t.map(v=>v.toString(16)).join('')).sort().join('|');
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STORAGE='alquimia-pocoes-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{}
+let level=Number.isInteger(saved.level)&&saved.level>=0&&saved.level<LEVELS.length?saved.level:0;
+let best=saved.best&&typeof saved.best==='object'?saved.best:{};
+// V1.3 enables sound on first launch; subsequent mute preferences are retained.
+let sound=saved.soundVersion===2?saved.sound!==false:true,symbols=!!saved.symbols;
+let state=copy(LEVELS[level].board),history=[],moves=0,selected=-1,hint=null,busy=false,celebrated=false,focusIndex=-1,epoch=0;
+let audioCtx=null,audioMaster=null,noiseBuffer=null,audioGeneration=0;
+function validBoard(b){if(!Array.isArray(b)||b.length!==LEVELS[level].board.length)return false;let counts=Array(b.length-2).fill(0);for(const t of b){if(!Array.isArray(t)||t.length>4)return false;for(const x of t){if(!Number.isInteger(x)||x<0||x>=counts.length)return false;counts[x]++}}return counts.every(x=>x===4)}
+if(validBoard(saved.state)){state=copy(saved.state);history=Array.isArray(saved.history)?saved.history.filter(validBoard).map(copy):[];moves=Number.isInteger(saved.moves)&&saved.moves>=0?saved.moves:history.length;celebrated=won(state)}
+function save(){if (!session.started) return; try{localStorage.setItem(STORAGE,JSON.stringify({level,best,sound,soundVersion:2,symbols,state,history,moves}))}catch{}}
+function moveCount(s,i,j){if(i===j||i<0||j<0||!s[i]||!s[j])return 0;const a=s[i],b=s[j];if(!a.length||b.length===CAP||b.length&&topColor(a)!==topColor(b))return 0;let n=1;while(n<a.length&&a[a.length-1-n]===topColor(a))n++;return Math.min(n,CAP-b.length)}
+function apply(s,i,j){const n=moveCount(s,i,j);if(!n)return null;const b=s.slice();b[i]=s[i].slice(0,-n);b[j]=s[j].concat(s[i].slice(-n));return b}
+function setMessage(t,cls=''){ $('message').textContent=t;$('message').className='message'+(cls?' '+cls:'') }
+function chapter(n){return n<=2?'O aprendiz':n<=4?'O laboratório':n<=6?'O herbalista':n<=8?'O alquimista':n<=10?'O mestre':n<=12?'O grão-mestre':n<=14?'A arte da transmutação':n<=16?'O grimório secreto':n<=18?'O círculo arcano':'A pedra filosofal'}
+function paintTube(slot,t,i){
+ slot.classList.toggle('complete',full(t));
+ slot.setAttribute('aria-label',`Frasco ${i+1}: ${t.length?t.map(c=>COLORS[c].name+' ('+noteName(c)+')').join(', ')+' (de baixo para cima)':'vazio'}`);
+ const liquids=slot.querySelector('.liquids'),fragment=document.createDocumentFragment();
+ t.forEach((c,k)=>{const col=COLORS[c],seg=document.createElement('div');seg.className='segment'+(k===t.length-1?' top-liquid':'');seg.style.setProperty('--color',col.color);seg.style.setProperty('--light',col.light);seg.style.setProperty('--dark',col.dark);seg.innerHTML=`<span class="symbol${col.flat?' enharmonic':''}"><span>${col.note}</span>${col.flat?`<span>${col.flat}</span>`:''}</span>`;fragment.append(seg)});
+ liquids.replaceChildren(fragment);
+}
+function paint(){const board=$('board');board.className='board'+(state.length>=10?' large':'');const fragment=document.createDocumentFragment();state.forEach((t,i)=>{
+ const slot=document.createElement('button');slot.type='button';slot.className='slot';slot.dataset.i=i;slot.setAttribute('aria-pressed','false');
+ const bottle=document.createElement('div');bottle.className='bottle';bottle.setAttribute('aria-hidden','true');bottle.innerHTML='<div class="neck"></div><div class="lip"></div><div class="glass"><div class="liquids"></div><i class="tick" style="bottom:25%"></i><i class="tick" style="bottom:50%"></i><i class="tick" style="bottom:75%"></i></div>';
+ slot.append(bottle);const num=document.createElement('span');num.className='slot-num';num.textContent=String(i+1).padStart(2,'0');slot.append(num);slot.onclick=()=>choose(i);paintTube(slot,t,i);fragment.append(slot);
+ });board.replaceChildren(fragment);updateSelection();updateStats();if(focusIndex>=0){const target=board.children[focusIndex];if(target&&document.activeElement===document.body)target.focus({preventScroll:true})}}
+function updateSelection(){Array.from($('board').children).forEach((el,i)=>{el.classList.toggle('selected',i===selected);el.classList.toggle('hint-source',!!hint&&hint[0]===i);el.classList.toggle('hint-target',!!hint&&hint[1]===i);el.setAttribute('aria-pressed',String(i===selected))})}
+function updateStats(){ $('levelText').innerHTML=`${String(level+1).padStart(2,'0')} <span class="total">/ ${LEVELS.length}</span>`;$('movesText').textContent=moves;$('bestText').textContent=Number.isFinite(best[level])?best[level]:'—';$('chapterText').textContent=chapter(level+1);const total=state.length-2,done=state.filter(full).length,progress=Math.round(done/total*100);$('progressFill').style.width=progress+'%';$('progressFill').parentElement.setAttribute('aria-valuenow',progress);$('campaignText').textContent=`${Object.keys(best).filter(k=>Number.isInteger(+k)&&+k>=0&&+k<LEVELS.length&&Number.isFinite(best[k])).length} de ${LEVELS.length} fases concluídas`;$('undoBtn').disabled=busy||!history.length;$('resetBtn').disabled=busy;$('hintBtn').disabled=busy||won(state);$('nextBtn').disabled=busy||!won(state)||level===LEVELS.length-1;$('levelBtn').disabled=busy; }
+// Original sound effects synthesized locally with Web Audio; no downloads or music files.
+function ensureAudio(){
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio)return null;
+ if(!audioCtx||audioCtx.state==='closed'){
+  audioCtx=new Audio();audioMaster=audioCtx.createGain();audioMaster.gain.value=sound ? .65*loudness : 0;audioMaster.connect(audioCtx.destination);noiseBuffer=null;
+ }
+ return audioCtx;
+}
+function tone(t,f,end,duration,volume,type='sine',attack=.006){
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;
+ o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+duration);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+Math.min(attack,duration/3));g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ o.connect(g);g.connect(audioMaster);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+duration+.01);
+}
+function prepareNoise(){if(!noiseBuffer&&audioCtx){noiseBuffer=audioCtx.createBuffer(1,audioCtx.sampleRate,audioCtx.sampleRate);const d=noiseBuffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}}
+function warmAudio(){if(!sound)return;try{ensureAudio();prepareNoise()}catch{}}
+function water(t,duration,volume){
+ prepareNoise();
+ const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=noiseBuffer;
+ filter.type='bandpass';filter.Q.value=.65;filter.frequency.setValueAtTime(1100,t);filter.frequency.linearRampToValueAtTime(2100,t+duration*.55);filter.frequency.linearRampToValueAtTime(850,t+duration);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(volume,t+duration*.14);g.gain.setValueAtTime(volume*.85,t+duration*.65);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ src.connect(filter);filter.connect(g);g.connect(audioMaster);src.onended=()=>{src.disconnect();filter.disconnect();g.disconnect()};src.start(t,Math.random()*.2,duration);
+}
+function glass(t,pitch=1250,volume=.10){tone(t,pitch,pitch*.98,.14,volume,'sine');tone(t,pitch*2.31,pitch*2.27,.075,volume*.33,'sine');tone(t,pitch*.53,pitch*.5,.085,volume*.35,'triangle');}
+// Tuned, original bell-like instrument. The fundamental remains constant.
+function musicalNote(t,c,duration=.22,volume=.15){
+ if(!Number.isInteger(c)||!COLORS[c])return;
+ const f=noteHz(c);
+ tone(t,f,f,duration,volume,'sine',.008);
+ tone(t,f*2,f*2,duration*.68,volume*.22,'sine',.004);
+ tone(t,f*3,f*3,duration*.43,volume*.075,'sine',.004);
+}
+function play(kind,c=null,n=1){
+ if(!sound)return;
+ try{
+  const ctx=ensureAudio();if(!ctx)return;
+  const generation=audioGeneration;
+  const emit=()=>{
+   if(!sound||generation!==audioGeneration||ctx!==audioCtx||ctx.state!=='running')return;
+   try{
+    const t=ctx.currentTime+.012;
+    if(kind==='select'){if(c!==null){musicalNote(t,c,.24,.17);glass(t,1450,.022);}else glass(t,1450,.08);}
+    else if(kind==='cancel'){glass(t,900,.075);tone(t,240,160,.07,.035,'triangle');}
+    else if(kind==='error'){tone(t,235,135,.17,.12,'triangle');tone(t+.07,175,95,.16,.08,'sine');glass(t+.085,780,.045);}
+    else if(kind==='pour'){
+     const delay=reduced?.015:.025;water(t+delay,.10,.09);
+     const units=Math.max(1,Math.min(4,n));
+     for(let i=0;i<units;i++)musicalNote(t+delay+i*.045,c,units===1?.24:.115,units===1?.19:.13);
+     glass(t+(reduced?.125:.17),980,.026);
+    }
+    else if(kind==='complete'){if(c!==null){musicalNote(t,c,.28,.15);const f=noteHz(c)*2;tone(t+.095,f,f,.32,.105,'sine');tone(t+.095,f*2,f*2,.19,.025,'sine');}}
+    else if(kind==='win'){[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>{tone(t+i*.115,f,f,.37,.09,'sine');tone(t+i*.115,f*2,f*2,.22,.027,'sine')});}
+    else if(kind==='undo'){tone(t,650,330,.18,.075,'sine');glass(t+.095,1050,.055);}
+    else if(kind==='reset'){glass(t,850,.08);glass(t+.12,1200,.065);}
+    else if(kind==='hint'){musicalNote(t,c,.26,.15);glass(t+.12,1650,.035);}
+   }catch{}
+  };
+  const afterVisual=()=>requestAnimationFrame(()=>session.setTimer(emit,0));if(ctx.state==='running')afterVisual();else ctx.resume().then(afterVisual).catch(()=>{});
+ }catch{}
+}
+function setSound(on){
+ sound=on;audioGeneration++;togglePrefs();save();
+ try{if(sound)ensureAudio();if(audioCtx&&audioMaster){const t=audioCtx.currentTime;audioMaster.gain.cancelScheduledValues(t);audioMaster.gain.setValueAtTime(sound ? .65*loudness : 0,t);}}catch{}
+ if(sound)play('select');
+}
+function togglePrefs(){ $('app').classList.toggle('show-symbols',symbols);$('symbolsBtn').classList.toggle('on',symbols);$('symbolsBtn').setAttribute('aria-pressed',String(symbols));$('symbolsBtn').title=symbols?'Ocultar notas musicais':'Mostrar notas musicais';$('symbolsBtn').setAttribute('aria-label',$('symbolsBtn').title);$('soundBtn').classList.toggle('on',sound);$('soundBtn').setAttribute('aria-pressed',String(sound));$('soundBtn').title=sound?'Desativar som':'Ativar som';$('soundBtn').setAttribute('aria-label',$('soundBtn').title);$('soundBtn').innerHTML=sound?'<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3V9ZM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3V9ZM16 9l5 6M21 9l-5 6"/></svg>'}
+function invalid(i,msg){selected=-1;hint=null;updateSelection();setMessage(msg,'error');const el=$('board').children[i];if(el&&!reduced){if(el.shakeAnim)el.shakeAnim.cancel();if(el.animate)el.shakeAnim=el.animate([{transform:'translateX(0)'},{transform:'translateX(4px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:125,easing:'linear'});}play('error')}
+async function choose(i){if(busy||won(state))return;focusIndex=i;const t=state[i];if(selected===-1){if(!t.length){invalid(i,'Escolha um frasco que tenha líquido.');return}if(!hint||hint[0]!==i)hint=null;selected=i;updateSelection();setMessage(`Frasco ${i+1} selecionado${symbols?' · '+noteName(topColor(t)):''}. Escolha o destino.`);play('select',topColor(t));return}
+ if(selected===i){selected=-1;hint=null;updateSelection();setMessage('Seleção cancelada. Escolha outro frasco.');play('cancel');return}
+ const from=selected,n=moveCount(state,from,i);if(!n){if(t.length&&t.length<4&&topColor(t)!==topColor(state[from])){invalid(i,'As cores do topo precisam ser iguais. Escolha um frasco novamente.')}else{invalid(i,'Esse frasco está cheio. Escolha um frasco novamente.')}return}
+ const before=copy(state),next=apply(state,from,i),noteColor=topColor(state[from]),color=COLORS[noteColor].light;busy=true;hint=null;
+ const ticket=epoch;let animation;try{animation=animatePour(from,i,color,next)}catch{}updateStats();play('pour',noteColor,n);history.push(before);state=next;moves++;save();try{await animation}catch{}
+ if(ticket!==epoch)return;selected=-1;busy=false;const board=$('board');paintTube(board.children[from],state[from],from);paintTube(board.children[i],state[i],i);updateSelection();updateStats();save();if(won(state)){finish();return}if(full(state[i])){setMessage('Poção completa! Continue separando as outras cores.','good');play('complete',noteColor);}else if(!hasUsefulMoves(state))setMessage('Não há movimentos úteis. Desfaça uma jogada ou reinicie.','error');else setMessage('Escolha o próximo frasco.');}
+function hasUsefulMoves(s){return s.some((a,i)=>a.length&&s.some((b,j)=>moveCount(s,i,j)&&!(b.length===0&&a.every(x=>x===a[0]))))}
+function animatePour(i,j,color,next){if(reduced||!Element.prototype.animate)return Promise.resolve();const a=$('board').children[i],b=$('board').children[j];if(!a||!b)return Promise.resolve();const src=a.querySelector('.bottle'),dst=b.querySelector('.bottle');
+ // Read geometry once before mutating the DOM to avoid a forced layout in the animation setup.
+ const r=src.getBoundingClientRect(),q=dst.getBoundingClientRect(),glassHeight=src.querySelector('.glass').getBoundingClientRect().height;
+ const tr=getComputedStyle(src).transform,raised=tr==='none'?0:new DOMMatrixReadOnly(tr).m42;
+ const clone=src.cloneNode(true);clone.classList.add('floating-bottle');if(symbols)clone.classList.add('show-symbols');Object.assign(clone.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transformOrigin:'50% 5%'});clone.style.setProperty('--bottle-w',r.width+'px');clone.style.setProperty('--bottle-h',glassHeight+'px');
+ const direction=q.left+q.width/2>=r.left+r.width/2?1:-1,dx=q.left+q.width/2-r.left-r.width/2-direction*13,dy=q.top-r.top-26;
+ const stream=document.createElement('div');stream.className='stream';stream.style.setProperty('--stream-color',color);Object.assign(stream.style,{left:(q.left+q.width/2-2)+'px',top:(q.top-17)+'px',height:'33px'});
+ document.body.append(clone,stream);a.classList.add('is-animating');selected=-1;updateSelection();
+ const duration=210,tilt=`translate(${dx}px,${dy}px) rotate(${direction*-65}deg)`;
+ return new Promise(resolve=>{let anim,timer,liquidTimer,done=false;
+ const finish=()=>{if(done)return;done=true;session.clearTimer(timer);session.clearTimer(liquidTimer);clone.remove();stream.remove();a.classList.remove('is-animating');resolve()};
+ try{anim=clone.animate([{transform:'translate(0,0) rotate(0deg)',easing:'cubic-bezier(.12,.75,.25,1)'},{transform:tilt,offset:.32},{transform:tilt,offset:.67,easing:'cubic-bezier(.2,.6,.4,1)'},{transform:`translate(0,${-raised}px) rotate(0deg)`}],{duration,easing:'linear',fill:'forwards'});
+ stream.animate([{opacity:0},{opacity:0,offset:.29},{opacity:.95,offset:.34},{opacity:.95,offset:.65},{opacity:0,offset:.7},{opacity:0}],{duration,fill:'forwards'});
+ // Update the destination while the liquid flows, not only when the bottle lands.
+ liquidTimer=session.setTimer(()=>{if(!done){paintTube(b,next[j],j);const remaining=next[i].length;const segments=clone.querySelectorAll('.segment');for(let k=remaining;k<segments.length;k++)segments[k].remove();if(remaining)segments[remaining-1].classList.add('top-liquid');}},Math.round(duration*.55));
+ anim.finished.then(finish,finish);timer=session.setTimer(finish,duration+45);
+ }catch{finish()}})
+}
+function loadLevel(n){if(busy)return;epoch++;level=Math.max(0,Math.min(LEVELS.length-1,n));state=copy(LEVELS[level].board);history=[];moves=0;selected=-1;hint=null;celebrated=false;focusIndex=-1;closeAll();paint();save();setMessage('Escolha um frasco para começar.');}
+function undo(){if(busy||!history.length)return;epoch++;state=history.pop();moves=Math.max(0,moves-1);selected=-1;hint=null;celebrated=false;closeAll();paint();save();setMessage('Último movimento desfeito.');play('undo')}
+function finish(){const record=!Number.isFinite(best[level])||moves<best[level];if(record)best[level]=moves;save();updateStats();setMessage('Todas as poções foram organizadas!','good');if(celebrated)return;celebrated=true;$('winMoves').textContent=moves;$('winTitle').textContent=level===LEVELS.length-1?'Obra-prima arcana!':'Poções perfeitas!';$('winSubtitle').textContent=record?'Novo recorde nesta fase!':`Seu recorde nesta fase: ${best[level]} movimentos.`;$('winNext').textContent=level===LEVELS.length-1?'Escolher fase':'Próxima fase';play('win');openOverlay('winOverlay');if(!reduced){for(let i=0;i<26;i++){const p=document.createElement('div');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=COLORS[i%COLORS.length].light;p.style.setProperty('--drift',(Math.random()*130-65)+'px');p.style.animationDelay=Math.random()*.3+'s';document.body.append(p);session.setTimer(()=>p.remove(),1550)}}}
+function openOverlay(id){closeAll();const o=$(id);o.classList.add('open');const btn=o.querySelector('button');if(btn)btn.focus({preventScroll:true})}
+function closeAll(){document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'))}
+function levelPicker(){if(busy)return;const grid=$('levelGrid');grid.innerHTML='';LEVELS.forEach((_,i)=>{const btn=document.createElement('button');btn.className='level-cell'+(i===level?' current':'')+(Number.isFinite(best[i])?' done':'');btn.textContent=i+1;btn.setAttribute('aria-label',`Fase ${i+1}${Number.isFinite(best[i])?', concluída':''}`);if(Number.isFinite(best[i])){const c=document.createElement('span');c.className='check';c.textContent='✓';btn.append(c)}btn.onclick=()=>loadLevel(i);grid.append(btn)});openOverlay('levelOverlay')}
+// Every initial board is generated by reversing legal moves from a solved board.
+// The route is verified offline and also provides immediate hints on known states.
+function knownHint(s){let p=copy(LEVELS[level].board);for(const [a,b] of LEVELS[level].path){if(key(p)===key(s))return [a,b];p=apply(p,a,b)}return null}
+function solve(s,limit=100000,ms=550){const visited=new Set(),start=performance.now();let nodes=0,cut=false;const solved=won(s);if(solved)return {move:null,cut:false};
+ function dfs(p,first,depth){if(won(p))return first;if(++nodes>limit||depth>100||((nodes&127)===0&&performance.now()-start>ms)){cut=true;return null}const k=canonical(p);if(visited.has(k))return null;visited.add(k);const opts=[],srcSeen=new Set();for(let i=0;i<p.length;i++){const a=p[i];if(!a.length||full(a))continue;const srcKey=a.join(',');if(srcSeen.has(srcKey))continue;srcSeen.add(srcKey);const dstSeen=new Set();for(let j=0;j<p.length;j++){const b=p[j],n=moveCount(p,i,j);if(!n)continue;const dstKey=b.join(',');if(dstSeen.has(dstKey))continue;dstSeen.add(dstKey);if(!b.length&&a.every(x=>x===a[0]))continue;let score=(b.length?12:0)+(b.length+n===4?14:0)+(a.length===n?7:0)+n*2-(b.length===0?2:0);if(a.length>n&&a[a.length-n-1]!==topColor(a))score+=4;opts.push([score,i,j])}}opts.sort((a,b)=>b[0]-a[0]);for(const [_,i,j] of opts){if(cut)return null;const r=dfs(apply(p,i,j),first||[i,j],depth+1);if(r)return r}return null}
+ return {move:dfs(s,null,0),get cut(){return cut}}}
+function showHint(){if(busy||won(state))return;selected=-1;hint=null;const direct=knownHint(state);if(direct){displayHint(direct);return}setMessage('Procurando um caminho para resolver a fase…','hint');const ticket=++epoch;busy=true;updateStats();updateSelection();session.setTimer(()=>{if(ticket!==epoch)return;let r;try{r=solve(state)}catch{r={move:null,cut:true}}busy=false;updateStats();if(r.move)displayHint(r.move);else{setMessage(r.cut?'Não encontrei uma solução dentro do limite da busca. Tente desfazer um movimento.':'Este caminho parece bloqueado. Desfaça um movimento e tente novamente.','error')}},20)}
+function displayHint(m){hint=m;selected=m[0];updateSelection();setMessage(`Dica: despeje do frasco ${m[0]+1} para o frasco ${m[1]+1}.`,'hint');play('hint',topColor(state[m[0]]))}
+$('undoBtn').onclick=undo;$('resetBtn').onclick=()=>{loadLevel(level);play('reset')};$('hintBtn').onclick=showHint;$('nextBtn').onclick=()=>loadLevel(level+1);$('levelBtn').onclick=levelPicker;$('winReplay').onclick=()=>loadLevel(level);$('winNext').onclick=()=>level===LEVELS.length-1?levelPicker():loadLevel(level+1);$('winClose').onclick=closeAll;$('levelClose').onclick=closeAll;$('helpBtn').onclick=$('rulesLink').onclick=()=>openOverlay('helpOverlay');$('helpClose').onclick=closeAll;$('symbolsBtn').onclick=()=>{symbols=!symbols;session.store('symbols',symbols);togglePrefs();save()};$('soundBtn').onclick=()=>setSound(!sound);document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeAll()}));document.addEventListener('keydown',e=>{if(!session.active)return;if(e.key==='Escape'){if(document.querySelector('.overlay.open'))closeAll();else if(!busy){selected=-1;hint=null;updateSelection();setMessage('Seleção cancelada.');play('cancel')}return}if(document.querySelector('.overlay.open')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='u'){e.preventDefault();undo()}if(e.key.toLowerCase()==='h'){e.preventDefault();showHint()}});
+
+
+symbols = session.read('symbols', String(symbols)) === 'true';
+let savedGame = validBoard(saved.state);
+window.alquimiaGame = {
+  id: 'pocoes', music: false, getSound: () => sound,
+  hasSave: () => savedGame,
+  activateAudio() { const ctx = ensureAudio(); prepareNoise(); ctx?.resume().catch(() => {}); },
+  start(fresh) {
+    if (fresh) session.reset();
+    session.start();
+    if (fresh) { best = {}; busy = false; loadLevel(0); }
+    else { togglePrefs(); paint(); if (won(state)) setMessage('Fase concluída! Escolha a próxima fase.', 'good'); }
+    save(); savedGame = true;
+  },
+  pause() { session.pause(); audioGeneration++; },
+  resume() { session.resume(); },
+  save,
+  options(p) {
+    document.documentElement.style.setProperty('--puzzle-text-scale', p.font / 100 || 1);
+    loudness = p.volume * p.effects;
+    sound = p.sound;
+    reduced = p.motion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (audioMaster) audioMaster.gain.value = sound ? .65*loudness : 0;
+    togglePrefs();
+  },
+  resetOptions() {
+    symbols = false;
+    session.store('symbols', false);
+    togglePrefs(); save();
+  },
+  extraOptions(container) {
+    session.select(container, 'Identificação das poções', [['colors','Cores'],['notes','Cores e notas musicais']], symbols ? 'notes' : 'colors', value => {
+      symbols = value === 'notes'; session.store('symbols', symbols); togglePrefs(); save();
+    });
+  }
+};
+
+})();
+</script>
+<script src="../js/catalog.js"></script>
+<script src="../js/game.js"></script>
+</body>
+</html>

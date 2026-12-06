@@ -1,0 +1,30 @@
+const catalog = [
+  ['pocoes','Alquimia das Poções','1.4',0,'Separe as cores, organize os frascos e descubra a harmonia de cada poção.','alquimia-pocoes-v1'],
+  ['tile-fruit','Tile Fruit Musical','1.1',0,'Reúna três frutas iguais na bandeja e ouça as notas de cada peça.','alquimia-musical-tiles-v1'],
+  ['memoria','Jardim da Memória','1.1',0,'Vire as cartas e encontre os pares escondidos neste jardim.','alquimia-jardim-memoria-v1'],
+  ['farmacia-idle','Farmácia Idle','2.4',1,'Cuide da farmácia, contrate funcionários e expanda sua rede de filiais.','farmacia-idle-network-v2','farmacia-idle-v1'],
+  ['beleza-idle','Beleza Idle','1.1',1,'Produza cosméticos, embale pedidos e expanda sua rede de fábricas.','beleza-idle-network-v1','beleza-idle-legacy-v1'],
+  ['fazenda-idle','Fazenda Idle','3.0',1,'Cuide da produção, gerencie sua equipe e expanda suas fazendas.','fazenda-idle-network-v1']
+].map(([id,name,version,group,description,...keys])=>({id,name,version,group,description,keys}));
+const categories=['Raciocínio e memória','Simulação e gerenciamento'];
+function whatsapp(url,title){
+  return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);
+}
+const counterService=new URL('../contador/',document.currentScript.src).href;
+async function showCounter(element){
+  if(!/^https?:$/.test(location.protocol)||['localhost','127.0.0.1'].includes(location.hostname))return;
+  try{
+    const key=location.host+location.pathname.replace(/index\.html$/,'');
+    const response=await fetch(counterService+key.replace(/\/$/,'')+'.svg?label=acessos',{cache:'no-store'});
+    if(!response.ok)return;
+    const svg=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
+    const value=svg.documentElement.getAttribute('aria-label')||svg.querySelector('title')?.textContent||'';
+    const label=Array.from(svg.querySelectorAll('text')).map(node=>node.textContent.trim()).reverse().find(label=>/^[\d,]+$/.test(label));
+    const match=value.match(/acessos:\s*([\d,]+)$/i)||(label && [label,label]);
+    if(match)element.textContent=match[1].replaceAll(',','').padStart(8,'0');
+  }catch{}
+}
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register(new URL('../sw.js',document.currentScript.src)).then(()=>navigator.serviceWorker.ready).then(reg=>reg.active?.postMessage('cache-current-game')).catch(()=>{});
+}
+
