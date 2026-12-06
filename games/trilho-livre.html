@@ -27,14 +27,51 @@ function rect(x,y,a,b,color){ctx.fillStyle=color;ctx.fillRect(x,y,a,b)}
 function oval(x,y,a,b,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,Math.PI*2);ctx.fill()}
 function point(l,z){const s=11/(11+z);return [w/2+l*spacing*s,horizon+(ground-horizon)*s,s]}
 function stripe(l,r,z,far,color){poly(color,[point(l,z),point(r,z),point(r,far),point(l,far)])}
+// Local civil time, with a stylized 06:00 sunrise and 18:00 moonrise.
+const skyStops=[
+ [0,0x091330,0x29345e,1],[5,0x101b40,0x494267,.94],
+ [6,0x565b94,0xffad79,.52],[7.5,0x3e97e5,0x80e1d5,0],
+ [16.5,0x3e97e5,0x80e1d5,0],[18,0x665397,0xff9165,.45],
+ [19.5,0x151e48,0x424169,.9],[21,0x091330,0x29345e,1],[24,0x091330,0x29345e,1]
+];
+function mixColor(a,b,t){
+ const channel=shift=>Math.round(((a>>shift)&255)*(1-t)+((b>>shift)&255)*t);
+ return 'rgb('+channel(16)+','+channel(8)+','+channel(0)+')';
+}
+function daylightAt(date){
+ const hour=date.getHours()+date.getMinutes()/60+date.getSeconds()/3600;
+ const i=skyStops.findIndex(stop=>stop[0]>hour);
+ const a=skyStops[i-1],b=skyStops[i],t=(hour-a[0])/(b[0]-a[0]);
+ const sun=hour>=6 && hour<18;
+ const phase=((hour-(sun?6:18)+24)%24)/12;
+ return {sun,phase,top:mixColor(a[1],b[1],t),bottom:mixColor(a[2],b[2],t),night:a[3]+(b[3]-a[3])*t};
+}
+let skyTime=-1,nightLight=0,windowLight='';
 function prepareSky(){
- skyline=document.createElement('canvas');
+ skyline ||= document.createElement('canvas');
  skyline.width=Math.ceil(w);skyline.height=Math.ceil(horizon+2);
+ const now=new Date(),light=daylightAt(now);
+ skyTime=Math.floor(now.getTime()/5000);nightLight=light.night;
+ windowLight=mixColor(0x2c4167,0xffce75,nightLight);
  const g=skyline.getContext('2d'), sky=g.createLinearGradient(0,0,0,horizon);
- sky.addColorStop(0,'#3e97e5');sky.addColorStop(1,'#80e1d5');
+ sky.addColorStop(0,light.top);sky.addColorStop(1,light.bottom);
  g.fillStyle=sky;g.fillRect(0,0,w,horizon+2);
- g.fillStyle='#ffe04d';g.beginPath();g.arc(w*.77,h*.14,h*.07,0,Math.PI*2);g.fill();
- g.fillStyle='#5788a9';
+ g.fillStyle='#fff2d4';g.globalAlpha=nightLight**3;
+ for(let i=1;i<=68;i++){
+  const x=w*((i*.61803398875)%1),y=horizon*((i*i*.17321)%1)*.82;
+  g.fillRect(x,y,i%4===0?2:1,i%4===0?2:1);
+ }
+ g.globalAlpha=1;
+ const angle=light.phase*Math.PI;
+ const x=w*(.5-.43*Math.cos(angle)),y=horizon*(1-.79*Math.sin(angle)),r=h*(light.sun ? .044 : .031);
+ g.fillStyle=light.sun?'#ffe04d':'#fff3cd';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+ if(!light.sun){
+  g.fillStyle='#d8d2b7';
+  for(const [dx,dy,size] of [[-.31,-.25,.16],[.24,.21,.20],[-.18,.46,.10]]){
+   g.beginPath();g.arc(x+dx*r,y+dy*r,r*size,0,Math.PI*2);g.fill();
+  }
+ }
+ g.fillStyle=mixColor(0x5788a9,0x192440,nightLight);
  for(let i=0;i<38;i++){const bw=w/32,bh=h*(.035+Math.abs(Math.sin(i*34))*.13);g.fillRect(i*bw,horizon-bh,bw-1,bh)}
 }
 function scenery(){
@@ -54,7 +91,7 @@ function scenery(){
  const [x,y,s]=point(side*1.8,Math.max(z,-10.9)),[fx,fy,fs]=point(side*1.8,z+6);let tall=spacing*(1.3+.32*Math.sin(i+block));const edge=x+side*spacing*s*1.5;
  poly(side<0?'#a53e53':'#4d6d82',[[x,y],[fx,fy],[fx,fy-tall*fs],[x,y-tall*s]]);
  rect(Math.min(x,edge),y-tall*s,Math.abs(edge-x),tall*s,side<0?'#f97950':'#75bd97');
- for(let j=1;j<=3;j++){const wx=x+side*j*.3*spacing*s;rect(wx,y-tall*s*.8,.15*spacing*s,tall*s*.23,'#2c4167')}
+ for(let j=1;j<=3;j++){const wx=x+side*j*.3*spacing*s;rect(wx,y-tall*s*.8,.15*spacing*s,tall*s*.23,(i+block+j)%3===0?'#2c4167':windowLight)}
  const eave=y-tall*s, rearEave=fy-tall*fs;
  const ridge=[(x+edge)/2,eave-spacing*.42*s];
  const rearRidge=[fx+side*spacing*.75*fs,rearEave-spacing*.42*fs];
@@ -756,9 +793,13 @@ function tick(dt){
 }
 const demo=[{l:-1,z:6,kind:'bus',route:routes[0]},{l:1,z:18,kind:'bus',route:routes[2]},{l:0,z:28,kind:'gate'},...[3,5,7,9].map(z=>({l:1,z,kind:'ring'}))];
 function frame(now){if(mode==='run')tick(Math.min(.04,(now-last)/1000));last=now;
- if(mode==='run'||!skyline)drawScene(mode==='menu'?demo:objects);
+ const skyChanged=!skyline||Math.floor(Date.now()/5000)!==skyTime;
+ if(skyChanged)prepareSky();
+ if(mode==='run'||skyChanged)drawScene(mode==='menu'?demo:objects);
  requestAnimationFrame(frame)}
-function drawScene(items){scenery();items.concat(droppedRings).sort((a,b)=>(b.z-(b.roofOffset||0))-(a.z-(a.roofOffset||0))).forEach(obstacle);runner();drawSparks()}
+function drawScene(items){scenery();
+ if(nightLight>0){ctx.save();ctx.globalAlpha=nightLight*.54;rect(0,horizon,w,h-horizon,'#091431');ctx.restore()}
+ items.concat(droppedRings).sort((a,b)=>(b.z-(b.roofOffset||0))-(a.z-(a.roofOffset||0))).forEach(obstacle);runner();drawSparks()}
 async function loadGame(){
  const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
  const progress=el('progress');
