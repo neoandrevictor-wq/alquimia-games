@@ -63,8 +63,8 @@ function scenery(){
  rect(Math.min(x,edge),eave,Math.abs(edge-x),Math.max(1,4*s),'#f9ca71')
  }}
 }
-let ringAngle=0, ringAxisAngle=0;
-function drawSpinningHoop(yaw,glint){
+let ringAxisAngle=0;
+function drawSpinningHoop(yaw){
  // Split one rigid hoop into two arcs and paint the nearer half last.
  const radius=.118, cosYaw=Math.cos(yaw), sinYaw=Math.sin(yaw);
  const back=sinYaw>=0?Math.PI/2:-Math.PI/2;
@@ -74,17 +74,16 @@ function drawSpinningHoop(yaw,glint){
   ctx.beginPath();ctx.ellipse(0,0,radius*Math.abs(cosYaw),radius,0,from,to,mirrored);
   ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
  }
+ // Stationary upper-left light: the silhouette turns through the light.
+ const gold=ctx.createLinearGradient(-.085,-.115,.085,.115);
+ gold.addColorStop(0,'#ffc548');gold.addColorStop(.17,'#fff1aa');
+ gold.addColorStop(.35,'#f8bd36');gold.addColorStop(.57,'#c27b0d');
+ gold.addColorStop(.78,'#f4b72b');gold.addColorStop(1,'#ab6409');
  ctx.lineCap='round';
  for(let half=0;half<2;half++){
   const start=back+half*Math.PI,end=start+Math.PI;
-  arc(start,end,'#955700',.055);
-  arc(start,end,half?'#ffca36':'#e9a41b',.043);
-  // Clip the travelling reflection to this half so the front can occlude it.
-  const first=glint+Math.floor((start-glint)/(2*Math.PI))*2*Math.PI;
-  for(const light of [first,first+2*Math.PI]){
-   const lo=Math.max(start,light),hi=Math.min(end,light+.85);
-   if(hi>lo)arc(lo,hi,'#fff3ac',.016);
-  }
+  arc(start,end,'#87500c',.055);
+  arc(start,end,gold,.044);
  }
 }
 function obstacle(o){
@@ -98,7 +97,7 @@ function obstacle(o){
    if(o.value>1){ctx.font='bold .13px sans-serif';ctx.fillStyle='#fff5bc';ctx.textAlign='center';ctx.fillText('×'+o.value,0,-.18)}
   }
   const phase=o.l*.7+(o.roofOffset||0)*.21;
-  drawSpinningHoop(ringAxisAngle+phase,ringAngle+phase);
+  drawSpinningHoop(ringAxisAngle+phase);
  }
  if(o.kind==='bus'){const [fx,fy,fs]=point(o.l,o.z+7),dx=(fx-x)/u,dy=(fy-y)/u,k=fs/s;
  const side=o.l<0?1:-1;poly('#2c81ab',[[side*.43,0],[side*.43,-1],[dx+side*.43*k,dy-k],[dx+side*.43*k,dy]]);
@@ -558,7 +557,7 @@ function syncMusic(){
  else music.pause();
 }
 el('sound').onclick=()=>{muted=!muted;if(muted)endMusicPreview();syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
-function start(){ringAngle=ringAxisAngle=0;embers=[];contactFlash=sparkCarry=0;lateralBus=null;stridePhase=skatePitch=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
+function start(){ringAxisAngle=0;embers=[];contactFlash=sparkCarry=0;lateralBus=null;stridePhase=skatePitch=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){endMusicPreview();el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
 function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
@@ -655,7 +654,6 @@ function updateDash(){
 }
 function tick(dt){
  ringAxisAngle=(ringAxisAngle+dt*2.1)%(Math.PI*2);
- ringAngle=(ringAngle+dt*4.8)%(Math.PI*2);
  const stroking=grounded && !grinding && slide<=0;
  const targetPitch=stroking?(multiplier()>1?.86:.43):0;
  skatePitch+=(targetPitch-skatePitch)*(1-Math.exp(-9*dt));
