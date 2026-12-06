@@ -5,7 +5,7 @@
 #loading{position:fixed;inset:0;z-index:3;background:#27283e;display:grid;place-content:center;text-align:center;gap:1rem}progress{accent-color:#90ecd1;width:min(68vw,320px);height:18px}
 #dash{position:fixed;bottom:4%;right:4%;border:2px solid #b3f5dd;border-radius:14px;padding:.65rem 1rem;background:#25233a;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none}
 #speed{font-size:1.6rem}#combo{display:block;color:#ffda49}#jumps,#trick{display:block}#trick{color:#9df5d6}#turbo{display:block;color:#ffda49}header{justify-content:flex-start}.stats{margin-left:auto}@media(max-width:480px){header{gap:4px}header button,header a,.stats{padding:.45em}}
-</style><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　◎ <b id="rings">0</b></span><button id="sound" aria-label="Efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="combo" hidden>Transferência +12 argolas</strong><strong id="trick" hidden>Giro +3 ◎</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar: ← cruza a mão até o patim oposto (mute grab); → segura o patim do mesmo lado (safety grab). Cada manobra completa vale 3 argolas. A cada 100 argolas, pule mais uma vez no ar.<br>Grind: mova para a borda. Para o combo, pule do grind e mova para o ônibus ao lado no ar. Complete o grab e aterrisse na outra borda.</span></footer>
+</style><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　◎ <b id="rings">0</b></span><button id="sound" aria-label="Efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="combo" hidden>Combo ×1</strong><strong id="trick" hidden>Giro +3 ◎</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar: ← cruza a mão até o patim oposto (mute grab); → segura o patim do mesmo lado (safety grab). Cada manobra completa vale 3 argolas. A cada 100 argolas, pule mais uma vez no ar.<br>Grind: mova para a borda. Para o combo, pule do grind e mova para o ônibus ao lado no ar. Cada transferência com grab aumenta o combo até você tocar no chão. Com argolas, uma batida esvazia o saldo e a corrida continua.</span></footer>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
@@ -64,10 +64,6 @@ function obstacle(o){
   }
  }
  if(o.kind==='bus'){const [fx,fy,fs]=point(o.l,o.z+7),dx=(fx-x)/u,dy=(fy-y)/u,k=fs/s;
- poly('#45657b',[[-.43,-1],[.43,-1],[dx+.43*k,dy-k],[dx-.43*k,dy-k]]);
- for(const edge of [-.43,.43]){
-  limb([[edge,-1],[dx+edge*k,dy-k]],.017,'#ffda86');
- }
  const side=o.l<0?1:-1;poly('#578b99',[[side*.43,0],[side*.43,-1],[dx+side*.43*k,dy-k],[dx+side*.43*k,dy]]);
  for(let i=0;i<4;i++){
   const t=i/4,end=t+.19;
@@ -76,7 +72,11 @@ function obstacle(o){
  }
  for(const a of [-.32,.32])oval(a,-.105,.085,.125,'#242534');
  rect(-.43,-1,.86,.89,'#f0b34d');rect(-.43,-.93,.86,.45,'#277d83');rect(-.34,-.86,.68,.28,'#263a55');rect(-.30,-.99,.60,.13,'#242534');ctx.fillStyle='#ffdc78';ctx.textAlign='center';ctx.font='bold 0.09px sans-serif';ctx.fillText(o.route,0,-.892,.57);
- rect(-.46,-.84,.053,.12,'#27364c');rect(.407,-.84,.053,.12,'#27364c');rect(-.43,-.32,.86,.19,'#e47746');for(const a of [-.31,.31])oval(a,-.24,.055,.034,'#ffe694')}
+ rect(-.46,-.84,.053,.12,'#27364c');rect(.407,-.84,.053,.12,'#27364c');rect(-.43,-.32,.86,.19,'#e47746');for(const a of [-.31,.31])oval(a,-.24,.055,.034,'#ffe694');
+ // Draw the solid roof over the side panels and front sign.
+ poly('#647e89',[[-.435,-1],[.435,-1],[dx+.435*k,dy-k],[dx-.435*k,dy-k]]);
+ for(const edge of [-.43,.43])limb([[edge,-1],[dx+edge*k,dy-k]],.017,'#ffda86');
+ }
  if(o.kind==='barrier'||o.kind==='gate'){const top=o.kind==='gate'?-.83:-.34;rect(-.41,top,.07,-top,'#454157');rect(.34,top,.07,-top,'#454157');rect(-.44,top,.88,.19,'#ffca69');for(let a=-.4;a<.3;a+=.23)poly('#c4564b',[[a,top],[a+.1,top],[a+.02,top+.19],[a-.08,top+.19]])}
  ctx.restore()
 }
@@ -85,7 +85,15 @@ let height=0, verticalSpeed=0, grounded=true, airJumps=0, spin=0, rewardTime=0;
 const grabDuration=.42;
 let grabSide=1;
 let edgeBus=null, edgeSide=0, grinding=false, grindMeters=0, grindRings=0;
-let transfer=null, comboTime=0, rowIndex=0;
+let transfer=null, comboCount=0, rowIndex=0, chainLane=0, chainNeighbor=1;
+let protection=0, lostRings=0;
+function hitObstacle(){
+ if(protection>0)return;
+ if(!rings){stop(true);return}
+ lostRings=rings;rings=0;protection=1.4;airJumps=0;
+ transfer=null;leaveEdge();spin=0;playSound('crash');
+ el('trick').textContent='−'+lostRings+' argolas';rewardTime=1.4;
+}
 let bodyLean=0, leanSpeed=0, compression=0, compressionSpeed=0;
 function leaveEdge(){
  edgeBus=null;edgeSide=0;grinding=false;grindMeters=grindRings=0;
@@ -122,7 +130,18 @@ function runner(){
  const pose=spin>0?Math.sin(Math.PI*(1-spin/grabDuration))**.75:0;
  const stride=grounded&&!grinding&&mode==='run'?Math.sin(distance*.65):0;
  oval(x,y+2,u*.24,u*.067,'#493b51');
- ctx.save();ctx.translate(x,y-height*spacing);ctx.scale(u,u*(slide>0?.48:1));
+ if(protection>0){
+  const t=1.4-protection;
+  if(t<.75){
+   ctx.save();ctx.strokeStyle='#ffd650';ctx.lineWidth=3;
+   for(let i=0;i<Math.min(16,lostRings);i++){
+    const angle=i*2.4,rx=x+Math.cos(angle)*u*t*2,ry=y-height*spacing-u*.4-u*(1.7+Math.sin(angle))*t+u*3*t*t;
+    ctx.beginPath();ctx.ellipse(rx,ry,u*.036,u*.051,0,0,Math.PI*2);ctx.stroke();
+   }
+   ctx.restore();
+  }
+ }
+ ctx.save();if(protection>0)ctx.globalAlpha=Math.sin(protection*35)>0?.48:1;ctx.translate(x,y-height*spacing);ctx.scale(u,u*(slide>0?.48:1));
  ctx.rotate(grabSide*pose*.18+bodyLean);
  const crouch=Math.min(.15,Math.max(0,compression))+(grinding?.08:0);
  ctx.translate(0,crouch);
@@ -161,12 +180,14 @@ function nextRoute(){
  return routes[lastRoute];
 }
 function row(z){
- const l=Math.floor(Math.random()*3)-1;
- const paired=rowIndex++%3===0;
+ const phase=rowIndex++%5;
+ if(phase===0){chainLane=Math.floor(Math.random()*3)-1;chainNeighbor=chainLane===0?(Math.random()<.5?-1:1):0}
+ const paired=phase<4;
+ const l=paired?chainLane:Math.floor(Math.random()*3)-1;
  const kind=paired?'bus':['bus','barrier','gate'][Math.floor(Math.random()*3)];
  objects.push({l,z,kind,route:kind==='bus'?nextRoute():undefined});
  if(paired){
-  const adjacent=l===0?(Math.random()<.5?-1:1):0;
+  const adjacent=chainNeighbor;
   objects.push({l:adjacent,z:z+11,kind:'bus',route:nextRoute()});
   for(const offset of [1,3.4,5.8])objects.push({l:adjacent,z:z+11+offset,kind:'ring',height:roofHeight,roofOffset:offset});
  }
@@ -227,7 +248,7 @@ function playSound(name){
  wave.start(now);wave.stop(now+duration);
 }
 el('sound').onclick=()=>{muted=!muted;if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
-function start(){leaveEdge();transfer=null;comboTime=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
+function start(){leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){unlockSound();last=performance.now();mode='run';el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
 function stop(dead){stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
@@ -238,10 +259,12 @@ function action(key){
  const previousLane=lane;
  const direction=key==='ArrowLeft'?-1:key==='ArrowRight'?1:0;
  if(direction && transfer && !grounded){
-  const destination=objects.filter(o=>o.kind==='bus' && o!==transfer.from && o.l===transfer.from.l+direction &&
+  const destination=objects.filter(o=>o.kind==='bus' && !o.passed && o!==transfer.from && o.l===transfer.from.l+direction &&
     o.z+busLength>0 && o.z<velocity()*1.15+2).sort((a,b)=>a.z-b.z)[0];
   if(destination){
    edgeBus=destination;lane=destination.l;edgeSide=-direction;
+   const remainingFlight=(verticalSpeed+Math.sqrt(Math.max(0,verticalSpeed**2+2*gravity*(height-roofHeight))))/gravity;
+   transfer.tempo=Math.max(1,remainingFlight*velocity()/Math.max(1,destination.z+busLength*.45));
    if(!spin && !transfer.grab){grabSide=direction;spin=grabDuration}
    return;
   }
@@ -305,7 +328,8 @@ function multiplier(){return shiftKeys.size || touch?.boosts ? 1.6 + rings*.025 
 function velocity(){return (10+Math.sqrt(1+distance*.018))*multiplier()}
 const speedLabel=el('speed'),turboLabel=el('turbo');
 function updateDash(){
- el('combo').hidden=comboTime<=0;
+ el('combo').hidden=comboCount===0;
+ if(comboCount)el('combo').textContent='Combo ×'+comboCount;
  const available=Math.floor(rings/100)-airJumps;
  el('jumps').textContent=available>0?'Saltos extras: '+available:'';
  el('trick').hidden=rewardTime<=0;
@@ -318,7 +342,8 @@ function updateDash(){
 }
 function tick(dt){
  const step=dt*velocity();
- distance+=step;comboTime=Math.max(0,comboTime-dt);
+ distance+=step;protection=Math.max(0,protection-dt);
+ const previousPosition=position;
  const target=edgeBus?lane+edgeSide*.41:lane;
  const lateral=target-position;
  position+=lateral*(1-Math.exp(-(edgeBus?24:15)*dt));
@@ -328,16 +353,32 @@ function tick(dt){
  compressionSpeed+=(-compression*130-compressionSpeed*15)*dt;
  compression+=compressionSpeed*dt;
  slide=Math.max(0,slide-dt);rewardTime=Math.max(0,rewardTime-dt);
+ const airDt=dt*(transfer?.tempo||1);
  const previousHeight=height;
- verticalSpeed-=gravity*dt;
- height+=verticalSpeed*dt;
+ height+=verticalSpeed*airDt-gravity*airDt*airDt*.5;
+ verticalSpeed-=gravity*airDt;
  const wasGrounded=grounded;
  let floor=0,support=null;
  for(const o of objects){
   const before=o.z;
   o.z-=step;
   if(o.kind!=='bus'||Math.abs(position-o.l)>=.48||o.z>.4||before+busLength<-.4)continue;
-  if(Math.max(previousHeight,height)<roofHeight-.035){stop(true);return}
+  if(o.passed)continue;
+  const crossedFront=before>=.4 && o.z<=.4;
+  const contactX=previousPosition+(position-previousPosition)*(crossedFront?(before-.4)/step:1);
+  const frontHit=crossedFront && Math.abs(contactX-o.l)<.48;
+  if(Math.max(previousHeight,height)<roofHeight-.035){
+   if(!wasGrounded && !frontHit && o.z+busLength>=0){
+    edgeSide=(Math.sign(previousPosition-o.l)||Math.sign(position-o.l)||1);
+    edgeBus=o;lane=o.l;position=lane+edgeSide*.41;height=roofHeight;verticalSpeed=0;
+   }else{
+    o.passed=true;hitObstacle();if(mode!=='run')return;
+    continue;
+   }
+  }else if(!wasGrounded && !frontHit && verticalSpeed<=0 && height<=roofHeight &&
+           Math.abs(position-o.l)>.30 && o.z+busLength>=0){
+   edgeBus=o;edgeSide=Math.sign(position-o.l);lane=o.l;position=lane+edgeSide*.41;
+  }
   if(o.z+busLength>=-.4){floor=roofHeight;support=o}
  }
  if(height<=floor && verticalSpeed<=0){
@@ -346,9 +387,9 @@ function tick(dt){
  }else grounded=false;
  if(edgeBus){
   if(edgeBus.z+busLength<0 || (grounded && floor===0))leaveEdge();
-  else if(support===edgeBus && grounded && Math.abs(position-target)<.10 && edgeBus.z<=0){
+  else if(support===edgeBus && grounded && Math.abs(position-(edgeBus.l+edgeSide*.41))<.10 && edgeBus.z<=0){
    if(!grinding && transfer?.grab && transfer.from!==edgeBus){
-    rings+=12;comboTime=1.5;playSound('ring');
+    comboCount++;rings+=12*comboCount;playSound('ring');transfer=null;
    }
    grinding=true;grindSound();
    grindMeters+=Math.min(step,-edgeBus.z);
@@ -357,9 +398,10 @@ function tick(dt){
    el('trick').textContent='Grind +'+grindRings+' ◎';rewardTime=.6;
   }
  }
- if(grounded)transfer=null;
+ if(grounded && floor===0){transfer=null;comboCount=0}
+ else if(grounded && (!edgeBus || edgeBus!==support))transfer=null;
  if(spin>0){
-  spin=Math.max(0,spin-dt);
+  spin=Math.max(0,spin-airDt);
   if(spin===0){if(transfer)transfer.grab=true;rings+=3;el('trick').textContent=(grabSide<0?'Mute grab':'Safety grab')+' +3 ◎';rewardTime=.85;playSound('ring')}
  }
  for(const o of objects){
@@ -367,7 +409,7 @@ function tick(dt){
   if(o.kind==='ring'){
    if(Math.abs(height-(o.height||0))<.48){rings++;o.done=true;playSound('ring')}
   }else if(o.kind==='barrier'?height<.41:height<.85 && !(grounded&&slide>0)){
-   stop(true);return;
+   o.done=true;hitObstacle();if(mode!=='run')return;
   }
  }
  objects=objects.filter(o=>!o.done && o.z>(o.kind==='bus'?-busLength-.5:-3));
