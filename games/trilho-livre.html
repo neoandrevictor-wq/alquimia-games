@@ -131,7 +131,7 @@ function hitObstacle(){
  if(protection>0)return;
  if(!rings){stop(true);return}
  lostRings=rings;rings=0;scatterRings(lostRings);protection=1.4;airJumps=0;
- transfer=null;leaveEdge();spin=0;playSound('crash');
+ transfer=null;leaveEdge();spin=0;playSound('scatter');
  el('trick').textContent='−'+lostRings+' argolas';rewardTime=1.4;
 }
 let bodyLean=0, leanSpeed=0, compression=0, compressionSpeed=0;
@@ -265,6 +265,25 @@ function unlockSound(){
 }
 function playSound(name){
  if(muted||audio?.state!=='running')return;
+ if(name==='scatter'){
+  // Short metallic strikes arrive in clusters, then decay like bouncing rings.
+  const strikes=[[0,1740],[.026,2310],[.064,1530],[.107,2050],[.162,1320],[.236,1820],[.328,1190],[.442,1560]];
+  for(const [delay,pitch] of strikes){
+   const t=audio.currentTime+delay;
+   for(const ratio of [1,2.67]){
+    const bell=audio.createOscillator(),amp=audio.createGain();
+    bell.type=ratio===1?'triangle':'sine';
+    bell.frequency.setValueAtTime(pitch*ratio,t);
+    bell.frequency.exponentialRampToValueAtTime(pitch*ratio*.87,t+.074);
+    amp.gain.setValueAtTime(.0001,t);
+    amp.gain.exponentialRampToValueAtTime(.105*(1-delay)/ratio,t+.003);
+    amp.gain.exponentialRampToValueAtTime(.0001,t+.14);
+    bell.connect(amp);amp.connect(effectsGain);bell.onended=()=>{bell.disconnect();amp.disconnect()};
+    bell.start(t);bell.stop(t+.15);
+   }
+  }
+  return;
+ }
  if(name==='ring'){
   const now=audio.currentTime;
   for(const [delay,hz,level] of [[0,1320,.095],[.052,1980,.075],[.055,2970,.025]]){
@@ -286,7 +305,18 @@ function playSound(name){
  wave.start(now);wave.stop(now+duration);
 }
 const music=el('music');
-let musicGain=null,effectsGain=null;
+let musicGain=null,effectsGain=null,previewTimer=null;
+function endMusicPreview(){
+ clearTimeout(previewTimer);previewTimer=null;
+ if(mode==='paused')music.pause();
+}
+function previewMusic(){
+ if(mode!=='paused'||muted||document.hidden)return;
+ unlockSound();
+ clearTimeout(previewTimer);previewTimer=setTimeout(endMusicPreview,3500);
+ syncMusic();
+}
+el('musicLevel').onpointerdown=previewMusic;
 const levels={music:32,effects:100};
 const volumeKey='trilho-livre-volumes';
 try{
@@ -311,18 +341,19 @@ for(const key of Object.keys(levels)){
  showLevel();
  slider.oninput=()=>{
   levels[key]=Number(slider.value);showLevel();applyLevels();
+  if(key==='music')previewMusic();
   try{localStorage.setItem(volumeKey,JSON.stringify(levels))}catch{}
  };
 }
 el('effectsLevel').onchange=()=>{unlockSound();playSound('ring')};
 applyLevels();
 function syncMusic(){
- if(mode==='run' && !muted && !document.hidden)music.play().catch(()=>{});
+ if((mode==='run'||(mode==='paused' && previewTimer!==null)) && !muted && !document.hidden)music.play().catch(()=>{});
  else music.pause();
 }
-el('sound').onclick=()=>{muted=!muted;syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
+el('sound').onclick=()=>{muted=!muted;if(muted)endMusicPreview();syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
 function start(){music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
-function resume(){el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
+function resume(){endMusicPreview();el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
 function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
  panel.querySelector('h1').textContent=dead?'FIM DE LINHA':'PAUSA';el('info').textContent=Math.floor(distance)+' m · '+rings+' argolas · Recorde '+best+' m';el('play').textContent=dead?'Correr de novo':'Continuar';el('play').focus()}
@@ -396,7 +427,7 @@ canvas.onpointerup = e => {
   endTouch(e);
 };
 canvas.onpointercancel = canvas.onlostpointercapture = endTouch;
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')stop(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){endMusicPreview();if(mode==='run')stop(false)}});
 function multiplier(){return shiftKeys.size || touch?.boosts ? 1.6 + rings*.025 : 1}
 function velocity(){return (10+Math.sqrt(1+distance*.018))*multiplier()}
 const speedLabel=el('speed'),turboLabel=el('turbo');
