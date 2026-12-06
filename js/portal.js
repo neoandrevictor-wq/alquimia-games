@@ -8,6 +8,7 @@ function saved(game) {
       const data = JSON.parse(localStorage.getItem(key));
       if (!data) return false;
       if (game.id === 'dungeon-2048') return data.run?.board?.length === 36 && data.run.hero?.hp > 0 && !data.run.ended;
+      if (game.id === 'subsolo-99') return data.v === 2 && !data.ended && !!data.up && Array.isArray(data.falls);
       if (game.id === 'sinal-verde') return [1,2,3].includes(data.version) && !!data.lights && Array.isArray(data.cars) && data.stress < 100;
       if (game.id === 'civilizacao-eterna') return data.version === 1 && data.regions?.length > 0 && Number.isFinite(data.pop);
       if (game.id === 'paradoxo') return data.v === 1 && Array.isArray(data.grid) && Array.isArray(data.path);
