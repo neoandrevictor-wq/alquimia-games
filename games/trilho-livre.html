@@ -145,10 +145,11 @@ function leaveEdge(){
  stopScrape();
 }
 function aimForEdge(direction){
- if(grounded && height<roofHeight)return false;
- const bus=objects.filter(o=>o.kind==='bus' && o.z<=Math.max(3,velocity()*.28) && o.z+busLength>0 &&
-  (o.l===lane || o.l===lane+direction)).sort((a,b)=>Math.abs(a.z)-Math.abs(b.z))[0];
+ const onRoad=grounded && height<roofHeight;
+ const bus=objects.filter(o=>o.kind==='bus' && !o.passed && o.z<=Math.max(4,velocity()*(onRoad?.30:.55)) && o.z+busLength>0 &&
+  (o.l===lane+direction || (!onRoad && o.l===lane))).sort((a,b)=>Math.abs(a.z)-Math.abs(b.z))[0];
  if(!bus)return false;
+ if(onRoad){grounded=false;verticalSpeed=jumpImpulse;slide=0;playSound('jump')}
  edgeSide=bus.l===lane?direction:-direction;
  edgeBus=bus;lane=bus.l;return true;
 }
@@ -231,22 +232,29 @@ function runner(){
  const [x,y]=point(position,0),u=Math.min(spacing*.81,h*.19);
  const pose=spin>0?Math.sin(Math.PI*(1-spin/grabDuration))**.75:0;
  const skating=grounded && !grinding && slide<=0 && mode==='run';
- const sway=skating?Math.sin(stridePhase*Math.PI*2)*.033:0;
+ const bank=skating?Math.min(1,Math.abs(bodyLean)/.30):0;
+ const inside=Math.sign(bodyLean);
+ const sway=skating?(Math.sin(stridePhase*Math.PI*2)*.033*(1-bank)+inside*.065*bank):0;
  const roll=grinding?0:grabSide*pose*.18+bodyLean;
  oval(x,y+2,u*.24,u*.067,'#493b51');
  ctx.save();if(protection>0)ctx.globalAlpha=Math.sin(protection*35)>0?.48:1;ctx.translate(x,y-height*spacing);ctx.scale(u,u*(slide>0?.48:1));
- ctx.rotate(roll);
- const crouch=Math.min(.15,Math.max(0,compression))+(grinding?.08:0);
+ const pivot=inside*.118*bank;
+ ctx.translate(pivot,0);ctx.rotate(roll);ctx.translate(-pivot,0);
+ const crouch=Math.min(.15,Math.max(0,compression)+bank*.05)+(grinding?.08:0);
  ctx.translate(0,crouch);
  let grabbedBoot;
  for(const side of [-1,1]){
   const gait=skating?strokePose((stridePhase+(side===1?.5:0))%1):{reach:0,lift:0,glide:0};
+  if(bank){
+   gait.reach=gait.reach*(1-bank)+(side===inside?0:.7)*bank;
+   gait.lift*=1-bank;gait.glide*=1-bank;
+  }
   const held=side===1?pose:pose*.48;
   const hip=[side*.09+sway,-.40];
   let knee=[side*(.13+.13*gait.reach+.17*held+crouch*.55)+sway*.5,-.22-.09*gait.lift-.24*held-crouch*.8];
   let boot=[side*(.13+.31*gait.reach-.045*gait.glide+.06*held),-.089+.064*gait.reach-.042*gait.glide-.16*gait.lift-.44*held-crouch];
   if(skating)[knee,boot]=skatingLeg(side,gait,sway,crouch);
-  let yaw=side*(gait.reach*.38+held*.48);
+  let yaw=side*(gait.reach*.38+held*.48)+inside*.30*bank;
   if(grinding && edgeBus){
    const depth=side*.17*u*11/(ground-horizon);
    const [railX,railY,scale]=point(edgeBus.l+edgeSide*.43,depth);
@@ -558,9 +566,9 @@ function tick(dt){
  const previousPosition=position;
  const target=edgeBus?lane+edgeSide*.41:lane;
  const lateral=target-position;
- position+=lateral*(1-Math.exp(-(edgeBus?24:15)*dt));
- const leanTarget=Math.max(-.30,Math.min(.30,lateral*.6))+(grinding?Math.sin(distance*2)*.045:0);
- leanSpeed+=((leanTarget-bodyLean)*95-leanSpeed*15)*dt;
+ position+=lateral*(1-Math.exp(-(edgeBus?24:11)*dt));
+ const leanTarget=Math.max(-.43,Math.min(.43,lateral*1.9))+(grinding?Math.sin(distance*2)*.045:0);
+ leanSpeed+=((leanTarget-bodyLean)*180-leanSpeed*20)*dt;
  bodyLean+=leanSpeed*dt;
  compressionSpeed+=(-compression*130-compressionSpeed*15)*dt;
  compression+=compressionSpeed*dt;
@@ -574,21 +582,25 @@ function tick(dt){
  for(const o of objects){
   const before=o.z;
   o.z-=step;
-  if(o.kind!=='bus'||Math.abs(position-o.l)>=.48||o.z>.4||before+busLength<-.4)continue;
-  if(o.passed)continue;
+  if(o.kind!=='bus'||o.passed||o.z>.4||before+busLength<-.4)continue;
+  const offset=Math.abs(position-o.l);
+  const reachingEdge=!wasGrounded && (edgeBus===o || Math.max(previousHeight,height)>.22);
+  if(offset>=(reachingEdge?.64:.48))continue;
   const crossedFront=before>=.4 && o.z<=.4;
   const contactX=previousPosition+(position-previousPosition)*(crossedFront?(before-.4)/step:1);
   const frontHit=crossedFront && Math.abs(contactX-o.l)<.48;
+  const canCatch=reachingEdge && (edgeBus===o || !frontHit || Math.abs(contactX-o.l)>.25 ||
+    Math.max(previousHeight,height)>.68);
   if(Math.max(previousHeight,height)<roofHeight-.035){
-   if(!wasGrounded && !frontHit && o.z+busLength>=0){
-    edgeSide=(Math.sign(previousPosition-o.l)||Math.sign(position-o.l)||1);
+   if(!wasGrounded && (!frontHit || canCatch) && o.z+busLength>=0){
+    edgeSide=edgeBus===o?edgeSide:(Math.sign(previousPosition-o.l)||Math.sign(position-o.l)||1);
     edgeBus=o;lane=o.l;position=lane+edgeSide*.41;height=roofHeight;verticalSpeed=0;
    }else{
     o.passed=true;hitObstacle();if(mode!=='run')return;
     continue;
    }
-  }else if(!wasGrounded && !frontHit && verticalSpeed<=0 && height<=roofHeight &&
-           Math.abs(position-o.l)>.30 && o.z+busLength>=0){
+  }else if(reachingEdge && verticalSpeed<=0 && height<=roofHeight &&
+           offset>.22 && o.z+busLength>=0){
    edgeBus=o;edgeSide=Math.sign(position-o.l);lane=o.l;position=lane+edgeSide*.41;
   }
   if(o.z+busLength>=-.4){floor=roofHeight;support=o}
