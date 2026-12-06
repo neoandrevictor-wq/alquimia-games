@@ -7,6 +7,8 @@ function saved(game) {
     try {
       const data = JSON.parse(localStorage.getItem(key));
       if (!data) return false;
+      if (game.id === 'fusao-alquimica') return Array.isArray(data.bodies);
+      if (game.id === 'alquimia-blocks') return data.b?.length === 8 && Array.isArray(data.pieces);
       if (game.id === 'vovogpt') return !!(data.started || data.current || data.completed?.length);
       if (game.id === 'patinhas-e-blocos') return !!(data.run || data.unlocked > 1);
       if (game.id === 'trilho-livre') return Number.isFinite(data) && data > 0;
