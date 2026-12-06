@@ -1,7 +1,11 @@
 ﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trilho Livre · Alquimia Games</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7dd;background:#24213a;font:600 16px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}header{top:4%;text-shadow:0 2px 3px #27213b}footer{bottom:3%;pointer-events:none}a,button{color:inherit;font:inherit}a{text-decoration:none}button,a{border:2px solid #282338;border-radius:12px;background:#30283e;padding:.55em .85em;cursor:pointer}.stats{background:#30283e;border-radius:12px;padding:.55em .85em;font-variant-numeric:tabular-nums}.panel{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);width:min(94%,640px);text-align:center;filter:drop-shadow(0 4px 0 #34243b)}h1{font:italic 1000 clamp(52px,10vw,122px)/.9 system-ui;margin:0;color:#ffda49;letter-spacing:-.07em;-webkit-text-stroke:2px #34243b;paint-order:stroke fill;text-shadow:3px 4px #e65835,6px 8px #34243b}.panel p,footer span{background:#30283e;border-radius:8px;padding:.4em .8em;display:inline-block}.panel button{display:block;margin:4px auto;background:#a2f2ce;color:#292539;box-shadow:0 4px #292539;padding:.65em 2em}footer{justify-content:center;font-size:.85rem;text-align:center}[hidden]{display:none!important}@media(max-width:480px){header{left:2%;right:2%;font-size:14px}}
-</style><canvas aria-label="Pista com três trilhos"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><section class="panel"><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>Cada moeda aumenta a velocidade do turbo.</span></footer>
+
+#loading{position:fixed;inset:0;z-index:3;background:#27283e;display:grid;place-content:center;text-align:center;gap:1rem}progress{accent-color:#90ecd1;width:min(68vw,320px);height:18px}
+#dash{position:fixed;bottom:4%;right:4%;border:2px solid #b3f5dd;border-radius:14px;padding:.65rem 1rem;background:#25233a;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none}
+#speed{font-size:1.6rem}#turbo{display:block;color:#ffda49}header{justify-content:flex-start}.stats{margin-left:auto}@media(max-width:480px){header{gap:4px}header button,header a,.stats{padding:.45em}}
+</style><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="sound" aria-label="Efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>Cada moeda aumenta a velocidade do turbo.</span></footer>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
@@ -10,20 +14,32 @@ let best=0;
 try{best=Number(localStorage.getItem('trilho-livre-recorde'))||0}catch{}
 el('info').textContent='Recorde pessoal · '+best+' m';
 let mode='menu', distance=0, coins=0, lane=0, position=0, jump=0, slide=0, spawn=0, objects=[], last=0;
-let w,h,horizon,ground,spacing;
-function resize(){w=innerWidth;h=innerHeight;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);horizon=h*.32;ground=h*.88;spacing=Math.min(w*.28,h*.34)}
+let w,h,horizon,ground,spacing,skyline;
+function resize(){w=innerWidth;h=innerHeight;const ratio=Math.min(devicePixelRatio||1,1.5);canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);horizon=h*.32;ground=h*.88;spacing=Math.min(w*.28,h*.34);skyline=null}
 addEventListener('resize',resize);resize();
 function poly(fill,points){ctx.fillStyle=fill;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
 function rect(x,y,a,b,color){ctx.fillStyle=color;ctx.fillRect(x,y,a,b)}
 function oval(x,y,a,b,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,Math.PI*2);ctx.fill()}
 function point(l,z){const s=11/(11+z);return [w/2+l*spacing*s,horizon+(ground-horizon)*s,s]}
 function stripe(l,r,z,far,color){poly(color,[point(l,z),point(r,z),point(r,far),point(l,far)])}
+function prepareSky(){
+ skyline=document.createElement('canvas');
+ skyline.width=Math.ceil(w);skyline.height=Math.ceil(horizon+2);
+ const g=skyline.getContext('2d'), sky=g.createLinearGradient(0,0,0,horizon);
+ sky.addColorStop(0,'#69caca');sky.addColorStop(1,'#ffe3ab');
+ g.fillStyle=sky;g.fillRect(0,0,w,horizon+2);
+ g.fillStyle='#ffe499';g.beginPath();g.arc(w*.77,h*.14,h*.07,0,Math.PI*2);g.fill();
+ g.fillStyle='#9ca8a4';
+ for(let i=0;i<38;i++){const bw=w/32,bh=h*(.035+Math.abs(Math.sin(i*34))*.13);g.fillRect(i*bw,horizon-bh,bw-1,bh)}
+}
 function scenery(){
- const sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,'#69caca');sky.addColorStop(1,'#ffe3ab');ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon+2);
- oval(w*.77,h*.14,h*.07,h*.07,'#ffe499');
- for(let i=0;i<38;i++){let bw=w/32,bh=h*(.035+Math.abs(Math.sin(i*34))*.13);rect(i*bw,horizon-bh,bw-1,bh,'#9ca8a4')}
- rect(0,horizon,w,h-horizon,'#d29c79');stripe(-1.62,1.62,-4,150,'#665771');
- for(let l=-1;l<=1;l++){for(let z=85-distance%2.5;z>-4;z-=2.5)stripe(l-.38,l+.38,z,z+.28,'#483c52');for(const k of [-.27,.27])stripe(l+k-.023,l+k+.023,-4,140,'#e8d3b7')}
+ if(!skyline)prepareSky();
+ ctx.drawImage(skyline,0,0);
+ rect(0,horizon,w,h-horizon,'#c3a995');stripe(-1.62,1.62,-4,150,'#515562');
+ for(const side of [-1,1]){
+  stripe(side*1.53-.012,side*1.53+.012,-4,150,'#ffe2a1');
+  for(let z=116-distance%6;z>-9;z-=6)stripe(side*.5-.018,side*.5+.018,z,z+2.8,'#faf0d2');
+ }
  for(let i=13;i>=0;i--){const z=i*8-distance%8+2;if(z<0)continue;for(const side of [-1,1]){
  const [x,y,s]=point(side*1.8,z),[fx,fy,fs]=point(side*1.8,z+6);let tall=spacing*(1.3+.32*Math.sin(i+Math.floor(distance/8)));const edge=x+side*spacing*s*1.5;
  poly(side<0?'#a85855':'#99737b',[[x,y],[fx,fy],[fx,fy-tall*fs],[x,y-tall*s]]);
@@ -36,30 +52,58 @@ function obstacle(o){
  const [x,y,s]=point(o.l,o.z),u=spacing*s;
  ctx.save();ctx.translate(x,y);ctx.scale(u,u);
  if(o.kind==='coin'){oval(0,-.38,.112,.14,'#ad6529');oval(-.012,-.4,.105,.13,'#ffd24d');oval(-.014,-.4,.062,.083,'#efa42e');rect(-.026,-.45,.022,.1,'#fff0a1')}
- if(o.kind==='train'){const [fx,fy,fs]=point(o.l,o.z+7),dx=(fx-x)/u,dy=(fy-y)/u,k=fs/s;
+ if(o.kind==='bus'){const [fx,fy,fs]=point(o.l,o.z+7),dx=(fx-x)/u,dy=(fy-y)/u,k=fs/s;
  poly('#45657b',[[-.43,-1],[.43,-1],[dx+.43*k,dy-k],[dx-.43*k,dy-k]]);
  const side=o.l<0?1:-1;poly('#578b99',[[side*.43,0],[side*.43,-1],[dx+side*.43*k,dy-k],[dx+side*.43*k,dy]]);
- rect(-.43,-1,.86,1,'#d9e9d9');rect(-.43,-.93,.86,.45,'#277d83');rect(-.34,-.86,.68,.28,'#263a55');rect(-.43,-.32,.86,.22,'#ec7751');for(const a of [-.31,.31])oval(a,-.24,.055,.034,'#ffe694')}
+ for(let i=0;i<4;i++){
+  const t=i/4,end=t+.19;
+  const windowPoint=(a,height)=>[side*.43+(dx+side*.43*k-side*.43)*a,dy*a-height*(1+(k-1)*a)];
+  poly('#263a55',[windowPoint(t,.8),windowPoint(end,.8),windowPoint(end,.52),windowPoint(t,.52)]);
+ }
+ for(const a of [-.32,.32])oval(a,-.105,.085,.125,'#242534');
+ rect(-.43,-1,.86,.89,'#f0b34d');rect(-.43,-.93,.86,.45,'#277d83');rect(-.34,-.86,.68,.28,'#263a55');rect(-.30,-.99,.60,.13,'#242534');ctx.fillStyle='#ffdc78';ctx.textAlign='center';ctx.font='bold 0.09px sans-serif';ctx.fillText('021  CENTRO',0,-.892);
+ rect(-.46,-.84,.053,.12,'#27364c');rect(.407,-.84,.053,.12,'#27364c');rect(-.43,-.32,.86,.19,'#e47746');for(const a of [-.31,.31])oval(a,-.24,.055,.034,'#ffe694')}
  if(o.kind==='barrier'||o.kind==='gate'){const top=o.kind==='gate'?-.83:-.34;rect(-.41,top,.07,-top,'#454157');rect(.34,top,.07,-top,'#454157');rect(-.44,top,.88,.19,'#ffca69');for(let a=-.4;a<.3;a+=.23)poly('#c4564b',[[a,top],[a+.1,top],[a+.02,top+.19],[a-.08,top+.19]])}
  ctx.restore()
 }
 function runner(){
  const [x,y]=point(position,0),u=Math.min(spacing*.81,h*.19),lift=Math.sin(Math.PI*jump/.82);
  oval(x,y+2,u*.24,u*.067,'#493b51');ctx.save();ctx.translate(x,y-lift*u*.93);ctx.scale(u,u*(slide>0?.48:1));
- const stride=mode==='run'?Math.sin(distance*1.25)*.085:0;
- for(const side of [-1,1]){let a=side*.12;rect(a-.055,-.37,.11,.27+stride*side,'#253958');rect(a-.07,-.13+stride*side,.15,.105,'#fff0cb')}
+ const stride=mode==='run'?Math.sin(distance*.55)*.035:0;
+ for(const side of [-1,1]){let a=side*(.13+stride);rect(a-.055,-.37,.11,.27+stride*side,'#253958');const boot=-.15+stride*side;
+ rect(a-.07,boot,.15,.095,'#65e5ce');rect(a-.085,boot+.075,.18,.034,'#20334a');
+ for(const offset of [-.058,0,.058])oval(a+offset,boot+.124,.026,.028,'#ffbe58')}
  poly('#f39439',[[-.17,-.72],[.17,-.72],[.28,-.44],[.18,-.38],[-.19,-.38],[-.28,-.45]]);
  rect(-.126,-.69,.252,.26,'#317d83');rect(-.093,-.55,.186,.095,'#6ec3b4');
  oval(0,-.84,.161,.18,'#aa6242');oval(0,-.94,.183,.135,'#da4e55');rect(-.17,-.94,.39,.062,'#912e4f');ctx.restore()
 }
-function row(z){const l=Math.floor(Math.random()*3)-1;objects.push({l,z,kind:['train','barrier','gate'][Math.floor(Math.random()*3)]});const safe=l===1?0:l+1;for(let i=0;i<4;i++)objects.push({l:safe,z:z+i*1.4,kind:'coin'})}
+function row(z){const l=Math.floor(Math.random()*3)-1;objects.push({l,z,kind:['bus','barrier','gate'][Math.floor(Math.random()*3)]});const safe=l===1?0:l+1;for(let i=0;i<4;i++)objects.push({l:safe,z:z+i*1.4,kind:'coin'})}
+let audio, muted=false;
+const sounds={coin:[970,1550,.09],jump:[340,780,.16],slide:[440,115,.13],turn:[250,350,.05],crash:[140,35,.28],turbo:[210,620,.16]};
+function unlockSound(){
+ if(muted)return;
+ try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+ audio ||= new Audio();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
+}
+function playSound(name){
+ if(muted||audio?.state!=='running')return;
+ const [from,to,duration]=sounds[name], now=audio.currentTime;
+ const wave=audio.createOscillator(),volume=audio.createGain();
+ wave.type=name==='crash'?'sawtooth':'sine';wave.frequency.setValueAtTime(from,now);
+ wave.frequency.exponentialRampToValueAtTime(to,now+duration);
+ volume.gain.setValueAtTime(.001,now);volume.gain.exponentialRampToValueAtTime(.085,now+.008);
+ volume.gain.exponentialRampToValueAtTime(.001,now+duration);
+ wave.connect(volume);volume.connect(audio.destination);wave.onended=()=>{wave.disconnect();volume.disconnect()};
+ wave.start(now);wave.stop(now+duration);
+}
+el('sound').onclick=()=>{muted=!muted;el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('coin')};
 function start(){distance=coins=lane=position=jump=slide=0;objects=[];row(30);row(52);row(74);spawn=22;resume()}
-function resume(){mode='run';panel.hidden=foot.hidden=true;el('pause').hidden=false}
-function stop(dead){clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
+function resume(){unlockSound();last=performance.now();mode='run';el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
+function stop(dead){if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
  panel.querySelector('h1').textContent=dead?'FIM DE LINHA':'PAUSA';el('info').textContent=Math.floor(distance)+' m · '+coins+' moedas · Recorde '+best+' m';el('play').textContent=dead?'Correr de novo':'Continuar';el('play').focus()}
 el('play').onclick=()=>mode==='paused'?resume():start();el('pause').onclick=()=>stop(false);
-function action(key){if(mode!=='run')return;if(key==='ArrowLeft')lane=Math.max(-1,lane-1);if(key==='ArrowRight')lane=Math.min(1,lane+1);if(key==='ArrowUp'&&!jump){jump=.82;slide=0}if(key==='ArrowDown'){jump=0;slide=.72}}
+function action(key){if(mode!=='run')return;const previousLane=lane;if(key==='ArrowLeft')lane=Math.max(-1,lane-1);if(key==='ArrowRight')lane=Math.min(1,lane+1);if(previousLane!==lane)playSound('turn');if(key==='ArrowUp'&&!jump){playSound('jump');jump=.82;slide=0}if(key==='ArrowDown'){playSound('slide');jump=0;slide=.72}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='run')stop(false);else if(mode==='paused')resume()}if(e.key.startsWith('Arrow')&&mode==='run'){e.preventDefault();if(!e.repeat)action(e.key)}});
 const shiftKeys = new Set();
 let touch = null;
@@ -95,11 +139,33 @@ canvas.onpointerup = e => {
 };
 canvas.onpointercancel = canvas.onlostpointercapture = endTouch;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')stop(false)});
-function tick(dt){const speedMultiplier = shiftKeys.size || touch?.boosts ? 1.6 + coins / (coins + 20) : 1;
- const step=dt*Math.min(24,11+distance*.009)*speedMultiplier;distance+=step;position+=(lane-position)*(1-Math.exp(-15*dt));jump=Math.max(0,jump-dt);slide=Math.max(0,slide-dt);spawn-=step;if(spawn<=0){row(74);spawn+=22}
+function multiplier(){return shiftKeys.size || touch?.boosts ? 1.6 + coins / (coins + 20) : 1}
+function velocity(){return Math.min(24,11+distance*.009)*multiplier()}
+const speedLabel=el('speed'),turboLabel=el('turbo');
+function updateDash(){
+ const speed=String(Math.round(velocity()*3.6)), factor=multiplier();
+ if(speedLabel.textContent!==speed)speedLabel.textContent=speed;
+ if(turboLabel.hidden && factor>1)playSound('turbo');
+ turboLabel.hidden=factor===1;
+ const label='Turbo '+factor.toFixed(2).replace('.',',')+'×';
+ if(factor>1 && turboLabel.textContent!==label)turboLabel.textContent=label;
+}
+function tick(dt){
+ const step=dt*velocity();distance+=step;position+=(lane-position)*(1-Math.exp(-15*dt));jump=Math.max(0,jump-dt);slide=Math.max(0,slide-dt);spawn-=step;if(spawn<=0){row(74);spawn+=22}
  for(const o of objects){o.z-=step;if(!o.done&&o.z<=.4&&o.z+step>-.9&&Math.abs(position-o.l)<.48){
- if(o.kind==='coin'){coins++;o.done=true}else if(o.kind==='train'||(o.kind==='gate'?slide<=0:Math.sin(Math.PI*jump/.82)<.41)){stop(true);break}}}
- objects=objects.filter(o=>o.z>-3&&!o.done);el('meters').textContent=Math.floor(distance)+' m';el('money').textContent=coins}
-const demo=[{l:-1,z:6,kind:'train'},{l:1,z:18,kind:'train'},{l:0,z:28,kind:'gate'},...[3,5,7,9].map(z=>({l:1,z,kind:'coin'}))];
-function frame(now){if(mode==='run')tick(Math.min(.04,(now-last)/1000));last=now;scenery();(mode==='menu'?demo:objects).slice().sort((a,b)=>b.z-a.z).forEach(obstacle);runner();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+ if(o.kind==='coin'){coins++;playSound('coin');o.done=true}else if(o.kind==='bus'||(o.kind==='gate'?slide<=0:Math.sin(Math.PI*jump/.82)<.41)){stop(true);break}}}
+ objects=objects.filter(o=>o.z>-3&&!o.done);el('meters').textContent=Math.floor(distance)+' m';el('money').textContent=coins;if(mode==='run')updateDash()}
+const demo=[{l:-1,z:6,kind:'bus'},{l:1,z:18,kind:'bus'},{l:0,z:28,kind:'gate'},...[3,5,7,9].map(z=>({l:1,z,kind:'coin'}))];
+function frame(now){if(mode==='run')tick(Math.min(.04,(now-last)/1000));last=now;
+ if(mode==='run'||!skyline)drawScene(mode==='menu'?demo:objects);
+ requestAnimationFrame(frame)}
+function drawScene(items){scenery();items.slice().sort((a,b)=>b.z-a.z).forEach(obstacle);runner()}
+async function loadGame(){
+ const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+ const progress=el('progress');
+ const steps=[prepareSky,scenery,()=>drawScene([...demo,{kind:'barrier',l:0,z:40}]),()=>drawScene(demo)];
+ for(const prepare of steps){await paint();prepare();progress.value++}
+ await paint();el('loading').hidden=true;panel.hidden=false;requestAnimationFrame(frame);
+}
+loadGame();
 </script></html>
