@@ -1,7 +1,7 @@
 const prefix='alquimia-portal:'+self.registration.scope;
-const version=prefix+'v10';
-const gamePath=/\/games\/(pocoes|tile-fruit|memoria|farmacia-idle|beleza-idle|fazenda-idle)\.html$/;
-const art=['hero','pocoes','tile-fruit','memoria','farmacia-idle','beleza-idle','fazenda-idle'];
+const version=prefix+'v11';
+const gamePath=/\/games\/(pocoes|tile-fruit|memoria|caca-palavras|farmacia-idle|beleza-idle|fazenda-idle)\.html$/;
+const art=['hero','pocoes','tile-fruit','memoria','caca-palavras','farmacia-idle','beleza-idle','fazenda-idle'];
 const essential=['index.html','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','css/portal.css','css/game.css','css/version.css','js/catalog.js','js/portal.js','js/game.js','js/puzzle-support.js',...art.map(id=>'assets/art/'+id+'.svg')];
 const essentialUrls=new Set(essential.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

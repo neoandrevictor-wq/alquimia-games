@@ -1,6 +1,6 @@
 # Alquimia Games
 
-Portal estático com seis jogos gratuitos em português. O catálogo abre cada jogo na própria página. Os arquivos originais enviados pelo autor permanecem em Downloads.
+Portal estático com sete jogos gratuitos em português. O catálogo abre cada jogo na própria página. Os arquivos originais enviados pelo autor permanecem em Downloads.
 
 ## Executar no computador
 
@@ -49,6 +49,7 @@ O LocalStorage pertence ao navegador, perfil e origem (protocolo, domínio e por
 | --- | --- | --- |
 | Alquimia das Poções | 1.4 | `alquimia-pocoes-v1` |
 | Tile Fruit Musical | 1.1 | `alquimia-musical-tiles-v1` |
+| Caça-Palavras | 1.0 | `alquimia-caca-palavras-v1` |
 | Jardim da Memória | 1.1 | `alquimia-jardim-memoria-v1` |
 | Farmácia Idle | 2.4 | `farmacia-idle-network-v2` |
 | Beleza Idle | 1.1 | `beleza-idle-network-v1` |
@@ -85,3 +86,5 @@ Para trocar o fornecedor, altere o destino da regra e adapte `showCounter` em `j
 - Em um perfil limpo, o catálogo abriu sem baixar o HTML dos jogos. Depois de visitar os seis e desligar o servidor, cada um abriu offline e iniciou uma partida. O Chrome retornou zero erros na verificação dos requisitos de instalação.
 - Nos três Idle, 100 ciclos de pausa e retomada por jogo deixaram um único quadro de animação agendado durante a partida e nenhum na pausa. Com um salvamento de teste retrocedido em 60 segundos, a primeira retomada creditou os ganhos e a segunda, no mesmo instante, preservou o saldo.
 - Os testes em navegador de desktop cobriram o funcionamento do áudio pelo estado do contexto. A avaliação em aparelhos físicos, a escuta do áudio, a instalação manual da PWA, o envio de mensagens pelo aplicativo, a contagem no domínio público e um perfil prolongado de uso de memória dependem de validação adicional.
+
+O Caça-Palavras usa a API pública da Wikipédia em português (`list=random`, namespace de artigos). Aceita palavras inteiras de 4 a 9 letras cujo texto original contém apenas A–Z. Sem conexão, usa uma seleção guardada de títulos da Wikipédia. O tabuleiro e as palavras encontradas são salvos localmente.

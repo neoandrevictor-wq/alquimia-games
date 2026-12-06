@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.5';
+const portalVersion = '2026.12.06.6';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -9,6 +9,7 @@ const catalog = [
   ['pocoes','Alquimia das Poções','1.4',0,'Separe as cores, organize os frascos e descubra a harmonia de cada poção.','alquimia-pocoes-v1'],
   ['tile-fruit','Tile Fruit Musical','1.1',0,'Reúna três frutas iguais na bandeja e ouça as notas de cada peça.','alquimia-musical-tiles-v1'],
   ['memoria','Jardim da Memória','1.1',0,'Vire as cartas e encontre os pares escondidos neste jardim.','alquimia-jardim-memoria-v1'],
+  ['caca-palavras','Caça-Palavras','1.0',0,'Encontre na grade seis palavras sorteadas de títulos da Wikipédia.','alquimia-caca-palavras-v1'],
   ['farmacia-idle','Farmácia Idle','2.4',1,'Cuide da farmácia, contrate funcionários e expanda sua rede de filiais.','farmacia-idle-network-v2','farmacia-idle-v1'],
   ['beleza-idle','Beleza Idle','1.1',1,'Produza cosméticos, embale pedidos e expanda sua rede de fábricas.','beleza-idle-network-v1','beleza-idle-legacy-v1'],
   ['fazenda-idle','Fazenda Idle','3.0',1,'Cuide da produção, gerencie sua equipe e expanda suas fazendas.','fazenda-idle-network-v1']

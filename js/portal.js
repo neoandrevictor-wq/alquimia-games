@@ -9,6 +9,7 @@ function saved(game) {
       if (!data) return false;
       if (game.id === 'pocoes') return Array.isArray(data.state) && data.state.length > 0;
       if (game.id === 'tile-fruit') return Array.isArray(data.history);
+      if (game.id === 'caca-palavras') return data.grid?.length === 100 && data.words?.length === 6;
       if (game.id === 'memoria') return Array.isArray(data.game?.deck) && data.game.deck.length > 0;
       return data.branches?.length > 0 || data.farms?.length > 0 ||
         (Array.isArray(data.stocks) && typeof data.cash === 'number');
