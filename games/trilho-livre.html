@@ -8,7 +8,7 @@
 #mix{width:min(92%,360px);margin:.5rem auto 1rem;padding:.8rem 1rem;background:#291f3e;border-radius:12px;text-align:left}
 #mix label{display:flex;justify-content:space-between}#mix input{width:100%;height:32px;accent-color:#51f0bf}.panel:has(#mix:not([hidden])){top:50%;max-height:94dvh;overflow:auto}
 #colors{border:0;border-top:1px solid #625775;padding:.65rem 0 0;margin:.6rem 0 0}#colors legend{font-weight:700;padding:0 .4rem}#colors .controls{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:.8rem}#look{width:72px;height:105px;background:#181a34;border-radius:9px}#colors input{height:23px}
-</style><audio id="music" src="../music.mp3" preload="none" loop></audio><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　◎ <b id="rings">0</b></span><button id="sound" aria-label="Música e efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="combo" hidden>Combo ×1</strong><strong id="trick" hidden>Giro +3 ◎</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><div id="mix" role="group" aria-label="Opções da partida" hidden>
+</style><audio id="music" src="../music.mp3" preload="none"></audio><canvas aria-label="Avenida com três faixas"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　◎ <b id="rings">0</b></span><button id="sound" aria-label="Música e efeitos sonoros" aria-pressed="true">Som</button><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><aside id="dash" hidden><b id="speed">0</b> km/h<strong id="turbo" hidden></strong><small id="jumps"></small><strong id="combo" hidden>Combo ×1</strong><strong id="trick" hidden>Giro +3 ◎</strong></aside><section id="loading" role="status"><strong>Carregando a avenida…</strong><progress id="progress" aria-label="Preparação do jogo" max="4" value="0"></progress></section><section class="panel" hidden><h1>TRILHO LIVRE</h1><p id="info"></p><div id="mix" role="group" aria-label="Opções da partida" hidden>
 <label for="musicLevel">Música <span id="musicPercent"></span></label><input id="musicLevel" type="range" min="0" max="100" value="32">
 <label for="effectsLevel">Efeitos sonoros <span id="effectsPercent"></span></label><input id="effectsLevel" type="range" min="0" max="100" value="100">
 <fieldset id="colors"><legend>Cor do patinador</legend><div class="controls"><canvas id="look" width="144" height="210" aria-label="Prévia da cor do patinador"></canvas><div>
@@ -633,6 +633,13 @@ function playSound(name){
  wave.start(now);wave.stop(now+duration);
 }
 const music=el('music');
+const playlist=['../music.mp3','../music2.mp3','../music3.mp3'];
+let trackIndex=0;
+music.addEventListener('ended',()=>{
+ trackIndex=(trackIndex+1)%playlist.length;
+ music.src=playlist[trackIndex];
+ syncMusic();
+});
 let musicGain=null,effectsGain=null,previewTimer=null;
 function endMusicPreview(){
  clearTimeout(previewTimer);previewTimer=null;
@@ -680,7 +687,7 @@ function syncMusic(){
  else music.pause();
 }
 el('sound').onclick=()=>{muted=!muted;if(muted)endMusicPreview();syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
-function start(){ringAxisAngle=0;embers=[];contactFlash=sparkCarry=0;lateralBus=null;stridePhase=skatePitch=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
+function start(){ringAxisAngle=0;embers=[];contactFlash=sparkCarry=0;lateralBus=null;stridePhase=skatePitch=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){endMusicPreview();el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
 function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;if(!dead)previewOutfit();
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
