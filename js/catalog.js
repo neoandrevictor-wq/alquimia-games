@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.50';
+const portalVersion = '2026.12.06.51';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ['estacao-infinita','Estação Infinita','1.0',1,'Controle desvios e semáforos para levar cada trem à estação certa.','alquimia_estacao_infinita_v1'],
   ['fabrica-infinita','Fábrica Infinita','1.0',1,'Conecte minas, esteiras e máquinas para automatizar a produção e expandir sua fábrica.','alquimia-fabrica-infinita-v1'],
   ['forja-eterna','Forja Eterna','1.1',1,'Aqueça e martele o metal, entregue encomendas e contrate aprendizes para sua oficina.','alquimia.forja.eterna.v1'],
   ['taverna-dos-herois','Taverna dos Heróis','1.1',1,'Sirva aventureiros, contrate funcionários e envie heróis em expedições.','alquimia_taverna_herois_v1'],
