@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.28';
+const portalVersion = '2026.12.06.29';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
