@@ -1,7 +1,7 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trilho Livre · Alquimia Games</title>
+﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trilho Livre · Alquimia Games</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7dd;background:#24213a;font:600 16px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}header{top:4%;text-shadow:0 2px 3px #27213b}footer{bottom:3%;pointer-events:none}a,button{color:inherit;font:inherit}a{text-decoration:none}button,a{border:2px solid #282338;border-radius:12px;background:#30283e;padding:.55em .85em;cursor:pointer}.stats{background:#30283e;border-radius:12px;padding:.55em .85em;font-variant-numeric:tabular-nums}.panel{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);width:min(94%,640px);text-align:center;filter:drop-shadow(0 4px 0 #34243b)}h1{font:italic 1000 clamp(52px,10vw,122px)/.9 system-ui;margin:0;color:#ffda49;letter-spacing:-.07em;-webkit-text-stroke:2px #34243b;paint-order:stroke fill;text-shadow:3px 4px #e65835,6px 8px #34243b}.panel p,footer span{background:#30283e;border-radius:8px;padding:.4em .8em;display:inline-block}.panel button{display:block;margin:4px auto;background:#a2f2ce;color:#292539;box-shadow:0 4px #292539;padding:.65em 2em}footer{justify-content:center;font-size:.85rem;text-align:center}[hidden]{display:none!important}@media(max-width:480px){header{left:2%;right:2%;font-size:14px}}
-</style><canvas aria-label="Pista com três trilhos"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><section class="panel"><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar<br>No celular, deslize o dedo na direção desejada.</span></footer>
+</style><canvas aria-label="Pista com três trilhos"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><section class="panel"><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, mantenha o dedo na pista para acelerar e deslize para manobrar.</span></footer>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
@@ -55,15 +55,51 @@ function runner(){
 function row(z){const l=Math.floor(Math.random()*3)-1;objects.push({l,z,kind:['train','barrier','gate'][Math.floor(Math.random()*3)]});const safe=l===1?0:l+1;for(let i=0;i<4;i++)objects.push({l:safe,z:z+i*1.4,kind:'coin'})}
 function start(){distance=coins=lane=position=jump=slide=0;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){mode='run';panel.hidden=foot.hidden=true;el('pause').hidden=false}
-function stop(dead){mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
+function stop(dead){clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
  panel.querySelector('h1').textContent=dead?'FIM DE LINHA':'PAUSA';el('info').textContent=Math.floor(distance)+' m · '+coins+' moedas · Recorde '+best+' m';el('play').textContent=dead?'Correr de novo':'Continuar';el('play').focus()}
 el('play').onclick=()=>mode==='paused'?resume():start();el('pause').onclick=()=>stop(false);
 function action(key){if(mode!=='run')return;if(key==='ArrowLeft')lane=Math.max(-1,lane-1);if(key==='ArrowRight')lane=Math.min(1,lane+1);if(key==='ArrowUp'&&!jump){jump=.82;slide=0}if(key==='ArrowDown'){jump=0;slide=.72}}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='run')stop(false);else if(mode==='paused')resume()}if(e.key.startsWith('Arrow')&&mode==='run'){e.preventDefault();if(!e.repeat)action(e.key)}});
-let touch;canvas.onpointerdown=e=>{touch=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointercancel=()=>touch=null;canvas.onpointerup=e=>{if(!touch)return;const dx=e.clientX-touch[0],dy=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(dx),Math.abs(dy))>15)action(Math.abs(dx)>Math.abs(dy)?(dx<0?'ArrowLeft':'ArrowRight'):(dy<0?'ArrowUp':'ArrowDown'))};
+const shiftKeys = new Set();
+let touch = null;
+function clearAcceleration(){
+  shiftKeys.clear();
+  touch = null;
+}
+addEventListener('keydown', e => {
+  if(mode === 'run' && e.key === 'Shift' && !e.repeat) shiftKeys.add(e.code);
+});
+addEventListener('keyup', e => shiftKeys.delete(e.code));
+addEventListener('blur', clearAcceleration);
+canvas.onpointerdown = e => {
+  if(mode !== 'run' || touch) return;
+  touch = {id:e.pointerId, x:e.clientX, y:e.clientY, boosts:e.pointerType === 'touch'};
+  canvas.setPointerCapture(e.pointerId);
+};
+function swipe(e){
+  if(!touch || touch.id !== e.pointerId) return;
+  const dx = e.clientX - touch.x, dy = e.clientY - touch.y;
+  if(Math.max(Math.abs(dx), Math.abs(dy)) <= 20) return;
+  action(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'ArrowLeft' : 'ArrowRight') : (dy < 0 ? 'ArrowUp' : 'ArrowDown'));
+  touch.x = e.clientX;
+  touch.y = e.clientY;
+  touch.used = true;
+}
+canvas.onpointermove = e => {
+  if(!touch?.used) swipe(e);
+};
+function endTouch(e){
+  if(touch?.id === e.pointerId) touch = null;
+}
+canvas.onpointerup = e => {
+  if(!touch?.used) swipe(e);
+  endTouch(e);
+};
+canvas.onpointercancel = canvas.onlostpointercapture = endTouch;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')stop(false)});
-function tick(dt){const step=dt*Math.min(24,11+distance*.009);distance+=step;position+=(lane-position)*(1-Math.exp(-15*dt));jump=Math.max(0,jump-dt);slide=Math.max(0,slide-dt);spawn-=step;if(spawn<=0){row(74);spawn+=22}
+function tick(dt){const speedMultiplier = shiftKeys.size || touch?.boosts ? 1.6 : 1;
+ const step=dt*Math.min(24,11+distance*.009)*speedMultiplier;distance+=step;position+=(lane-position)*(1-Math.exp(-15*dt));jump=Math.max(0,jump-dt);slide=Math.max(0,slide-dt);spawn-=step;if(spawn<=0){row(74);spawn+=22}
  for(const o of objects){o.z-=step;if(!o.done&&o.z<=.4&&o.z>-.9&&Math.abs(position-o.l)<.48){
  if(o.kind==='coin'){coins++;o.done=true}else if(o.kind==='train'||(o.kind==='gate'?slide<=0:Math.sin(Math.PI*jump/.82)<.41)){stop(true);break}}}
  objects=objects.filter(o=>o.z>-3&&!o.done);el('meters').textContent=Math.floor(distance)+' m';el('money').textContent=coins}
