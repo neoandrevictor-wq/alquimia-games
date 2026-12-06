@@ -7,6 +7,7 @@ function saved(game) {
     try {
       const data = JSON.parse(localStorage.getItem(key));
       if (!data) return false;
+      if (game.id === 'dungeon-2048') return data.run?.board?.length === 36 && data.run.hero?.hp > 0 && !data.run.ended;
       if (game.id === 'nucleo-404') return Array.isArray(data.state?.towers) && !data.state.won && !data.state.lost;
       if (game.id === 'fusao-alquimica') return Array.isArray(data.bodies);
       if (game.id === 'alquimia-blocks') return data.b?.length === 8 && Array.isArray(data.pieces);
