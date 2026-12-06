@@ -30,17 +30,29 @@ function view(name,title){
  if (!shareFromMenu) shareLink.href=shareUrl;
  screen=name;find('h2').textContent=title;find('.ag-version').textContent=game.name===title?'Versão '+game.version:game.name+' · v'+game.version;
  box.replaceChildren();find('.ag-foot').hidden=name==='options';root.classList.add('ag-paused');toggle.hidden=true;
+ if(!dialog.isConnected)document.body.append(dialog);
  if(!dialog.open)dialog.showModal();
 }
 function button(label,action,main=false){
  const b=document.createElement('button');b.type='button';b.textContent=label;if(main)b.className='ag-main';b.onclick=action;box.append(b);return b;
 }
 function run(fresh){
- if(fresh!==undefined){
-   if(adapter.start(fresh)===false){menu();return}
- }else adapter.resume();
+ // Remove the modal and its backdrop before the game measures or draws its scene.
+ dialog.close();
+ dialog.remove();
+ root.classList.remove('ag-paused');
+ try {
+   if(fresh!==undefined){
+     if(adapter.start(fresh)===false){menu();return}
+   }else adapter.resume();
+ } catch(error) {
+   console.error('Falha ao abrir a partida', error);
+   view('error','Não foi possível abrir a partida');
+   button('Voltar ao menu',menu,true).focus();
+   return;
+ }
  shareLink.removeAttribute('href');
- playing=true;screen='play';dialog.close();toggle.hidden=false;root.classList.remove('ag-paused');
+ playing=true;screen='play';toggle.hidden=false;
 }
 function updateContinueButton(newGame, cont) {
  const available = playing || adapter.hasSave();
@@ -113,9 +125,17 @@ apply();view('activation',game.name);
 function activate(){
  if(screen!=='activation')return;
  adapter.activateAudio();
+ // The menu must enter the top layer after the fullscreen transition.
+ screen='activating';
+ dialog.close();
  if(!document.fullscreenElement && !document.webkitFullscreenElement){
    const request=root.requestFullscreen || root.webkitRequestFullscreen;
-   try{request?.call(root)?.catch(()=>{});}catch{}
+   if(request){
+     try{
+       const transition=request.call(root);
+       if(transition?.then){transition.then(menu,menu);return}
+     }catch{}
+   }
  }
  menu();
 }
