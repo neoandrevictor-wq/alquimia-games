@@ -15,7 +15,7 @@
 <label for="colorR">Vermelho <output id="valueR" for="colorR"></output></label><input id="colorR" type="range" min="0" max="255">
 <label for="colorG">Verde <output id="valueG" for="colorG"></output></label><input id="colorG" type="range" min="0" max="255">
 <label for="colorB">Azul <output id="valueB" for="colorB"></output></label><input id="colorB" type="range" min="0" max="255">
-</div></div></fieldset></div><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar: ← cruza a mão até o patim oposto (mute grab); → segura o patim do mesmo lado (safety grab). Cada manobra completa vale 3 argolas. A cada 100 argolas, pule mais uma vez no ar.<br>Grind: mova para a borda. Para o combo, pule do grind e mova para o ônibus ao lado no ar. Cada transferência com grab aumenta o combo até você tocar no chão. Com argolas, uma batida espalha argolas. Recolha as que quicam antes que sumam!</span></footer>
+</div></div></fieldset></div><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>No ar: ← cruza a mão até o patim oposto (mute grab); → segura o patim do mesmo lado (safety grab). Cada manobra completa vale 3 argolas. A cada 100 argolas, pule mais uma vez no ar.<br>Grind: mova para a borda. Para o combo, pule do grind e mova para o ônibus ao lado no ar. Cada transferência com grab aumenta o combo até você tocar no chão. Uma batida consome todas as argolas. Depois da proteção, bater sem argolas encerra a corrida.</span></footer>
 <script>
 'use strict';
 const canvas=document.querySelector('body>canvas'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
@@ -176,12 +176,11 @@ function busLights(bus){
 function obstacle(o){
  const [x,y,s]=point(o.l,o.z),u=spacing*s;
  ctx.save();ctx.translate(x,y);ctx.scale(u,u);
- if(o.kind==='ring'){
+ if(o.kind==='ring'||o.kind==='lostRing'){
   ctx.translate(0,-(o.height||0)-.4);
-  if(o.value){
+  if(o.kind==='lostRing'){
    ctx.translate(0,.23);
    if(o.age>dropLifetime-.8 && Math.floor(o.age*12)%2)ctx.globalAlpha=.4;
-   if(o.value>1){ctx.font='bold .13px sans-serif';ctx.fillStyle='#fff5bc';ctx.textAlign='center';ctx.fillText('×'+o.value,0,-.18)}
   }
   const phase=o.l*.7+(o.roofOffset||0)*.21;
   drawSpinningHoop(ringAxisAngle+phase);
@@ -217,32 +216,25 @@ let protection=0, lostRings=0;
 let droppedRings=[];
 const dropLifetime=4;
 function scatterRings(amount){
- const pool=Math.ceil(amount/2), count=Math.min(pool,16);
+ const count=Math.min(amount,16);
  const speed=velocity();
  for(let i=0;i<count;i++){
   const target=Math.max(-1,Math.min(1,Math.round(position)+[0,-1,1][i%3]));
   const spread=count===1?.35:i/(count-1);
-  droppedRings.push({kind:'ring',l:position,z:.55,height:Math.max(.15,height+.15),
-   rise:3+2*spread,forward:speed*(1.4+1.45*spread),target,age:0,
-   value:Math.floor(pool/count)+(i<pool%count?1:0)});
+  droppedRings.push({kind:'lostRing',l:position,z:.55,height:Math.max(.15,height+.15),
+   rise:3+2*spread,forward:speed*(1.4+1.45*spread),target,age:0});
  }
 }
 function updateDrops(dt,step){
  for(const drop of droppedRings){
   drop.age+=dt;
-  const before=drop.z;
   drop.z+=drop.forward*dt-step;
   drop.forward*=Math.exp(-.85*dt);
   drop.l+=(drop.target-drop.l)*(1-Math.exp(-4*dt));
   drop.rise-=10*dt;drop.height+=drop.rise*dt;
   if(drop.height<0){drop.height=0;drop.rise=drop.rise<-.45?-drop.rise*.55:0}
-  if(drop.age>=.3 && drop.age<dropLifetime && drop.z<=.75 && Math.max(before,drop.z)>=-.8 &&
-     Math.abs(position-drop.l)<.48 && Math.abs(height-drop.height)<.55){
-   collectRing(drop);
-   el('trick').textContent='Recuperou +'+drop.value+' ◎';rewardTime=.75;
-  }
  }
- droppedRings=droppedRings.filter(drop=>!drop.done && drop.age<dropLifetime && drop.z>-3);
+ droppedRings=droppedRings.filter(drop=>drop.age<dropLifetime && drop.z>-3);
 }
 function hitObstacle(){
  if(protection>0)return;
@@ -294,9 +286,9 @@ function sparkIntensity(){
 }
 const pickupGold={rim:'#df8700',core:'#fff09b'};
 function collectRing(ring){
- rings+=ring.value||1;ring.done=true;playSound('ring');
+ rings++;ring.done=true;playSound('ring');
  const [x,y,scale]=point(ring.l,Math.max(-.8,ring.z));
- const unit=spacing*scale, centerY=y-unit*((ring.height||0)+(ring.value ? .17 : .4));
+ const unit=spacing*scale, centerY=y-unit*((ring.height||0)+.4);
  const rotation=Math.random()*Math.PI*2;
  for(let i=0;i<12;i++){
   const angle=rotation+i*Math.PI/6,speed=(.49+Math.random()*.55)*unit;
