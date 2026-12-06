@@ -1,3 +1,10 @@
+// Identificador da publicação, independente da versão original de cada jogo.
+const portalVersion = '2026.12.06.1';
+const releaseBadge = document.createElement('small');
+releaseBadge.className = 'portal-version';
+releaseBadge.textContent = 'v' + portalVersion;
+releaseBadge.title = 'Versão do Alquimia Games';
+document.body.append(releaseBadge);
 const catalog = [
   ['pocoes','Alquimia das Poções','1.4',0,'Separe as cores, organize os frascos e descubra a harmonia de cada poção.','alquimia-pocoes-v1'],
   ['tile-fruit','Tile Fruit Musical','1.1',0,'Reúna três frutas iguais na bandeja e ouça as notas de cada peça.','alquimia-musical-tiles-v1'],

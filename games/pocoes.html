@@ -100,15 +100,21 @@ const key=s=>s.map(t=>t.map(v=>v.toString(16)).join('')).join('|');
 const canonical=s=>s.map(t=>t.map(v=>v.toString(16)).join('')).sort().join('|');
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STORAGE='alquimia-pocoes-v1';
-let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{}
+const saved = session.readProgress(STORAGE) || {};
 let level=Number.isInteger(saved.level)&&saved.level>=0&&saved.level<LEVELS.length?saved.level:0;
 let best=saved.best&&typeof saved.best==='object'?saved.best:{};
 // V1.3 enables sound on first launch; subsequent mute preferences are retained.
 let sound=saved.soundVersion===2?saved.sound!==false:true,symbols=!!saved.symbols;
 let state=copy(LEVELS[level].board),history=[],moves=0,selected=-1,hint=null,busy=false,celebrated=false,focusIndex=-1,epoch=0;
 let audioCtx=null,audioMaster=null,noiseBuffer=null,audioGeneration=0;
-function validBoard(b){if(!Array.isArray(b)||b.length!==LEVELS[level].board.length)return false;let counts=Array(b.length-2).fill(0);for(const t of b){if(!Array.isArray(t)||t.length>4)return false;for(const x of t){if(!Number.isInteger(x)||x<0||x>=counts.length)return false;counts[x]++}}return counts.every(x=>x===4)}
-if(validBoard(saved.state)){state=copy(saved.state);history=Array.isArray(saved.history)?saved.history.filter(validBoard).map(copy):[];moves=Number.isInteger(saved.moves)&&saved.moves>=0?saved.moves:history.length;celebrated=won(state)}
+function validBoard(b, index=level){if(!Array.isArray(b)||b.length!==LEVELS[index].board.length)return false;let counts=Array(b.length-2).fill(0);for(const t of b){if(!Array.isArray(t)||t.length>4)return false;for(const x of t){if(!Number.isInteger(x)||x<0||x>=counts.length)return false;counts[x]++}}return counts.every(x=>x===4)}
+function readGame() {
+  const data = session.readProgress(STORAGE);
+  if (!data || typeof data !== 'object') return null;
+  if (data.level === undefined) data.level = 0;
+  if (!Number.isInteger(data.level) || !LEVELS[data.level] || !validBoard(data.state, data.level)) return null;
+  return data;
+}
 function save(){if (!session.started) return; try{localStorage.setItem(STORAGE,JSON.stringify({level,best,sound,soundVersion:2,symbols,state,history,moves}))}catch{}}
 function moveCount(s,i,j){if(i===j||i<0||j<0||!s[i]||!s[j])return 0;const a=s[i],b=s[j];if(!a.length||b.length===CAP||b.length&&topColor(a)!==topColor(b))return 0;let n=1;while(n<a.length&&a[a.length-1-n]===topColor(a))n++;return Math.min(n,CAP-b.length)}
 function apply(s,i,j){const n=moveCount(s,i,j);if(!n)return null;const b=s.slice();b[i]=s[i].slice(0,-n);b[j]=s[j].concat(s[i].slice(-n));return b}
@@ -239,17 +245,27 @@ $('undoBtn').onclick=undo;$('resetBtn').onclick=()=>{loadLevel(level);play('rese
 
 
 symbols = session.read('symbols', String(symbols)) === 'true';
-let savedGame = validBoard(saved.state);
+
 window.alquimiaGame = {
   id: 'pocoes', music: false, getSound: () => sound,
-  hasSave: () => savedGame,
+  hasSave: () => !!readGame(),
   activateAudio() { const ctx = ensureAudio(); prepareNoise(); ctx?.resume().catch(() => {}); },
   start(fresh) {
     if (fresh) session.reset();
+    else {
+      const data = readGame();
+      if (!data) return false;
+      level = data.level;
+      best = data.best && typeof data.best === 'object' ? data.best : {};
+      state = copy(data.state);
+      history = Array.isArray(data.history) ? data.history.filter(board => validBoard(board)).map(copy) : [];
+      moves = Number.isSafeInteger(data.moves) && data.moves >= 0 ? data.moves : history.length;
+      celebrated = won(state);
+    }
     session.start();
     if (fresh) { best = {}; busy = false; loadLevel(0); }
     else { togglePrefs(); paint(); if (won(state)) setMessage('Fase concluída! Escolha a próxima fase.', 'good'); }
-    save(); savedGame = true;
+    save();
   },
   pause() { session.pause(); audioGeneration++; },
   resume() { session.resume(); },

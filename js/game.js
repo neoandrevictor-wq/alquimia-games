@@ -11,6 +11,7 @@ let playing=false,screen='activation';
 const dialog=document.createElement('dialog');
 dialog.id='ag-dialog';dialog.setAttribute('aria-labelledby','ag-title');
 dialog.innerHTML=`<div class="ag-art" style="background-image:url('../assets/art/${game.id}.svg')"></div><div class="ag-inner"><div class="ag-brand"><img src="../assets/icon.svg" alt="">Alquimia Games</div><h2 id="ag-title"></h2><div class="ag-version"></div><div class="ag-buttons"></div><div class="ag-foot"><a target="_blank" rel="noopener">Compartilhar pelo WhatsApp</a><span class="ag-counter">Acessos <output>Indisponível</output></span></div></div>`;
+dialog.append(releaseBadge.cloneNode(true));
 const toggle=document.createElement('button');toggle.id='ag-toggle';toggle.textContent='☰ Menu';toggle.hidden=true;
 (document.querySelector('[data-game-menu-slot]') || document.body).append(toggle);
 document.body.append(dialog);
@@ -33,20 +34,47 @@ function button(label,action,main=false){
  const b=document.createElement('button');b.type='button';b.textContent=label;if(main)b.className='ag-main';b.onclick=action;box.append(b);return b;
 }
 function run(fresh){
- if(fresh!==undefined)adapter.start(fresh);else adapter.resume();
+ if(fresh!==undefined){
+   if(adapter.start(fresh)===false){menu();return}
+ }else adapter.resume();
  shareLink.removeAttribute('href');
  playing=true;screen='play';dialog.close();toggle.hidden=false;root.classList.remove('ag-paused');
+}
+function updateContinueButton(newGame, cont) {
+ const available = playing || adapter.hasSave();
+ let label = 'Continuar jogo';
+ if (!available) {
+   try {
+     localStorage.getItem(game.keys[0]);
+     label += ' · sem progresso salvo';
+   } catch {
+     label += ' · armazenamento indisponível';
+   }
+ }
+ cont.disabled = !available;
+ cont.textContent = label;
+ cont.classList.toggle('ag-main', available);
+ newGame.classList.toggle('ag-main', !available);
+ return available ? cont : newGame;
 }
 function menu(){
  view('menu',game.name);
  const newGame=button('Novo jogo',()=>{
  if(!playing&&!adapter.hasSave()){run(true);return}
  view('confirm','Iniciar novo jogo?');const p=document.createElement('p');p.textContent='O progresso atual será substituído.';box.append(p);button('Voltar',menu,true).focus();button('Iniciar novo jogo',()=>run(true));
- },true);
+ });
  const cont=button('Continuar jogo',()=>run(playing?undefined:false));
- if(!playing&&!adapter.hasSave()){cont.disabled=true;cont.textContent+=' · sem progresso salvo'}
- button('Opções',options);button('Sair do jogo',()=>{if(playing){adapter.save();playing=false}location.assign('../index.html')});(playing?cont:newGame).focus();
+ button('Opções',options);button('Sair do jogo',()=>{if(playing){adapter.save();playing=false}location.assign('../index.html')});
+ updateContinueButton(newGame,cont).focus();
 }
+window.addEventListener('storage', event=>{
+ if(!playing && screen==='menu' && (event.key===null || game.keys.includes(event.key))){
+   const [newGame,cont]=box.querySelectorAll('button');
+   const hadFocus=cont===document.activeElement;
+   const preferred=updateContinueButton(newGame,cont);
+   if(hadFocus && cont.disabled) preferred.focus();
+ }
+});
 function options(){
  view('options','Opções');
  function field(key,label,type){

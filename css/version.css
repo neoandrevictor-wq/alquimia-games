@@ -1,0 +1,16 @@
+.portal-version {
+  position: fixed;
+  right: max(4px, env(safe-area-inset-right));
+  bottom: max(2px, env(safe-area-inset-bottom));
+  z-index: 1100;
+  pointer-events: none;
+  user-select: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #14231e;
+  color: #d0dbd4;
+  font: 12px/1.25 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body:has(#ag-dialog[open]) > .portal-version { visibility: hidden; }
+#ag-dialog .portal-version { position: static; display: block; margin-left: auto; width: fit-content; }

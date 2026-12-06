@@ -81,6 +81,9 @@ window.PuzzleSession = function PuzzleSession(id) {
   }
   return {
     pause, resume, reset, setTimer, clearTimer, select, read,
+    readProgress(key) {
+      try { return JSON.parse(localStorage.getItem(key)) } catch { return null }
+    },
     get active() { return started && !paused },
     get started() { return started },
     start() { started = true; resume() },

@@ -110,13 +110,19 @@ const preferredMode = session.read('mode', mode);
 if (Object.hasOwn(MODES, preferredMode)) mode = preferredMode;
 window.alquimiaGame = {
   id: 'memoria', music: false, getSound: () => sound,
-  hasSave: () => validGame(game),
+  hasSave: () => validGame(session.readProgress(KEY)?.game),
   activateAudio() { initAudio(true); },
   start(fresh) {
     if (fresh) session.reset();
+    else {
+      const data = session.readProgress(KEY);
+      if (!validGame(data?.game)) return false;
+      game = data.game;
+      totalRounds = Number.isSafeInteger(data.totalRounds) && data.totalRounds >= 0 ? data.totalRounds : 0;
+    }
     session.start();
     if (!$('modal').hidden) closeModal();
-    if (fresh || !validGame(game)) { totalRounds = 0; newGame(mode); }
+    if (fresh) { totalRounds = 0; newGame(mode); }
     else if (complete()) nextRound();
     else showGame();
   },

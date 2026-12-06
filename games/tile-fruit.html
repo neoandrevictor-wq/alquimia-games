@@ -104,15 +104,21 @@ function generate(index){
  return {tiles,order,width,height,title,k,total};
 }
 const LEVELS=CONFIG.map((_,i)=>generate(i));
-let stored={};try{stored=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch{}
+const stored = session.readProgress(STORAGE) || {};
 let level=Number.isInteger(stored.level)&&LEVELS[stored.level]?stored.level:0,sound=stored.sound!==false,cifras=!!stored.cifras,done=new Set(Array.isArray(stored.done)?stored.done.filter(i=>Number.isInteger(i)&&LEVELS[i]):[]);
 let history=[],removed=new Set(),tray=[],status='playing',matchCount=0,game=LEVELS[level],tileEls=[],trayEls=[],hinted=-1,epoch=0,resultTimer=0;
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function canTake(id,g=game,rm=removed){return !!g.tiles[id]&&!rm.has(id)&&g.tiles[id].above.every(i=>rm.has(i));}
+function canTake(id,g=game,rm=removed){return Number.isInteger(id)&&!!g.tiles[id]&&!rm.has(id)&&g.tiles[id].above.every(i=>rm.has(i));}
 function derive(ids,g=game){const rm=new Set();let tr=[],m=0,st='playing';for(const id of ids){if(st!=='playing'||!canTake(id,g,rm))return null;rm.add(id);const res=appendNote(tr,g.tiles[id].n);tr=res.tray;m+=+res.match;if(rm.size===g.total)st=tr.length?'lost':'won';else if(tr.length>=CAP)st='lost';}return {removed:rm,tray:tr,matchCount:m,status:st};}
 function restore(ids){const d=derive(ids);if(!d)return false;history=ids.slice();({removed,tray,matchCount,status}=d);return true;}
-if(!Array.isArray(stored.history)||!restore(stored.history))restore([]);
-if(status==='won')done.add(level);
+function readGame() {
+  const data = session.readProgress(STORAGE);
+  if (!data || typeof data !== 'object') return null;
+  if (data.level === undefined) data.level = 0;
+  if (!Number.isInteger(data.level) || !LEVELS[data.level] || !Array.isArray(data.history)) return null;
+  const progress = derive(data.history, LEVELS[data.level]);
+  return progress && {data, progress};
+}
 function save(){if (!session.started) return; try{localStorage.setItem(STORAGE,JSON.stringify({level,history,sound,cifras,done:[...done]}))}catch{}}
 function decorate(el,n){const a=NOTES[n];el.style.setProperty('--color',a.color);el.style.setProperty('--light',a.light);el.style.setProperty('--dark',a.dark);el.innerHTML='<span class="note">'+a.note+'</span><span class="flat">'+a.flat+'</span>'+fruitIcon(n);el.setAttribute('aria-label',pieceName(n));}
 function makeMini(n){const el=document.createElement('div');el.className='mini';decorate(el,n);return el;}
@@ -167,20 +173,29 @@ document.addEventListener('keydown',e=>{if(!session.active)return;unlock();if(do
 
 
 cifras = session.read('cifras', String(cifras)) === 'true';
-let savedGame = Array.isArray(stored.history) && !!derive(stored.history);
+
 let openDialogs = [];
 fillLegend();
 window.alquimiaGame = {
   id: 'tile-fruit', music: false, getSound: () => sound,
-  hasSave: () => savedGame,
+  hasSave: () => !!readGame(),
   activateAudio() { warmAudio()?.resume().catch(() => {}); },
   start(fresh) {
     if (fresh) session.reset();
+    else {
+      const loaded = readGame();
+      if (!loaded) return false;
+      level = loaded.data.level; game = LEVELS[level];
+      history = loaded.data.history;
+      ({removed, tray, matchCount, status} = loaded.progress);
+      done = new Set(Array.isArray(loaded.data.done) ? loaded.data.done.filter(i => Number.isInteger(i) && LEVELS[i]) : []);
+      if (status === 'won') done.add(level);
+    }
     session.start();
     openDialogs = [];
     if (fresh) { done.clear(); load(0); }
     else refresh();
-    save(); savedGame = true;
+    save();
   },
   pause() {
     if (!session.active) return;

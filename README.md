@@ -39,6 +39,8 @@ Clique, toque, pressione Enter ou Espaço na abertura para ativar o áudio. **No
 
 As opções de som, volume, fonte, contraste e movimento ficam no menu de cada título. Os jogos usam efeitos e notas sintetizadas pelo Web Audio. Os títulos musicais conservam seus modos de identificação. Os jogos Idle mantêm o controle virtual, suas regras de produção e os cálculos próprios de rendimento offline.
 
+O canto inferior direito exibe a versão da publicação. Ao publicar alterações, atualize `portalVersion` em `js/catalog.js` no formato ano.mês.dia.revisão. Os números nos cartões identificam as versões originais dos jogos.
+
 ## Progresso e atualização
 
 O LocalStorage pertence ao navegador, perfil e origem (protocolo, domínio e porta). Partidas de arquivos abertos diretamente ou de um domínio de prévia podem ficar em outra origem. Remover os dados do site também remove o progresso.
