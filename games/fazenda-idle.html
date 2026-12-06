@@ -52,12 +52,12 @@ const crops=[
 const N=crops.length,DOCK=N,CASH=N+1,HOME=N+2,PROC=N+3,WATER=N+4,POWER=N+5,LAB=N+6,WORKSHOP=N+7;
 const stations=crops.map(c=>({x:c.x+c.w/2,y:c.y+c.h+.52})).concat([{x:2.6,y:8.65},{x:11.35,y:8.65},{x:7.2,y:8.65},{x:8.25,y:8.65},{x:1.9,y:18.65},{x:5.25,y:18.65},{x:8.6,y:18.65},{x:11.95,y:18.65}]);
 const hubs=[{i:WATER,x:.55,y:19.2,w:2.7,h:1.65,label:"Água",tab:"resources"},{i:POWER,x:3.9,y:19.2,w:2.7,h:1.65,label:"Energia",tab:"resources"},{i:LAB,x:7.25,y:19.2,w:2.7,h:1.65,label:"Laboratório",tab:"quality"},{i:WORKSHOP,x:10.6,y:19.2,w:2.7,h:1.65,label:"Oficina",tab:"resources"}];
-const staffDefs=[{id:'farmer',icon:'👩‍🌾',name:'Agricultor',cost:80,desc:'Planta e rega todos os cultivos automaticamente.',color:'#7498c9'},{id:'harvester',icon:'🧺',name:'Colhedor',cost:140,desc:'Colhe plantas maduras e leva a produção para a expedição.',color:'#cc9252'},{id:'manager',icon:'💼',name:'Gerente',cost:420,desc:'Recolhe os pagamentos desta fazenda.',color:'#9369ad'},
+const staffDefs=[{id:'farmer',icon:'👩‍🌾',name:'Agricultor',cost:80,desc:'Planta e rega. Enquanto não houver colhedor, também colhe e entrega.',color:'#7498c9'},{id:'harvester',icon:'🧺',name:'Colhedor',cost:140,desc:'Colhe e entrega na expedição. Sem agricultor, também replanta e rega.',color:'#cc9252'},{id:'manager',icon:'💼',name:'Gerente',cost:420,desc:'Recolhe os pagamentos desta fazenda.',color:'#9369ad'},
 {id:'technician',icon:'🧪',name:'Técnico de extração',cost:360,desc:'Opera a usina e transforma a colheita em gel, óleo ou extrato.',color:'#588d91'},
 {id:'agronomist',icon:'🌱',name:'Agrônomo',cost:580,desc:'Visita canteiros com fertilidade baixa e recupera o solo.',color:'#77994c'},
 {id:'logistician',icon:'🚚',name:'Operador logístico',cost:750,desc:'Trabalha na expedição e acelera o despacho de todas as remessas.',color:'#bd8058'},
 {id:'irrigator',icon:'💧',name:'Irrigador',cost:1100,desc:'Reabastece o reservatório e rega mudas em canteiros secos.',color:'#468cbd'},
-{id:'collector2',icon:'🧺',name:'Auxiliar de colheita',cost:1450,desc:'Segundo colhedor independente, com cesto e rota próprios.',color:'#c17d47'},
+{id:'collector2',icon:'🧺',name:'Auxiliar de colheita',cost:1450,desc:'Colhe e entrega com cesto próprio. Pode cuidar do canteiro sozinho.',color:'#c17d47'},
 {id:'inspector',icon:'🔬',name:'Inspetor de qualidade',cost:1850,desc:'Eleva a qualidade das remessas e registra inspeções.',color:'#6979bc'},
 {id:'mechanic',icon:'🔧',name:'Mecânico',cost:2300,desc:'Recupera a condição das máquinas continuamente.',color:'#7b8992'},
 {id:'ecologist',icon:'🐝',name:'Especialista ambiental',cost:2750,desc:'Controla pragas e recupera lentamente o solo.',color:'#83a04d'},
@@ -86,8 +86,8 @@ const upgradeDefs=[{id:'bag',icon:'🧺',name:'Cesto maior',cost:90,desc:'Capaci
 {id:'brand',icon:'🏅',name:'Selo botânico',cost:5600,desc:'Valor das vendas comuns aumenta mais 15%.'}];
 const zero=()=>Array(N).fill(0),sum=a=>a.reduce((n,v)=>n+v,0),field=(i,ready=false)=>({open:i===0,phase:ready?'ripe':'empty',t:0,soil:100,pest:0,left:ready?crops[i].yield:0});
 const MODES=['sell','process','reserve','refine'];const modeLabels=['Vender planta','Beneficiar e vender','Reservar planta','Beneficiar e reservar'];
-let ISO=.61;function fresh(id){return{schema:3,id,waterTank:100,energy:100,condition:100,inspections:0,care:0,refills:0,repairs:0,transferred:0,bundlesDone:0,inspectionT:0,bundle:null,priority:'normal',fields:crops.map((c,i)=>field(i,i===0)),owned:{},bag:zero(),ship:zero(),shipFinished:zero(),raw:zero(),finished:zero(),modes:Array(N).fill('sell'),shipT:0,processT:0,age:0,pending:0,earned:0,deposited:0,harvested:0,planted:0,watered:0,shipped:0,processed:0,contractsDone:0,soilCare:0,contract:null,mission:0,player:{x:4.65,y:3.67},workers:{farmer:{at:HOME,job:null},harvester:{at:HOME,job:null,bag:zero()},manager:{at:CASH,job:null},technician:{at:PROC,job:null},agronomist:{at:HOME,job:null},logistician:{at:DOCK,job:null},irrigator:{at:HOME,job:null},collector2:{at:HOME,job:null,bag:zero()},inspector:{at:LAB,job:null},mechanic:{at:WORKSHOP,job:null},ecologist:{at:WATER,job:null},broker:{at:CASH,job:null}}}}
-function cleanFarm(v,i){let f=fresh(i+1);if(!v||typeof v!=='object')return f;for(let k of ['pending','earned','deposited','harvested','planted','watered','shipped','mission','shipT','processed','contractsDone','age','processT','soilCare','inspections','care','refills','repairs','transferred','bundlesDone','inspectionT'])f[k]=nonneg(v[k]);f.owned={...(v.owned||{})};for(let k of ['waterTank','energy','condition'])if(v[k]!=null)f[k]=clamp(nonneg(v[k]),0,k==='condition'?100:200);f.priority=['normal','value','raw'].includes(v.priority)?v.priority:'normal';for(let k of ['bag','ship','raw','finished','shipFinished'])if(Array.isArray(v[k]))f[k]=zero().map((_,j)=>Math.floor(nonneg(v[k][j])));if(Array.isArray(v.modes))f.modes=f.modes.map((d,j)=>MODES.includes(v.modes[j])?v.modes[j]:d);if(Array.isArray(v.fields))f.fields=f.fields.map((d,j)=>{let a=v.fields[j];if(!a)return d;let phase=['empty','dry','grow','ripe'].includes(a.phase)?a.phase:d.phase,left=Math.min(crops[j].yield,Math.floor(nonneg(a.left)));if(phase==='ripe'&&!left)phase='empty';return{open:j===0||!!a.open,phase,t:nonneg(a.t),soil:clamp(a.soil==null?100:nonneg(a.soil),0,100),pest:clamp(nonneg(a.pest),0,100),left:phase==='ripe'?left:0}});if(v.player&&Number.isFinite(v.player.x)&&Number.isFinite(v.player.y))f.player=v.player;let old=v.schema!==3,oldN=v.schema===2?12:6,translate=n=>old&&n>=oldN?N+Math.min(n-oldN,3):n;for(let d of staffDefs){let w=v.workers?.[d.id];if(!w)continue;f.workers[d.id].at=clamp(Math.floor(translate(nonneg(w.at))),0,stations.length-1);if(d.id==='harvester'||d.id==='collector2')f.workers[d.id].bag=zero().map((_,j)=>Math.floor(nonneg(w.bag?.[j])));let j=w.job;if(!old&&j&&Number.isInteger(j.to)&&j.to>=0&&j.to<stations.length&&['plant','water','harvest','deliver','collect','soil'].includes(j.action))f.workers[d.id].job={to:j.to,action:j.action,total:Math.max(.2,nonneg(j.total)),remaining:nonneg(j.remaining),travel:nonneg(j.travel)}}let c=v.contract;if(c&&Number.isInteger(c.i)&&c.i>=0&&c.i<N&&['raw','finished'].includes(c.kind)&&c.qty>0&&c.pay>0)f.contract={i:c.i,kind:c.kind,qty:Math.floor(nonneg(c.qty)),pay:Math.floor(nonneg(c.pay))};let b=v.bundle;if(b&&Array.isArray(b.items)&&b.items.length===2&&b.items.every(a=>Number.isInteger(a.i)&&a.i>=0&&a.i<N&&['raw','finished'].includes(a.kind)&&Number.isInteger(a.qty)&&a.qty>0)&&b.items[0].i!==b.items[1].i&&Number.isFinite(b.pay)&&b.pay>0){f.bundle={items:b.items.map(a=>({i:a.i,kind:a.kind,qty:a.qty,prev:MODES.includes(a.prev)?a.prev:'sell'})),pay:Math.floor(b.pay)};}return f}
+let ISO=.61;function fresh(id){return{schema:3,id,waterTank:100,energy:100,condition:100,inspections:0,care:0,refills:0,repairs:0,transferred:0,bundlesDone:0,inspectionT:0,bundle:null,priority:'normal',fields:crops.map((c,i)=>field(i,i===0)),owned:{},bag:zero(),ship:zero(),shipFinished:zero(),raw:zero(),finished:zero(),modes:Array(N).fill('sell'),shipT:0,processT:0,age:0,pending:0,earned:0,deposited:0,harvested:0,planted:0,watered:0,shipped:0,processed:0,contractsDone:0,soilCare:0,contract:null,mission:0,player:{x:4.65,y:3.67},workers:{farmer:{at:HOME,job:null,bag:zero()},harvester:{at:HOME,job:null,bag:zero()},manager:{at:CASH,job:null},technician:{at:PROC,job:null},agronomist:{at:HOME,job:null},logistician:{at:DOCK,job:null},irrigator:{at:HOME,job:null},collector2:{at:HOME,job:null,bag:zero()},inspector:{at:LAB,job:null},mechanic:{at:WORKSHOP,job:null},ecologist:{at:WATER,job:null},broker:{at:CASH,job:null}}}}
+function cleanFarm(v,i){let f=fresh(i+1);if(!v||typeof v!=='object')return f;for(let k of ['pending','earned','deposited','harvested','planted','watered','shipped','mission','shipT','processed','contractsDone','age','processT','soilCare','inspections','care','refills','repairs','transferred','bundlesDone','inspectionT'])f[k]=nonneg(v[k]);f.owned={...(v.owned||{})};for(let k of ['waterTank','energy','condition'])if(v[k]!=null)f[k]=clamp(nonneg(v[k]),0,k==='condition'?100:200);f.priority=['normal','value','raw'].includes(v.priority)?v.priority:'normal';for(let k of ['bag','ship','raw','finished','shipFinished'])if(Array.isArray(v[k]))f[k]=zero().map((_,j)=>Math.floor(nonneg(v[k][j])));if(Array.isArray(v.modes))f.modes=f.modes.map((d,j)=>MODES.includes(v.modes[j])?v.modes[j]:d);if(Array.isArray(v.fields))f.fields=f.fields.map((d,j)=>{let a=v.fields[j];if(!a)return d;let phase=['empty','dry','grow','ripe'].includes(a.phase)?a.phase:d.phase,left=Math.min(crops[j].yield,Math.floor(nonneg(a.left)));if(phase==='ripe'&&!left)phase='empty';return{open:j===0||!!a.open,phase,t:nonneg(a.t),soil:clamp(a.soil==null?100:nonneg(a.soil),0,100),pest:clamp(nonneg(a.pest),0,100),left:phase==='ripe'?left:0}});if(v.player&&Number.isFinite(v.player.x)&&Number.isFinite(v.player.y))f.player=v.player;let old=v.schema!==3,oldN=v.schema===2?12:6,translate=n=>old&&n>=oldN?N+Math.min(n-oldN,3):n;for(let d of staffDefs){let w=v.workers?.[d.id];if(!w)continue;f.workers[d.id].at=clamp(Math.floor(translate(nonneg(w.at))),0,stations.length-1);if(f.workers[d.id].bag)f.workers[d.id].bag=zero().map((_,j)=>Math.floor(nonneg(w.bag?.[j])));let j=w.job;if(!old&&j&&Number.isInteger(j.to)&&j.to>=0&&j.to<stations.length&&['plant','water','harvest','deliver','collect','soil'].includes(j.action))f.workers[d.id].job={to:j.to,action:j.action,total:Math.max(.2,nonneg(j.total)),remaining:nonneg(j.remaining),travel:nonneg(j.travel)}}let c=v.contract;if(c&&Number.isInteger(c.i)&&c.i>=0&&c.i<N&&['raw','finished'].includes(c.kind)&&c.qty>0&&c.pay>0)f.contract={i:c.i,kind:c.kind,qty:Math.floor(nonneg(c.qty)),pay:Math.floor(nonneg(c.pay))};let b=v.bundle;if(b&&Array.isArray(b.items)&&b.items.length===2&&b.items.every(a=>Number.isInteger(a.i)&&a.i>=0&&a.i<N&&['raw','finished'].includes(a.kind)&&Number.isInteger(a.qty)&&a.qty>0)&&b.items[0].i!==b.items[1].i&&Number.isFinite(b.pay)&&b.pay>0){f.bundle={items:b.items.map(a=>({i:a.i,kind:a.kind,qty:a.qty,prev:MODES.includes(a.prev)?a.prev:'sell'})),pay:Math.floor(b.pay)};}return f}
 function load(){try{let a=JSON.parse(localStorage.getItem(SAVE));if(a&&Array.isArray(a.farms)&&a.farms.length)return{cash:nonneg(a.cash),farms:a.farms.map(cleanFarm),current:clamp(Math.floor(nonneg(a.current)),0,a.farms.length-1),sound:a.sound!==false,compact:!!a.compact,stamp:nonneg(a.stamp)||Date.now()}}catch{}return null}
 let loaded=load(),net=loaded||{cash:35,farms:[fresh(1)],current:0,sound:true,compact:false,stamp:Date.now()},S=net.farms[net.current],active=false,modal='',page=0,player={...S.player,path:[],walk:0,role:'player',color:'#3d8a55'},keys={},joy={x:0,y:0},target=null,actionT=0,last=performance.now(),lastSave=Date.now(),backgroundT=0,clock=0,offline=0,toastId=0,storageWarned=false,hiddenAt=0,simSilent=false;
 const owned=(s,id)=>!!s.owned[id],cap=s=>owned(s,'cart')?36:owned(s,'largeBag')?20:owned(s,'bag')?12:6,workerCap=s=>cap(s),growth=(s,i)=>crops[i].grow*(owned(s,'fertilizer')?.65:1)*(owned(s,'greenhouse')?.8:1)*(1+(100-s.fields[i].soil)/160)*(1+(s.fields[i].pest||0)/200),value=(s,i)=>Math.round(crops[i].price*(owned(s,'quality')?1.25:1)*(owned(s,'certified')?1.2:1)*market(s,i)*qualityFactor(s)*(owned(s,'brand')?1.15:1)),farmName=s=>'Fazenda '+String(s.id).padStart(2,'0'),nextCost=()=>1200+400*(net.farms.length-1),ready=s=>s.fields.reduce((n,f)=>n+(f.open&&f.phase==='ripe'?f.left:0),0);
@@ -134,13 +134,15 @@ function follow(e,dt,speed){if(blocked(e.x,e.y))Object.assign(e,nearest(e));if(!
 for(let f of net.farms)f.player=nearest(f.player);Object.assign(player,S.player);
 
 let routeCache=new Map();function staffRoute(a,b){let key=a+':'+b;if(!routeCache.has(key)){let reverse=routeCache.get(b+':'+a);if(reverse)routeCache.set(key,reverse.slice().reverse());else routeCache.set(key,[stations[a],...route(stations[a],stations[b])])}return routeCache.get(key)}function pathLength(r){let n=0;for(let i=1;i<r.length;i++)n+=dist(r[i-1],r[i]);return n}function pathPoint(r,t){let d=pathLength(r)*clamp(t,0,1);for(let i=1;i<r.length;i++){let l=dist(r[i-1],r[i]);if(l&&d<=l)return{x:lerp(r[i-1].x,r[i].x,d/l),y:lerp(r[i-1].y,r[i].y,d/l)};d-=l}return r[r.length-1]}
+const fieldCrew = ['farmer','harvester','collector2','irrigator'];
 function chooseJob(s, id, worker) {
   if (id === 'manager') return s.pending > 0 && s === S ? {to: CASH, action: 'collect'} : null;
-  const collecting = id === 'harvester' || id === 'collector2';
-  const carrying = collecting ? sum(worker.bag) : 0;
-  if (collecting && carrying >= workerCap(s)) return {to: DOCK, action: 'deliver'};
-  const partnerId = {harvester:'collector2', collector2:'harvester', farmer:'irrigator', irrigator:'farmer'}[id];
-  const assigned = s.workers[partnerId]?.job;
+  const picker = id === 'harvester' || id === 'collector2';
+  const hasPicker = owned(s,'harvester') || owned(s,'collector2');
+  const collecting = picker || (id === 'farmer' && !hasPicker);
+  const sowing = id === 'farmer' || (picker && !owned(s,'farmer'));
+  const carrying = worker.bag ? sum(worker.bag) : 0;
+  if (carrying && (!collecting || carrying >= workerCap(s))) return {to: DOCK, action:'deliver'};
   const waterCost = owned(s, 'drip') ? 2 : 4;
   let best = null, bestPriority = Infinity, bestDistance = Infinity;
   for (let i = 0; i < s.fields.length; i++) {
@@ -148,11 +150,14 @@ function chooseJob(s, id, worker) {
     if (!field.open) continue;
     let action, priority = 0;
     if (collecting && field.phase === 'ripe' && field.left) action = 'harvest';
-    else if ((id === 'farmer' || id === 'irrigator') && field.phase === 'dry' && s.waterTank >= waterCost) action = 'water';
-    else if (id === 'farmer' && field.phase === 'empty') { action = 'plant'; priority = 1; }
+    else if ((sowing || id === 'irrigator') && field.phase === 'dry' && s.waterTank >= waterCost) action = 'water';
+    else if (sowing && field.phase === 'empty') { action = 'plant'; priority = 1; }
     else if (id === 'agronomist' && field.soil <= 65) { action = 'soil'; priority = field.soil; }
     else continue;
-    if (assigned?.to === i && assigned.action === action) continue;
+    if (fieldCrew.some(other => {
+      const job = s.workers[other].job;
+      return other !== id && job?.to === i && job.action === action;
+    })) continue;
     const distance = dist(stations[worker.at], stations[i]);
     if (priority < bestPriority || (priority === bestPriority && distance < bestDistance)) {
       best = {to: i, action};
@@ -171,9 +176,11 @@ function staffStatus(id) {
     if (job.action === 'collect') return 'Recolhendo o pagamento.';
   }
   switch (id) {
-    case 'farmer': return S.fields.some(f=>f.open && f.phase==='ripe') ? (owned(S,'harvester') || owned(S,'collector2') ? 'Aguarda a equipe de colheita para replantar.' : 'Aguarda a colheita para replantar. Colha ou contrate um colhedor.') : 'Aguarda um canteiro livre ou uma muda para regar.';
+    case 'farmer':
     case 'harvester':
-    case 'collector2': return 'Aguarda um cultivo maduro disponível.';
+    case 'collector2':
+      if (S.fields.some(f => f.open && f.phase === 'grow')) return 'Aguarda o crescimento do cultivo.';
+      return 'Aguarda um canteiro disponível.';
     case 'manager': return 'Aguarda pagamentos das vendas.';
     case 'irrigator': return 'Mantém o reservatório e aguarda mudas para regar.';
     case 'agronomist': return 'Aguarda um canteiro com fertilidade de 65% ou menos.';
