@@ -1,7 +1,7 @@
 ﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trilho Livre · Alquimia Games</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7dd;background:#24213a;font:600 16px system-ui,sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}header{top:4%;text-shadow:0 2px 3px #27213b}footer{bottom:3%;pointer-events:none}a,button{color:inherit;font:inherit}a{text-decoration:none}button,a{border:2px solid #282338;border-radius:12px;background:#30283e;padding:.55em .85em;cursor:pointer}.stats{background:#30283e;border-radius:12px;padding:.55em .85em;font-variant-numeric:tabular-nums}.panel{position:fixed;left:50%;top:35%;transform:translate(-50%,-50%);width:min(94%,640px);text-align:center;filter:drop-shadow(0 4px 0 #34243b)}h1{font:italic 1000 clamp(52px,10vw,122px)/.9 system-ui;margin:0;color:#ffda49;letter-spacing:-.07em;-webkit-text-stroke:2px #34243b;paint-order:stroke fill;text-shadow:3px 4px #e65835,6px 8px #34243b}.panel p,footer span{background:#30283e;border-radius:8px;padding:.4em .8em;display:inline-block}.panel button{display:block;margin:4px auto;background:#a2f2ce;color:#292539;box-shadow:0 4px #292539;padding:.65em 2em}footer{justify-content:center;font-size:.85rem;text-align:center}[hidden]{display:none!important}@media(max-width:480px){header{left:2%;right:2%;font-size:14px}}
-</style><canvas aria-label="Pista com três trilhos"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><section class="panel"><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, mantenha o dedo na pista para acelerar e deslize para manobrar.</span></footer>
+</style><canvas aria-label="Pista com três trilhos"></canvas><header><a href="../index.html">‹ Catálogo</a><span class="stats"><b id="meters">0 m</b>　🪙 <b id="money">0</b></span><button id="pause" aria-label="Pausar corrida" hidden>Ⅱ</button></header><section class="panel"><h1>TRILHO LIVRE</h1><p id="info"></p><button id="play">Começar corrida</button></section><footer><span>← → trocar de pista　 ↑ pular　 ↓ deslizar　 Segure Shift para acelerar.<br>No celular, segure para acelerar e faça movimentos sucessivos sem levantar o dedo.<br>Cada moeda aumenta a velocidade do turbo.</span></footer>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), panel=document.querySelector('.panel'), foot=document.querySelector('footer');
@@ -80,27 +80,24 @@ canvas.onpointerdown = e => {
 function swipe(e){
   if(!touch || touch.id !== e.pointerId) return;
   const dx = e.clientX - touch.x, dy = e.clientY - touch.y;
-  if(Math.max(Math.abs(dx), Math.abs(dy)) <= 20) return;
+  if(Math.max(Math.abs(dx), Math.abs(dy)) <= 32) return;
   action(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'ArrowLeft' : 'ArrowRight') : (dy < 0 ? 'ArrowUp' : 'ArrowDown'));
   touch.x = e.clientX;
   touch.y = e.clientY;
-  touch.used = true;
 }
-canvas.onpointermove = e => {
-  if(!touch?.used) swipe(e);
-};
+canvas.onpointermove = swipe;
 function endTouch(e){
   if(touch?.id === e.pointerId) touch = null;
 }
 canvas.onpointerup = e => {
-  if(!touch?.used) swipe(e);
+  swipe(e);
   endTouch(e);
 };
 canvas.onpointercancel = canvas.onlostpointercapture = endTouch;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')stop(false)});
-function tick(dt){const speedMultiplier = shiftKeys.size || touch?.boosts ? 1.6 : 1;
+function tick(dt){const speedMultiplier = shiftKeys.size || touch?.boosts ? 1.6 + coins / (coins + 20) : 1;
  const step=dt*Math.min(24,11+distance*.009)*speedMultiplier;distance+=step;position+=(lane-position)*(1-Math.exp(-15*dt));jump=Math.max(0,jump-dt);slide=Math.max(0,slide-dt);spawn-=step;if(spawn<=0){row(74);spawn+=22}
- for(const o of objects){o.z-=step;if(!o.done&&o.z<=.4&&o.z>-.9&&Math.abs(position-o.l)<.48){
+ for(const o of objects){o.z-=step;if(!o.done&&o.z<=.4&&o.z+step>-.9&&Math.abs(position-o.l)<.48){
  if(o.kind==='coin'){coins++;o.done=true}else if(o.kind==='train'||(o.kind==='gate'?slide<=0:Math.sin(Math.PI*jump/.82)<.41)){stop(true);break}}}
  objects=objects.filter(o=>o.z>-3&&!o.done);el('meters').textContent=Math.floor(distance)+' m';el('money').textContent=coins}
 const demo=[{l:-1,z:6,kind:'train'},{l:1,z:18,kind:'train'},{l:0,z:28,kind:'gate'},...[3,5,7,9].map(z=>({l:1,z,kind:'coin'}))];
