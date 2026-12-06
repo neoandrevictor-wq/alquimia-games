@@ -136,13 +136,19 @@ function hitObstacle(){
  if(protection>0)return;
  if(!rings){stop(true);return}
  lostRings=rings;rings=0;scatterRings(lostRings);protection=1.4;airJumps=0;
- transfer=null;leaveEdge();spin=0;playSound('scatter');
+ transfer=null;lateralBus=null;leaveEdge();spin=0;playSound('scatter');
  el('trick').textContent='−'+lostRings+' argolas';rewardTime=1.4;
 }
 let bodyLean=0, leanSpeed=0, compression=0, compressionSpeed=0;
 function leaveEdge(){
  edgeBus=null;edgeSide=0;grinding=false;grindMeters=grindRings=0;
  stopScrape();
+}
+let lateralBus=null, approachSide=0;
+function selectLateralBus(direction){
+ const destination=lane+direction;
+ return objects.filter(o=>o.kind==='bus' && !o.passed && o.l===destination && o.z+busLength>0)
+  .sort((a,b)=>a.z-b.z)[0]||null;
 }
 function aimForEdge(direction){
  const onRoad=grounded && height<roofHeight;
@@ -464,7 +470,7 @@ function syncMusic(){
  else music.pause();
 }
 el('sound').onclick=()=>{muted=!muted;if(muted)endMusicPreview();syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
-function start(){stridePhase=skatePitch=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
+function start(){lateralBus=null;stridePhase=skatePitch=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){endMusicPreview();el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
 function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
@@ -474,6 +480,7 @@ function action(key){
  if(mode!=='run')return;
  const previousLane=lane;
  const direction=key==='ArrowLeft'?-1:key==='ArrowRight'?1:0;
+ if(direction){lateralBus=selectLateralBus(direction);approachSide=-direction}
  if(direction && transfer && !grounded){
   const destination=objects.filter(o=>o.kind==='bus' && !o.passed && o!==transfer.from && o.l===transfer.from.l+direction &&
     o.z+busLength>0 && o.z<velocity()*1.15+2).sort((a,b)=>a.z-b.z)[0];
@@ -486,8 +493,10 @@ function action(key){
   }
  }
  if(direction){
-  if(edgeBus)leaveEdge();
-  else if(aimForEdge(direction))return;
+  const wasOnEdge=!!edgeBus;
+  if(wasOnEdge)leaveEdge();
+  if(lateralBus){lane=lateralBus.l;playSound('turn');return}
+  if(!wasOnEdge && aimForEdge(direction))return;
  }
  if(key==='ArrowLeft')lane=Math.max(-1,lane-1);
  if(key==='ArrowRight')lane=Math.min(1,lane+1);
@@ -496,7 +505,7 @@ function action(key){
   grabSide=key==='ArrowLeft'?-1:1;spin=grabDuration;
  }
  if(key==='ArrowUp' && (grounded || airJumps<Math.floor(rings/100))){
-  if(grinding)transfer={from:edgeBus,grab:false};
+  if(grinding){transfer={from:edgeBus,grab:false};lateralBus=null}
   leaveEdge();if(!grounded)airJumps++;
   grounded=false;verticalSpeed=jumpImpulse;slide=0;playSound('jump');
  }
@@ -564,6 +573,11 @@ function tick(dt){
  const step=dt*velocity();
  distance+=step;protection=Math.max(0,protection-dt);
  const previousPosition=position;
+ if(lateralBus && (lateralBus.passed || lateralBus.z+busLength<=0 || lateralBus.l!==lane))lateralBus=null;
+ if(lateralBus && !edgeBus && lateralBus.z<=Math.max(2,velocity()*.32)){
+  edgeBus=lateralBus;edgeSide=approachSide;
+  if(grounded && height<roofHeight){grounded=false;verticalSpeed=jumpImpulse;slide=0;playSound('jump')}
+ }
  const target=edgeBus?lane+edgeSide*.41:lane;
  const lateral=target-position;
  position+=lateral*(1-Math.exp(-(edgeBus?24:11)*dt));
@@ -584,6 +598,11 @@ function tick(dt){
   o.z-=step;
   if(o.kind!=='bus'||o.passed||o.z>.4||before+busLength<-.4)continue;
   const offset=Math.abs(position-o.l);
+  if(o===lateralBus && o.z+busLength>=0 && offset<.68 && height<=roofHeight && !(transfer && verticalSpeed>0)){
+   edgeBus=o;edgeSide=approachSide;position=o.l+edgeSide*.41;
+   height=roofHeight;verticalSpeed=0;floor=roofHeight;support=o;lateralBus=null;
+   continue;
+  }
   const reachingEdge=!wasGrounded && (edgeBus===o || Math.max(previousHeight,height)>.22);
   if(offset>=(reachingEdge?.64:.48))continue;
   const crossedFront=before>=.4 && o.z<=.4;
