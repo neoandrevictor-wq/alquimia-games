@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.52';
+const portalVersion = '2026.12.06.53';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ['civilizacao-eterna','Civilização Eterna','1.0',1,'Distribua trabalhadores, pesquise tecnologias e expanda seu povoado por novas regiões.','alquimia.civilizacao.eterna.v1'],
   ['paradoxo','Paradoxo','1.0',0,'Grave seus movimentos e coopere com ecos de turnos anteriores para abrir o portal de cada labirinto.','paradoxo-save-v1'],
   ['estacao-infinita','Estação Infinita','1.0',1,'Controle desvios e semáforos para levar cada trem à estação certa.','alquimia_estacao_infinita_v1'],
   ['fabrica-infinita','Fábrica Infinita','1.0',1,'Conecte minas, esteiras e máquinas para automatizar a produção e expandir sua fábrica.','alquimia-fabrica-infinita-v1'],

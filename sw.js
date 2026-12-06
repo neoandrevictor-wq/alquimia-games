@@ -1,7 +1,7 @@
 const prefix='alquimia-portal:'+self.registration.scope;
-const version=prefix+'v23';
-const gamePath=/\/games\/(paradoxo|estacao-infinita|fabrica-infinita|forja-eterna|taverna-dos-herois|nexo-polar|formiguerra|nucleo-404-infinito|orbita-zero|dungeon-2048|nucleo-404|fusao-alquimica|alquimia-blocks|vovogpt|patinhas-e-blocos|trilho-livre|pocoes|tile-fruit|memoria|caca-palavras|farmacia-idle|beleza-idle|fazenda-idle)\.html$/;
-const art=['hero','paradoxo','estacao-infinita','fabrica-infinita','forja-eterna','taverna-dos-herois','nexo-polar','formiguerra','nucleo-404-infinito','orbita-zero','dungeon-2048','nucleo-404','fusao-alquimica','alquimia-blocks','vovogpt','patinhas-e-blocos','trilho-livre','pocoes','tile-fruit','memoria','caca-palavras','farmacia-idle','beleza-idle','fazenda-idle'];
+const version=prefix+'v24';
+const gamePath=/\/games\/(civilizacao-eterna|paradoxo|estacao-infinita|fabrica-infinita|forja-eterna|taverna-dos-herois|nexo-polar|formiguerra|nucleo-404-infinito|orbita-zero|dungeon-2048|nucleo-404|fusao-alquimica|alquimia-blocks|vovogpt|patinhas-e-blocos|trilho-livre|pocoes|tile-fruit|memoria|caca-palavras|farmacia-idle|beleza-idle|fazenda-idle)\.html$/;
+const art=['hero','civilizacao-eterna','paradoxo','estacao-infinita','fabrica-infinita','forja-eterna','taverna-dos-herois','nexo-polar','formiguerra','nucleo-404-infinito','orbita-zero','dungeon-2048','nucleo-404','fusao-alquimica','alquimia-blocks','vovogpt','patinhas-e-blocos','trilho-livre','pocoes','tile-fruit','memoria','caca-palavras','farmacia-idle','beleza-idle','fazenda-idle'];
 const essential=['index.html','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','css/portal.css','css/game.css','css/version.css','js/catalog.js','js/portal.js','js/game.js','js/puzzle-support.js',...art.map(id=>'assets/art/'+id+'.svg')];
 const essentialUrls=new Set(essential.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
