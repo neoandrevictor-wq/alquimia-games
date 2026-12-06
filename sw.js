@@ -1,14 +1,16 @@
 const prefix='alquimia-portal:'+self.registration.scope;
-const version=prefix+'v8';
+const version=prefix+'v9';
 const gamePath=/\/games\/(pocoes|tile-fruit|memoria|farmacia-idle|beleza-idle|fazenda-idle)\.html$/;
 const art=['hero','pocoes','tile-fruit','memoria','farmacia-idle','beleza-idle','fazenda-idle'];
 const essential=['index.html','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','css/portal.css','css/game.css','js/catalog.js','js/portal.js','js/game.js','js/puzzle-support.js',...art.map(id=>'assets/art/'+id+'.svg')];
+const essentialUrls=new Set(essential.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version);
  const previous=(await caches.keys()).filter(key=>key.startsWith(prefix)&&key!==version);
  const visited=new Set();
  for(const key of previous)for(const req of await (await caches.open(key)).keys())if(gamePath.test(new URL(req.url).pathname))visited.add(req.url);
  await cache.addAll([...essential,...visited].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
+ await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
@@ -24,15 +26,21 @@ self.addEventListener('message',event=>{
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin)return;
+ const key=url.pathname.endsWith('/')?new URL('index.html',url).href:url.origin+url.pathname;
+ if(!gamePath.test(url.pathname) && !essentialUrls.has(key))return;
  event.respondWith((async()=>{
-  const cache=await caches.open(version);
-  const key=url.pathname.endsWith('/')?new URL('index.html',url).href:url.origin+url.pathname;
-  const cached=await cache.match(key);if(cached)return cached;
   try{
-   const response=await fetch(req);
-   if(response.ok&&gamePath.test(url.pathname))await cache.put(key,response.clone());
+   const response=await fetch(req,{cache:'no-store'});
+   if(response.ok){
+    try{await (await caches.open(version)).put(key,response.clone());}catch{}
+   }else if(response.status>=500){
+    const saved=await caches.match(key,{cacheName:version});
+    if(saved)return saved;
+   }
    return response;
   }catch{
+   const saved=await caches.match(key,{cacheName:version});
+   if(saved)return saved;
    if(req.mode==='navigate')return new Response('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Jogo indisponível offline</title><main><h1>Este jogo precisa de conexão na primeira visita.</h1><p>Depois de aberto online, ele ficará disponível neste aparelho.</p><a href="../index.html">Voltar ao catálogo</a></main></html>',{headers:{'Content-Type':'text/html;charset=utf-8'}});
    return Response.error();
   }

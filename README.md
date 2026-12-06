@@ -58,7 +58,7 @@ Farmácia e Beleza também leem seus formatos anteriores. As preferências do me
 
 Abra o portal online uma vez para armazenar o catálogo. Abra online cada jogo que quiser usar offline. O navegador oferece a instalação quando há suporte. O botão **Instalar Alquimia Games** aparece no rodapé quando o navegador disponibiliza essa ação. No Safari para iPhone, use o menu de compartilhamento e **Adicionar à Tela de Início**.
 
-Ao alterar recursos, incremente `version` em `sw.js`. A nova versão prepara os arquivos essenciais e atualiza os jogos já presentes em cache. Após a instalação, feche as abas antigas para ativar a atualização. O cache contém arquivos do aplicativo. Os salvamentos permanecem no LocalStorage.
+Ao abrir ou recarregar uma página online, o navegador busca a versão publicada e guarda a resposta para uso offline. Atualizações comuns de HTML, CSS, JavaScript e imagens dispensam alteração manual da versão do cache. Uma partida aberta recebe o novo código na próxima navegação ou recarga. Os salvamentos permanecem no LocalStorage.
 
 ## Contadores
 
