@@ -68,7 +68,15 @@ document.addEventListener('keydown',e=>{
 function persist(){if(playing)adapter.save()}
 window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
 apply();view('activation',game.name);
-const activate=()=>{if(screen!=='activation')return;adapter.activateAudio();menu()};
+function activate(){
+ if(screen!=='activation')return;
+ adapter.activateAudio();
+ if(!document.fullscreenElement && !document.webkitFullscreenElement){
+   const request=root.requestFullscreen || root.webkitRequestFullscreen;
+   try{request?.call(root)?.catch(()=>{});}catch{}
+ }
+ menu();
+}
 button('PRESSIONE AQUI PARA COMEÇAR',activate,true).focus();
 dialog.addEventListener('click',e=>{if(screen==='activation'&&!e.target.closest('a'))activate()});
 })();

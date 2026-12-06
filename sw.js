@@ -1,5 +1,5 @@
 const prefix='alquimia-portal:'+self.registration.scope;
-const version=prefix+'v7';
+const version=prefix+'v8';
 const gamePath=/\/games\/(pocoes|tile-fruit|memoria|farmacia-idle|beleza-idle|fazenda-idle)\.html$/;
 const art=['hero','pocoes','tile-fruit','memoria','farmacia-idle','beleza-idle','fazenda-idle'];
 const essential=['index.html','manifest.json','assets/icon.svg','assets/icon-192.png','assets/icon-512.png','css/portal.css','css/game.css','js/catalog.js','js/portal.js','js/game.js','js/puzzle-support.js',...art.map(id=>'assets/art/'+id+'.svg')];
