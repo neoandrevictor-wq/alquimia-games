@@ -1,11 +1,13 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.38';
+const portalVersion = '2026.12.06.39';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ['vovogpt','VovôGPT','1.1',3,'Pratique conversas com a inteligência artificial em 12 missões guiadas.','vovogpt-v1-progress'],
+  ['patinhas-e-blocos','Patinhas & Blocos','2.0',0,'Combine blocos da mesma cor para resgatar os bichinhos em seis mundos.','alquimia_patinhas_v2','alquimia_patinhas_v1'],
   ['trilho-livre','Trilho Livre','1.0',2,'Patine pela avenida, desvie dos ônibus e colete argolas para superar seu recorde.','trilho-livre-recorde'],
   ['pocoes','Alquimia das Poções','1.4',0,'Separe as cores, organize os frascos e descubra a harmonia de cada poção.','alquimia-pocoes-v1'],
   ['tile-fruit','Tile Fruit Musical','1.1',0,'Reúna três frutas iguais na bandeja e ouça as notas de cada peça.','alquimia-musical-tiles-v1'],
@@ -15,7 +17,7 @@ const catalog = [
   ['beleza-idle','Beleza Idle','1.1',1,'Produza cosméticos, embale pedidos e expanda sua rede de fábricas.','beleza-idle-network-v1','beleza-idle-legacy-v1'],
   ['fazenda-idle','Fazenda Idle','3.0',1,'Cuide da produção, gerencie sua equipe e expanda suas fazendas.','fazenda-idle-network-v1']
 ].map(([id,name,version,group,description,...keys])=>({id,name,version,group,description,keys}));
-const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida'];
+const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida','Educativos'];
 function whatsapp(url,title){
   return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);
 }

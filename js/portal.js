@@ -7,6 +7,8 @@ function saved(game) {
     try {
       const data = JSON.parse(localStorage.getItem(key));
       if (!data) return false;
+      if (game.id === 'vovogpt') return !!(data.started || data.current || data.completed?.length);
+      if (game.id === 'patinhas-e-blocos') return !!(data.run || data.unlocked > 1);
       if (game.id === 'trilho-livre') return Number.isFinite(data) && data > 0;
       if (game.id === 'pocoes') return Array.isArray(data.state) && data.state.length > 0;
       if (game.id === 'tile-fruit') return Array.isArray(data.history);
