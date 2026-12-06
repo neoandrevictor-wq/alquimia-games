@@ -64,23 +64,28 @@ function scenery(){
  }}
 }
 let ringAngle=0, ringAxisAngle=0;
-function drawRingSurface(angle){
- // Project meridians of a rotating surface, clipped to the gold band.
- const radius=.137;
- ctx.save();ctx.beginPath();
- ctx.arc(0,0,radius,0,Math.PI*2);ctx.moveTo(.099,0);ctx.arc(0,0,.099,0,Math.PI*2,true);
- ctx.clip('evenodd');
- for(let i=0;i<6;i++){
-  const longitude=angle+i*Math.PI/3, facing=Math.cos(longitude);
-  if(facing<=0)continue;
-  const x=radius*Math.sin(longitude);
-  ctx.beginPath();ctx.moveTo(0,-radius);
-  ctx.bezierCurveTo(.5523*x,-radius,x,-.5523*radius,x,0);
-  ctx.bezierCurveTo(x,.5523*radius,.5523*x,radius,0,radius);
-  ctx.lineWidth=.012*facing;ctx.strokeStyle='#bf7900';ctx.stroke();
-  ctx.lineWidth=.005*facing;ctx.strokeStyle='#ffdc67';ctx.stroke();
+function drawSpinningHoop(yaw,glint){
+ // Split one rigid hoop into two arcs and paint the nearer half last.
+ const radius=.118, cosYaw=Math.cos(yaw), sinYaw=Math.sin(yaw);
+ const back=sinYaw>=0?Math.PI/2:-Math.PI/2;
+ function arc(start,end,color,width){
+  const mirrored=cosYaw<0;
+  const from=mirrored?Math.PI-start:start, to=mirrored?Math.PI-end:end;
+  ctx.beginPath();ctx.ellipse(0,0,radius*Math.abs(cosYaw),radius,0,from,to,mirrored);
+  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
  }
- ctx.restore();
+ ctx.lineCap='round';
+ for(let half=0;half<2;half++){
+  const start=back+half*Math.PI,end=start+Math.PI;
+  arc(start,end,'#955700',.055);
+  arc(start,end,half?'#ffca36':'#e9a41b',.043);
+  // Clip the travelling reflection to this half so the front can occlude it.
+  const first=glint+Math.floor((start-glint)/(2*Math.PI))*2*Math.PI;
+  for(const light of [first,first+2*Math.PI]){
+   const lo=Math.max(start,light),hi=Math.min(end,light+.85);
+   if(hi>lo)arc(lo,hi,'#fff3ac',.016);
+  }
+ }
 }
 function obstacle(o){
  const [x,y,s]=point(o.l,o.z),u=spacing*s;
@@ -93,18 +98,7 @@ function obstacle(o){
    if(o.value>1){ctx.font='bold .13px sans-serif';ctx.fillStyle='#fff5bc';ctx.textAlign='center';ctx.fillText('×'+o.value,0,-.18)}
   }
   const phase=o.l*.7+(o.roofOffset||0)*.21;
-  ctx.beginPath();ctx.arc(0,0,.118,0,Math.PI*2);
-  ctx.lineWidth=.055;ctx.strokeStyle='#8c4900';ctx.stroke();
-  const gold=ctx.createLinearGradient(-.10,-.10,.10,.10);
-  gold.addColorStop(0,'#ffed91');gold.addColorStop(.30,'#ffc225');
-  gold.addColorStop(.65,'#e69700');gold.addColorStop(1,'#ffca36');
-  ctx.lineWidth=.043;ctx.strokeStyle=gold;ctx.stroke();
-  drawRingSurface(ringAxisAngle+phase);
-  ctx.rotate(ringAngle+phase);
-  ctx.beginPath();ctx.arc(0,0,.127,Math.PI*1.08,Math.PI*1.52);
-  ctx.lineWidth=.013;ctx.strokeStyle='#fff3ab';ctx.stroke();
-  ctx.beginPath();ctx.arc(0,0,.121,Math.PI*1.38,Math.PI*1.50);
-  ctx.lineWidth=.019;ctx.strokeStyle='#fffbe1';ctx.stroke();
+  drawSpinningHoop(ringAxisAngle+phase,ringAngle+phase);
  }
  if(o.kind==='bus'){const [fx,fy,fs]=point(o.l,o.z+7),dx=(fx-x)/u,dy=(fy-y)/u,k=fs/s;
  const side=o.l<0?1:-1;poly('#2c81ab',[[side*.43,0],[side*.43,-1],[dx+side*.43*k,dy-k],[dx+side*.43*k,dy]]);
