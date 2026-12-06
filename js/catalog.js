@@ -1,11 +1,14 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.42';
+const portalVersion = '2026.12.06.43';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ['formiguerra','Formiguerra','2.0',1,'Escave túneis, recrute formigas e defenda sua colônia.','alquimia.formiguerra.v1'],
+  ['nucleo-404-infinito','Núcleo 404: Infinito','1.0',2,'Construa torres e defenda o núcleo contra ondas sem fim.','alquimia-nucleo404-infinito-v1'],
+  ['orbita-zero','Órbita Zero','1.1',2,'Alterne a fase da nave para capturar cristais e avançar pelos setores.','alquimia.orbitaZero.save.v1'],
   ['dungeon-2048','Dungeon 2048','1.3',0,'Escolha sua classe, deslize as peças e enfrente os monstros da masmorra.','alquimia.dungeon2048.v1'],
   ['nucleo-404','Núcleo 404','1.0',2,'Construa torres e proteja o núcleo da rede contra doze ondas de invasores.','alquimia-nucleo404-v1'],
   ['fusao-alquimica','Fusão Alquímica','1.0',0,'Solte minerais no caldeirão e combine pares para criar a Pedra Filosofal.','alquimia-games.fusao.v1.save'],
