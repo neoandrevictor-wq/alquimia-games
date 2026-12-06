@@ -7,6 +7,7 @@ function saved(game) {
     try {
       const data = JSON.parse(localStorage.getItem(key));
       if (!data) return false;
+      if (game.id === 'trilho-livre') return Number.isFinite(data) && data > 0;
       if (game.id === 'pocoes') return Array.isArray(data.state) && data.state.length > 0;
       if (game.id === 'tile-fruit') return Array.isArray(data.history);
       if (game.id === 'caca-palavras') return data.grid?.length === 100 && data.words?.length === 6;
@@ -20,7 +21,7 @@ function saved(game) {
 }
 function render(filter){
   const games=catalog.filter(g=>filter===0||g.group===filter-1);
-  document.querySelector('#total').textContent=games.length+' jogos';
+  document.querySelector('#total').textContent=games.length+(games.length===1?' jogo':' jogos');
   document.querySelector('#games').innerHTML=games.map(g=>{
     const url='games/'+g.id+'.html';
     return `<article><a href="${url}" tabindex="-1" aria-hidden="true"><img loading="lazy" class="art" alt="" src="assets/art/${g.id}.svg"></a><div class="details"><div class="meta"><span>${categories[g.group]}</span><span>v${g.version}</span></div><h3>${g.name}</h3><p>${g.description}</p>${saved(g)?'<span class="saved">Progresso salvo</span>':''}<div class="card-actions"><a class="play" href="${url}" aria-label="Jogar ${g.name}">${playIcon} Jogar</a><a class="share-icon" target="_blank" rel="noopener" href="${whatsapp(url,g.name)}" aria-label="Compartilhar ${g.name} pelo WhatsApp">${chatIcon}</a></div></div></article>`;

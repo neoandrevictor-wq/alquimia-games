@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.7';
+const portalVersion = '2026.12.06.8';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ['trilho-livre','Trilho Livre','1.0',2,'Corra pelos trilhos, desvie dos trens e colete moedas para superar seu recorde.','trilho-livre-recorde'],
   ['pocoes','Alquimia das Poções','1.4',0,'Separe as cores, organize os frascos e descubra a harmonia de cada poção.','alquimia-pocoes-v1'],
   ['tile-fruit','Tile Fruit Musical','1.1',0,'Reúna três frutas iguais na bandeja e ouça as notas de cada peça.','alquimia-musical-tiles-v1'],
   ['memoria','Jardim da Memória','1.1',0,'Vire as cartas e encontre os pares escondidos neste jardim.','alquimia-jardim-memoria-v1'],
@@ -14,7 +15,7 @@ const catalog = [
   ['beleza-idle','Beleza Idle','1.1',1,'Produza cosméticos, embale pedidos e expanda sua rede de fábricas.','beleza-idle-network-v1','beleza-idle-legacy-v1'],
   ['fazenda-idle','Fazenda Idle','3.0',1,'Cuide da produção, gerencie sua equipe e expanda suas fazendas.','fazenda-idle-network-v1']
 ].map(([id,name,version,group,description,...keys])=>({id,name,version,group,description,keys}));
-const categories=['Raciocínio e memória','Simulação e gerenciamento'];
+const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida'];
 function whatsapp(url,title){
   return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);
 }

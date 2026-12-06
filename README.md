@@ -1,6 +1,6 @@
 # Alquimia Games
 
-Portal estático com sete jogos gratuitos em português. O catálogo abre cada jogo na própria página. Os arquivos originais enviados pelo autor permanecem em Downloads.
+Portal estático com oito jogos gratuitos em português. O catálogo abre cada jogo na própria página. Os arquivos originais enviados pelo autor permanecem em Downloads.
 
 ## Executar no computador
 
@@ -47,6 +47,7 @@ O LocalStorage pertence ao navegador, perfil e origem (protocolo, domínio e por
 
 | Jogo | Versão de origem | Chave principal |
 | --- | --- | --- |
+| Trilho Livre | 1.0 | `trilho-livre-recorde` (recorde em metros) |
 | Alquimia das Poções | 1.4 | `alquimia-pocoes-v1` |
 | Tile Fruit Musical | 1.1 | `alquimia-musical-tiles-v1` |
 | Caça-Palavras | 1.0 | `alquimia-caca-palavras-v1` |
