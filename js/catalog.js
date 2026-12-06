@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.55';
+const portalVersion = '2026.12.06.56';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ['academia-arcana','Academia Arcana','1.0',1,'Funde uma escola de magia, recrute aprendizes e pesquise feitiços para expedições.','academia_arcana_v1_2026'],
   ['subsolo-99','Subsolo 99','2.0',2,'Perfure rochas, extraia minérios e alcance estações de suporte antes que o oxigênio acabe.','alquimia.subsolo99.save.v2'],
   ['sinal-verde','Sinal Verde','3.0',1,'Alterne os semáforos de quatro cruzamentos para reduzir as filas e evitar colisões.','alquimia-sinal-verde-v1'],
   ['civilizacao-eterna','Civilização Eterna','1.0',1,'Distribua trabalhadores, pesquise tecnologias e expanda seu povoado por novas regiões.','alquimia.civilizacao.eterna.v1'],
