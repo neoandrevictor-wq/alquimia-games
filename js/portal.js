@@ -8,6 +8,7 @@ function saved(game) {
       const data = JSON.parse(localStorage.getItem(key));
       if (!data) return false;
       if (game.id === 'dungeon-2048') return data.run?.board?.length === 36 && data.run.hero?.hp > 0 && !data.run.ended;
+      if (game.id === 'forja-eterna') return data.version === 1 && !!data.materials && Array.isArray(data.contracts);
       if (game.id === 'taverna-dos-herois') return data.version === 1 && data.tables?.length === 8 && Array.isArray(data.queue);
       if (game.id === 'nexo-polar') return data.run?.version === 1 && data.run.hp > 0 && Array.isArray(data.run.orbs);
       if (game.id === 'formiguerra') return Array.isArray(data.ants) && Array.isArray(data.tiles);
