@@ -173,6 +173,10 @@ function busLights(bus){
   ctx.restore();
  }
 }
+function skaterShadow(surfaceHeight){
+ const [x,y]=point(position,0),unit=Math.min(spacing*.81,h*.19);
+ oval(x,y-surfaceHeight*spacing+2,unit*.24,unit*.067,'rgba(27,22,45,.44)');
+}
 function obstacle(o){
  const [x,y,s]=point(o.l,o.z),u=spacing*s;
  ctx.save();ctx.translate(x,y);ctx.scale(u,u);
@@ -201,6 +205,11 @@ function obstacle(o){
  }
  // Draw the solid roof over the side panels and front sign.
  poly('#447295',[[-.435,-1],[.435,-1],[dx+.435*k,dy-k],[dx-.435*k,dy-k]]);
+ if(height>=roofHeight && Math.abs(position-o.l)<.7 && o.z<1 && o.z+busLength>-1){
+  // The current path is the roof quad; contain the shadow even during an edge grind.
+  ctx.save();ctx.clip();ctx.scale(1/u,1/u);ctx.translate(-x,-y);
+  skaterShadow(roofHeight);ctx.restore();
+ }
  for(const edge of [-.43,.43])limb([[edge,-1],[dx+edge*k,dy-k]],.017,'#ffdb43');
  }
  if(o.kind==='barrier'||o.kind==='gate'){const top=o.kind==='gate'?-.83:-.34;rect(-.41,top,.07,-top,'#454157');rect(.34,top,.07,-top,'#454157');rect(-.44,top,.88,.19,'#ffc235');for(let a=-.4;a<.3;a+=.23)poly('#d84637',[[a,top],[a+.1,top],[a+.02,top+.19],[a-.08,top+.19]])}
@@ -444,7 +453,6 @@ function runner(){
  const inside=Math.sign(bodyLean);
  const sway=skating?(Math.sin(stridePhase*Math.PI*2)*.033*(1-bank)+inside*.065*bank):0;
  const roll=grinding?0:grabSide*pose*.18+bodyLean;
- oval(x,y+2,u*.24,u*.067,'#493b51');
  ctx.save();if(protection>0)ctx.globalAlpha=Math.sin(protection*35)>0?.48:1;ctx.translate(x,y-height*spacing);ctx.scale(u,u*(slide>0?.48:1));
  const pivot=inside*.118*bank;
  ctx.translate(pivot,0);ctx.rotate(roll);ctx.translate(-pivot,0);
@@ -886,6 +894,7 @@ function drawScene(items){scenery();
  if(nightLight>0){ctx.save();ctx.globalAlpha=nightLight*.54;rect(0,horizon,w,h-horizon,'#091431');ctx.restore()}
  streetLights();
  for(const item of items)if(item.kind==='bus')busLights(item);
+ skaterShadow(0);
  items.concat(droppedRings).sort((a,b)=>(b.z-(b.roofOffset||0))-(a.z-(a.roofOffset||0))).forEach(obstacle);runner();drawSparks()}
 async function loadGame(){
  const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
