@@ -27,6 +27,8 @@
 .segment .symbol.enharmonic{font-size:10px;line-height:1.03}
 .segment .symbol span{display:block}
 @media(max-width:500px){.segment .symbol{font-size:13px}.segment .symbol.enharmonic{font-size:10px}}
+[data-game-menu-slot]{display:flex;justify-content:flex-end}
+[data-game-menu-slot] #ag-toggle{position:static;margin:0 0 8px}
 </style>
 <link rel="stylesheet" href="../css/game.css">
 <style>#soundBtn{display:none!important}</style>
@@ -41,6 +43,7 @@
 <button class="icon-btn" id="helpBtn" title="Como jogar" aria-label="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg></button>
 </div>
 </header>
+<div data-game-menu-slot></div>
 <section class="panel" aria-label="Tabuleiro de poções">
 <div class="stats">
 <div class="stat"><span class="small-label">Fase</span><button class="level-link" id="levelBtn" title="Escolher fase"><span class="stat-value" id="levelText">01 <span class="total">/ 24</span></span><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button></div>
