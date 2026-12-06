@@ -24,3 +24,6 @@ body :is(.panel,.dialog,.modal,.cashbox,.balance,.goal,.hint,.stat,.upgrade,.bra
 }
 body :is(.panel,.dialog,.modal,.cashbox,.balance,.goal,.hint,.stat,.upgrade,.branch-card,.branch,.expansion,.expand,.item,.advmetric,.advform,.contractcard,.stockrow,.sceneinfo,.offline,.instruction,.win,.v2notice,.branch-tag,.dock button,.tools button,.paging button,.network-paging button,.v2tabs button,.secondary,.close,.iconbtn,.uicon,.helpstep strong,.buy.locked,.buy.done,.action.done) :is(h1,h2,h3,h4,p,small,label,.goal-title,.goal-text,.goal-head,.eyebrow,.sub,.version,.small-label,.helpstep span) { color: #c7d2c9 !important; }
 body :is(.branch.current,.branch-card.current,.v2tabs .selected,.tools button[aria-pressed=true],.instruction.success) { border-color: #9edbb4 !important; }
+
+/* Keep phase controls tappable without selecting their labels on mobile. */
+:is(#winNext,#resultNext,#nextBtn){touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

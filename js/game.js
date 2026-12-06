@@ -14,13 +14,16 @@ dialog.innerHTML=`<div class="ag-art" style="background-image:url('../assets/art
 const toggle=document.createElement('button');toggle.id='ag-toggle';toggle.textContent='☰ Menu';toggle.hidden=true;
 document.body.append(toggle,dialog);
 const find=sel=>dialog.querySelector(sel),box=find('.ag-buttons');
-find('a').href=whatsapp(location.href,game.name);showCounter(find('output'));
+const shareLink=find('a');
+const shareUrl=whatsapp(location.href,game.name);
+showCounter(find('output'));
 function apply(write=false){
  root.style.setProperty('--ag-font',prefs.font+'%');root.classList.toggle('ag-reduce',!!prefs.motion);root.classList.toggle('ag-contrast',!!prefs.contrast);
  adapter.options?.(prefs);
  if(write)try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}
 }
 function view(name,title){
+ shareLink.href=shareUrl;
  screen=name;find('h2').textContent=title;find('.ag-version').textContent=game.name===title?'Versão '+game.version:game.name+' · v'+game.version;
  box.replaceChildren();find('.ag-foot').hidden=name==='options';root.classList.add('ag-paused');toggle.hidden=true;
  if(!dialog.open)dialog.showModal();
@@ -30,6 +33,7 @@ function button(label,action,main=false){
 }
 function run(fresh){
  if(fresh!==undefined)adapter.start(fresh);else adapter.resume();
+ shareLink.removeAttribute('href');
  playing=true;screen='play';dialog.close();toggle.hidden=false;root.classList.remove('ag-paused');
 }
 function menu(){
