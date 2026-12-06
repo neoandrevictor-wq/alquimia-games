@@ -169,42 +169,67 @@ function limb(points,width,color){
  ctx.beginPath();ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=color;
  ctx.moveTo(...points[0]);for(const pt of points.slice(1))ctx.lineTo(...pt);ctx.stroke();
 }
+let stridePhase=0;
+function strokePose(phase){
+ // One half-cycle drives and recovers one leg; its partner glides forward.
+ if(phase>=.5)return {reach:0,lift:0,glide:Math.sin((phase-.5)*2*Math.PI)};
+ const drive=phase<.31;
+ const t=drive?phase/.31:(phase-.31)/.19;
+ const ease=t*t*(3-2*t);
+ return {reach:drive?ease:1-ease,lift:drive?0:Math.sin(t*Math.PI),glide:0};
+}
+function drawSkate(yaw){
+ // Project a rigid boot and its four axles after turning around the vertical axis.
+ const sn=Math.sin(yaw),cs=Math.cos(yaw);
+ const project=(x,z,h)=>[x*cs+z*sn,.052+.56*(x*sn-z*cs)-h];
+ const shape=(color,vertices)=>poly(color,vertices.map(v=>project(...v)));
+ for(const z of [.09,.033,-.033,-.09]){
+  const [x,y]=project(0,z,.003);
+  oval(x,y,.014+.011*Math.abs(sn),.025,'#182b38');
+  oval(x,y,.009+.009*Math.abs(sn),.019,'#ffae45');
+ }
+ // Raised arch between the middle axles sits on the lip during a grind.
+ shape('#526e7c',[[-.017,-.111,.022],[-.017,-.031,.022],[-.017,0,.043],[-.017,.031,.022],[-.017,.111,.022],[.017,.111,.05],[.017,-.111,.05]]);
+ shape('#193e50',[[-.044,-.096,.044],[.044,-.096,.044],[.044,.077,.044],[.026,.113,.056],[-.035,.104,.077],[-.044,-.065,.137]]);
+ shape('#52d8c1',[[-.037,-.087,.069],[.037,-.087,.069],[.038,-.048,.137],[-.038,-.048,.137]]);
+ shape('#268883',[[-.038,-.048,.137],[.038,-.048,.137],[.036,.084,.075],[-.034,.097,.075]]);
+ limb([project(-.033,-.076,.102),project(.033,-.076,.102)],.012,'#fff1bc');
+}
 function runner(){
  if(grinding && edgeBus)sparks();
  const [x,y]=point(position,0),u=Math.min(spacing*.81,h*.19);
  const pose=spin>0?Math.sin(Math.PI*(1-spin/grabDuration))**.75:0;
- const stride=grounded&&!grinding&&mode==='run'?Math.sin(distance*.65):0;
+ const skating=grounded && !grinding && slide<=0 && mode==='run';
+ const sway=skating?Math.sin(stridePhase*Math.PI*2)*.067:0;
+ const roll=grinding?0:grabSide*pose*.18+bodyLean;
  oval(x,y+2,u*.24,u*.067,'#493b51');
  ctx.save();if(protection>0)ctx.globalAlpha=Math.sin(protection*35)>0?.48:1;ctx.translate(x,y-height*spacing);ctx.scale(u,u*(slide>0?.48:1));
- ctx.rotate(grabSide*pose*.18+bodyLean);
+ ctx.rotate(roll);
  const crouch=Math.min(.15,Math.max(0,compression))+(grinding?.08:0);
  ctx.translate(0,crouch);
  let grabbedBoot;
  for(const side of [-1,1]){
-  const push=Math.max(0,side*stride);
+  const gait=skating?strokePose((stridePhase+(side===1?.5:0))%1):{reach:0,lift:0,glide:0};
   const held=side===1?pose:pose*.48;
-  const hip=[side*.09,-.40], knee=[side*(.13+.08*push+.17*held+crouch*.55),-.22-.24*held-crouch*.8];
-  const boot=[side*(.13+.13*push+.06*held),-.08-.44*held-.035*push-crouch];
+  const hip=[side*.09+sway,-.40];
+  const knee=[side*(.13+.13*gait.reach+.17*held+crouch*.55)+sway*.5,-.22-.09*gait.lift-.24*held-crouch*.8];
+  let boot=[side*(.13+.31*gait.reach-.045*gait.glide+.06*held),-.089+.064*gait.reach-.042*gait.glide-.16*gait.lift-.44*held-crouch];
+  let yaw=side*(gait.reach*.60+held*.48);
+  if(grinding && edgeBus){
+   const depth=side*.17*u*11/(ground-horizon);
+   const [railX,railY,scale]=point(edgeBus.l+edgeSide*.43,depth);
+   boot=[(railX-x)/u,(railY-roofHeight*spacing*scale-y+height*spacing)/u-crouch-.009];
+   yaw=edgeSide*Math.PI*.49;
+  }
   limb([hip,knee],.105,'#29456a');limb([knee,boot],.075,'#356181');
   limb([[hip[0]+side*.034,hip[1]],[knee[0]+side*.035,knee[1]]],.014,'#75dacb');
   oval(...knee,.059,.050,'#172e40');oval(knee[0]-.009,knee[1]-.008,.038,.026,'#466477');
-  ctx.save();ctx.translate(...boot);ctx.rotate(side*(.18*push+.58*held)+(grinding?edgeSide*.25:0)-bodyLean*.5);
-  // Rear view: the toe and farther wheels recede toward the vanishing point.
-  const toeX=(w/2-x-boot[0]*u)/Math.max(1,y-horizon)*.10;
-  for(let axle=3;axle>=0;axle--){
-   const depth=axle/3, wheelX=depth*toeX, wheelY=.063-depth*.105;
-   const width=.017-depth*.006;
-   oval(wheelX,wheelY,width,.024-depth*.007,'#192c39');
-   oval(wheelX,wheelY+.002,width*.62,.018-depth*.005,'#ffae45');
-  }
-  poly('#496575',[[-.026,.047],[toeX-.016,-.06],[toeX+.016,-.06],[.026,.047]]);
-  poly('#193e50',[[-.052,.026],[toeX-.034,-.092],[toeX-.024,-.112],[toeX+.024,-.112],[toeX+.034,-.092],[.052,.026],[.038,.046],[-.038,.046]]);
-  poly('#50d8c1',[[toeX-.027,-.088],[toeX+.027,-.088],[.044,.016],[.033,.031],[-.032,.031],[-.044,.016]]);
-  poly('#21696e',[[-.042,-.066],[.042,-.066],[.042,.015],[.025,.031],[-.025,.031],[-.042,.015]]);
-  rect(-.038,-.048,.076,.012,'#fff1bc');rect(-.012,-.019,.024,.034,'#8ae6c8');
+  ctx.save();ctx.translate(...boot);ctx.rotate(grinding?0:side*(.13*gait.reach+.55*held)-bodyLean*.5);
+  drawSkate(yaw);
   ctx.restore();
   if(side===1)grabbedBoot=boot;
  }
+ ctx.translate(sway,0);ctx.rotate(sway*.8);
  // Panelled windbreaker and diagonal messenger bag, viewed from behind.
  poly('#203544',[[-.184,-.70],[-.11,-.753],[.10,-.753],[.187,-.70],[.159,-.39],[.08,-.365],[-.145,-.38]]);
  poly('#ff9a46',[[-.166,-.69],[-.10,-.73],[.10,-.73],[.164,-.69],[.144,-.41],[-.14,-.402]]);
@@ -220,6 +245,7 @@ function runner(){
   const reach=side===grabSide;
   const hand=[side*.24*(1-pose)+(reach?grabbedBoot[0]:side*.41)*pose,
    -.42+(reach?grabbedBoot[1]+.42:-.29)*pose];
+  if(skating){hand[0]-=sway*.9;hand[1]+=side*sway*.8}
   if(grinding){hand[0]=side*.48-bodyLean*.25;hand[1]=-.63+side*bodyLean}
   const elbow=[side*(.24+.06*pose),-.53-(reach?0:.16)*pose];
   limb([shoulder,elbow],.078,'#ef913c');limb([elbow,hand],.052,'#ad694d');
@@ -389,7 +415,7 @@ function syncMusic(){
  else music.pause();
 }
 el('sound').onclick=()=>{muted=!muted;if(muted)endMusicPreview();syncMusic();if(muted)stopScrape();el('sound').setAttribute('aria-pressed',String(!muted));el('sound').textContent=muted?'Sem som':'Som';unlockSound();playSound('ring')};
-function start(){music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
+function start(){stridePhase=0;music.currentTime=0;droppedRings=[];leaveEdge();transfer=null;comboCount=protection=lostRings=rowIndex=0;bodyLean=leanSpeed=compression=compressionSpeed=0;distance=rings=lane=position=slide=height=verticalSpeed=airJumps=spin=rewardTime=0;grounded=true;objects=[];row(30);row(52);row(74);spawn=22;resume()}
 function resume(){endMusicPreview();el('mix').hidden=true;unlockSound();last=performance.now();mode='run';syncMusic();el('dash').hidden=false;updateDash();panel.hidden=foot.hidden=true;el('pause').hidden=false}
 function stop(dead){el('mix').hidden=dead;music.pause();stopScrape();if(dead)playSound('crash');el('dash').hidden=true;clearAcceleration();mode=dead?'over':'paused';panel.hidden=false;el('pause').hidden=true;
  if(dead&&Math.floor(distance)>best){best=Math.floor(distance);try{localStorage.setItem('trilho-livre-recorde',best)}catch{}}
@@ -482,6 +508,7 @@ function updateDash(){
  if(factor>1 && turboLabel.textContent!==label)turboLabel.textContent=label;
 }
 function tick(dt){
+ if(grounded && !grinding && slide<=0)stridePhase=(stridePhase+dt*(.78+.72*velocity()/(velocity()+25)))%1;
  const step=dt*velocity();
  distance+=step;protection=Math.max(0,protection-dt);
  const previousPosition=position;
