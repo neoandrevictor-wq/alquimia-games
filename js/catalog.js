@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.43';
+const portalVersion = '2026.12.06.44';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ['nexo-polar','Nexo Polar','1.0',2,'Alterne a polaridade do núcleo para absorver a energia da sua cor e sobreviver nos setores infinitos.','alquimia_nexo_polar_v1'],
   ['formiguerra','Formiguerra','2.0',1,'Escave túneis, recrute formigas e defenda sua colônia.','alquimia.formiguerra.v1'],
   ['nucleo-404-infinito','Núcleo 404: Infinito','1.0',2,'Construa torres e defenda o núcleo contra ondas sem fim.','alquimia-nucleo404-infinito-v1'],
   ['orbita-zero','Órbita Zero','1.1',2,'Alterne a fase da nave para capturar cristais e avançar pelos setores.','alquimia.orbitaZero.save.v1'],
