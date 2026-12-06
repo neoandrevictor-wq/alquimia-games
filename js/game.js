@@ -18,6 +18,8 @@ document.body.append(dialog);
 const find=sel=>dialog.querySelector(sel),box=find('.ag-buttons');
 const shareLink=find('a');
 const shareUrl=whatsapp(location.href,game.name);
+const shareFromMenu = game.id === 'pocoes';
+if (shareFromMenu) shareLink.remove();
 showCounter(find('output'));
 function apply(write=false){
  root.style.setProperty('--ag-font',prefs.font+'%');root.classList.toggle('ag-reduce',!!prefs.motion);root.classList.toggle('ag-contrast',!!prefs.contrast);
@@ -25,7 +27,7 @@ function apply(write=false){
  if(write)try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}
 }
 function view(name,title){
- shareLink.href=shareUrl;
+ if (!shareFromMenu) shareLink.href=shareUrl;
  screen=name;find('h2').textContent=title;find('.ag-version').textContent=game.name===title?'Versão '+game.version:game.name+' · v'+game.version;
  box.replaceChildren();find('.ag-foot').hidden=name==='options';root.classList.add('ag-paused');toggle.hidden=true;
  if(!dialog.open)dialog.showModal();
@@ -65,6 +67,13 @@ function menu(){
  });
  const cont=button('Continuar jogo',()=>run(playing?undefined:false));
  button('Opções',options);button('Sair do jogo',()=>{if(playing){adapter.save();playing=false}location.assign('../index.html')});
+ if (shareFromMenu) button('Compartilhar', () => {
+   view('share','Compartilhar Alquimia das Poções');
+   shareLink.href = shareUrl;
+   shareLink.textContent = 'Abrir WhatsApp';
+   box.append(shareLink);
+   button('Voltar',menu).focus();
+ });
  updateContinueButton(newGame,cont).focus();
 }
 window.addEventListener('storage', event=>{
@@ -92,7 +101,7 @@ function options(){
 }
 function pause(){if(playing&&screen==='play'){adapter.pause();menu()}}
 toggle.onclick=pause;
-function escape(){if(screen==='play')pause();else if(screen==='options'||screen==='confirm')menu();else if(screen==='menu'&&playing)run()}
+function escape(){if(screen==='play')pause();else if(screen==='options'||screen==='confirm'||screen==='share')menu();else if(screen==='menu'&&playing)run()}
 dialog.addEventListener('cancel',e=>{e.preventDefault();escape()});
 document.addEventListener('keydown',e=>{
  if(screen==='activation' && (e.key==='Enter'||e.key===' ') && !e.target.closest?.('a')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)activate();return}
