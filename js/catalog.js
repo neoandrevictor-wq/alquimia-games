@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.16';
+const portalVersion = '2026.12.07.17';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["alquimia-numero-secreto","Número Secreto","1.0",0,"Escolha com quem fazer operações e cruze as pistas para deduzir seu número secreto entre cem possibilidades."],
   ["kardashev","Kardashev","1.0",1,"Escolha quais tecnologias pesquisar e onde investir recursos para levar sua civilização do domínio do fogo à exploração galáctica."],
   ["alquimia-corrida-de-regras","Corrida de Regras","1.0",4,"Combine uma condição e um efeito para criar sua regra secreta e negocie bilhetes para avançar no tabuleiro."],
   ["civilization-languages","Civilization Languages","1.0",1,"Funde colônias e decida quais comunidades conectar por rotas de intercâmbio para acompanhar a evolução de suas línguas."],
