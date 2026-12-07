@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.20';
+const portalVersion = '2026.12.07.21';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -39,6 +39,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["alquimia-tactics","Alquimia Tactics","1.0",9,"Posicione seu esquadrão nas alturas e combine habilidades de ataque, cura e proteção em batalhas por turnos."],
   ["alquimia-balanca","A Balança","1.0",0,"Compare os minerais em duas balanças, deduza suas massas e equilibre a balança principal antes que os recursos acabem."],
   ["alquimia-zoologico","Zoológico","1.0",4,"Negocie lances com os outros jogadores e alinhe três animais no tabuleiro sem revelar seu objetivo."],
   ["adventurers-life","Adventurer's Life","1.0",9,"Parta da Vila do Carvalho, explore um mundo gerado a cada jornada e escolha quais habilidades e equipamentos desenvolver."],
