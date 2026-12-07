@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+<title>Alquimia Stack 3</title>
+<style>
+  :root{
+    --bg:#071115;
+    --panel:#0e1a20;
+    --panel2:#13242c;
+    --line:#244451;
+    --text:#ecf7f9;
+    --muted:#99b6c0;
+    --accent:#53d0ff;
+    --danger:#ff7f88;
+    --ok:#6be39b;
+    --warn:#ffd166;
+    --shadow:0 14px 34px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#102029,#071115 55%);color:var(--text);min-height:100vh}
+  .app{max-width:1280px;margin:0 auto;padding:16px;display:grid;grid-template-columns:340px 1fr 320px;gap:16px}
+  .panel{background:linear-gradient(180deg,rgba(19,36,44,.96),rgba(11,24,30,.96));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  .left,.right{padding:16px}
+  .center{padding:14px;display:flex;flex-direction:column;gap:12px}
+  h1{font-size:28px;margin:0 0 6px 0}
+  h2{font-size:16px;margin:0 0 10px}
+  p{margin:0}
+  .muted{color:var(--muted)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px}
+  .badge{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .controls{display:grid;gap:12px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  select,button,.btn,input[type="text"]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0d1b21;color:var(--text);font:inherit}
+  button,.btn{cursor:pointer;font-weight:700;transition:.18s transform,.18s filter,.18s background}
+  button:hover,.btn:hover{filter:brightness(1.06)}
+  button:active,.btn:active{transform:scale(.99)}
+  button.primary{background:linear-gradient(180deg,#204657,#183845)}
+  button.secondary{background:linear-gradient(180deg,#1b2d35,#15252c)}
+  button.warn{background:linear-gradient(180deg,#58491e,#473a16)}
+  button.danger{background:linear-gradient(180deg,#5f242c,#491a20)}
+  button.ok{background:linear-gradient(180deg,#21513b,#173a2a)}
+  .player-row{display:grid;grid-template-columns:24px 1fr 110px;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .swatch{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.45)}
+  .swatch.red{background:#e45c63}.swatch.blue{background:#59a9ff}.swatch.green{background:#4cc97d}.swatch.yellow{background:#f2c94c}
+  .board-wrap{display:flex;justify-content:center;align-items:center;min-height:560px}
+  .board{width:min(92vw,640px);aspect-ratio:1/1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;padding:12px;border-radius:20px;background:linear-gradient(180deg,#162831,#102129);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow)}
+  .cell{position:relative;border-radius:16px;background:linear-gradient(180deg,#20353f,#162830);border:1px solid rgba(255,255,255,.07);overflow:hidden;min-height:110px;cursor:pointer;outline:none}
+  .cell:hover{filter:brightness(1.05)}
+  .cell.selected{box-shadow:0 0 0 2px var(--accent) inset}
+  .cell.adj{box-shadow:0 0 0 2px var(--ok) inset}
+  .cell.win{animation:pulse 1s infinite alternate}
+  @keyframes pulse{from{box-shadow:0 0 0 2px rgba(107,227,155,.55) inset}to{box-shadow:0 0 0 4px rgba(107,227,155,.95) inset}}
+  .coord{position:absolute;right:8px;top:6px;font-size:11px;color:#6c8d99}
+  .stack{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:74px;height:78px}
+  .piece{position:absolute;left:50%;transform:translateX(-50%);width:58px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.38);box-shadow:0 7px 10px rgba(0,0,0,.25), inset 0 6px 12px rgba(255,255,255,.22), inset 0 -5px 10px rgba(0,0,0,.18)}
+  .piece.red{background:#e45c63}.piece.blue{background:#59a9ff}.piece.green{background:#4cc97d}.piece.yellow{background:#f2c94c}
+  .piece.top-highlight{box-shadow:0 0 0 2px rgba(255,255,255,.8),0 7px 10px rgba(0,0,0,.25), inset 0 6px 12px rgba(255,255,255,.22), inset 0 -5px 10px rgba(0,0,0,.18)}
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .small{font-size:12px}
+  .status-card{display:grid;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .reserves{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .reserve{padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);text-align:center}
+  .reserve strong{display:block;font-size:22px;margin-top:6px}
+  .history{max-height:250px;overflow:auto;padding-right:4px}
+  .log{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:#dce9ed}
+  .manual details{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}
+  .manual summary{cursor:pointer;font-weight:700}
+  .winner-banner{padding:12px;border-radius:14px;background:linear-gradient(180deg,rgba(107,227,155,.2),rgba(107,227,155,.08));border:1px solid rgba(107,227,155,.35)}
+  .footer-note{font-size:12px;color:#8ca9b2;line-height:1.45}
+  .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:700}
+  .kbd{display:inline-block;padding:2px 7px;border-radius:7px;background:#162830;border:1px solid rgba(255,255,255,.08);font-size:12px}
+  @media (max-width:1100px){.app{grid-template-columns:1fr}.board-wrap{min-height:auto}.left{order:1}.center{order:2}.right{order:3}}
+  @media (max-width:700px){.actions{grid-template-columns:repeat(2,1fr)}.reserves{grid-template-columns:repeat(2,1fr)}.board{gap:8px;padding:10px}.cell{min-height:76px}.stack{width:54px;height:58px}.piece{width:42px;height:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel left">
+    <h1>Alquimia Stack 3</h1>
+    <p class="muted" style="margin-bottom:14px">Três em linha para quatro jogadores, com pilhas de até 3 peças por casa.</p>
+
+    <div class="controls">
+      <div>
+        <label for="mode">Modo</label>
+        <select id="mode">
+          <option value="classic">Clássico — todos contra todos</option>
+          <option value="guest">Convidado — 3 contra 1</option>
+        </select>
+      </div>
+      <div id="guestWrap" style="display:none">
+        <label for="guestColor">Cor do convidado</label>
+        <select id="guestColor">
+          <option value="random">Aleatório</option>
+          <option value="red">Vermelho</option>
+          <option value="blue">Azul</option>
+          <option value="green">Verde</option>
+          <option value="yellow">Amarelo</option>
+        </select>
+      </div>
+      <div>
+        <label>Controladores</label>
+        <div class="player-row"><div class="swatch red"></div><div>Vermelho</div><select id="ctrl-red"><option>Humano</option><option>Bot</option></select></div>
+        <div class="player-row"><div class="swatch blue"></div><div>Azul</div><select id="ctrl-blue"><option>Humano</option><option>Bot</option></select></div>
+        <div class="player-row"><div class="swatch green"></div><div>Verde</div><select id="ctrl-green"><option>Humano</option><option>Bot</option></select></div>
+        <div class="player-row"><div class="swatch yellow"></div><div>Amarelo</div><select id="ctrl-yellow"><option>Humano</option><option>Bot</option></select></div>
+      </div>
+      <button class="primary" id="newGameBtn">Novo jogo</button>
+      <button class="secondary" id="undoBtn">Desfazer</button>
+      <button class="secondary" id="saveBtn">Salvar no navegador</button>
+      <button class="secondary" id="loadBtn">Carregar salvo</button>
+      <div class="status-card">
+        <div><strong>Controles</strong></div>
+        <div class="small muted">1) Escolha <span class="pill">Posicionar</span> ou <span class="pill">Mover</span>.</div>
+        <div class="small muted">2) No modo mover, clique na sua peça de topo e depois em uma casa adjacente.</div>
+        <div class="small muted">3) Também funciona por toque no celular.</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="panel center">
+    <div class="topbar">
+      <div>
+        <div class="badge" id="turnBadge">Turno: —</div>
+      </div>
+      <div class="badge" id="modeBadge">Modo: Clássico</div>
+      <div class="badge" id="goalBadge">Objetivo: formar 3 no topo</div>
+    </div>
+
+    <div class="actions">
+      <button class="ok" id="placeModeBtn">Posicionar peça</button>
+      <button class="secondary" id="moveModeBtn">Mover peça</button>
+      <button class="warn" id="hintBtn">Sugestão</button>
+      <button class="secondary" id="resetSelectionBtn">Limpar seleção</button>
+    </div>
+
+    <div id="winnerBox" style="display:none" class="winner-banner"></div>
+
+    <div class="reserves" id="reserves"></div>
+
+    <div class="board-wrap">
+      <div class="board" id="board" aria-label="Tabuleiro 4 por 4"></div>
+    </div>
+  </main>
+
+  <aside class="panel right">
+    <div class="status-card" style="margin-bottom:12px">
+      <h2>Status</h2>
+      <div id="statusText" class="small">Comece uma nova partida.</div>
+      <div id="guestInfo" class="small muted"></div>
+    </div>
+    <div class="status-card" style="margin-bottom:12px">
+      <h2>Histórico</h2>
+      <div class="history" id="history"></div>
+    </div>
+    <div class="status-card manual">
+      <h2>Manual</h2>
+      <details open><summary>Regras rápidas</summary><p class="small muted" style="margin-top:8px">O tabuleiro tem 4×4 casas. Cada casa suporta até 3 peças. Cada jogador recebe 5 peças. Vence quem formar uma linha de 3 peças da mesma cor, observando apenas as peças visíveis no topo das pilhas.</p></details>
+      <details><summary>Ações do turno</summary><p class="small muted" style="margin-top:8px">Você pode posicionar uma nova peça de sua reserva em qualquer casa que não esteja cheia, ou mover uma peça sua que esteja no topo para uma casa adjacente, inclusive diagonal, desde que o destino não esteja cheio.</p></details>
+      <details><summary>Modo convidado</summary><p class="small muted" style="margin-top:8px">Uma cor é o convidado. Se o convidado formar 3 em linha, ele vence sozinho. Se qualquer outro jogador formar 3 em linha, a equipe da casa vence coletivamente.</p></details>
+      <details><summary>Atalhos</summary><p class="small muted" style="margin-top:8px"><span class="kbd">P</span> posicionar, <span class="kbd">M</span> mover, <span class="kbd">N</span> novo jogo, <span class="kbd">U</span> desfazer.</p></details>
+    </div>
+    <div style="margin-top:12px" class="footer-note">Versão offline em um único HTML. Sem dependências externas.</div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const COLORS = ['red','blue','green','yellow'];
+  const LABEL = {red:'Vermelho',blue:'Azul',green:'Verde',yellow:'Amarelo'};
+  const CLASS = {red:'red',blue:'blue',green:'green',yellow:'yellow'};
+  const SAVE_KEY = 'alquimia-stack-3-save';
+
+  const boardEl = document.getElementById('board');
+  const historyEl = document.getElementById('history');
+  const reservesEl = document.getElementById('reserves');
+  const turnBadge = document.getElementById('turnBadge');
+  const modeBadge = document.getElementById('modeBadge');
+  const statusText = document.getElementById('statusText');
+  const winnerBox = document.getElementById('winnerBox');
+  const guestInfo = document.getElementById('guestInfo');
+  const guestWrap = document.getElementById('guestWrap');
+
+  let state;
+  let selectedSource = null;
+  let uiMode = 'place';
+  let botTimer = null;
+
+  function freshBoard(){
+    return Array.from({length:4},()=>Array.from({length:4},()=>[]));
+  }
+
+  function newState(){
+    const mode = document.getElementById('mode').value;
+    const guestColorSetting = document.getElementById('guestColor').value;
+    const guest = mode === 'guest' ? (guestColorSetting === 'random' ? COLORS[Math.floor(Math.random()*4)] : guestColorSetting) : null;
+    const controllers = {};
+    COLORS.forEach(c=>controllers[c]=document.getElementById('ctrl-'+c).value);
+    return {
+      board: freshBoard(),
+      reserves: {red:5,blue:5,green:5,yellow:5},
+      turn: 0,
+      current: 'red',
+      controllers,
+      over: false,
+      winner: null,
+      winCells: [],
+      history: [],
+      past: [],
+      mode,
+      guest,
+      pendingHint:null,
+    };
+  }
+
+  function cloneState(s){ return JSON.parse(JSON.stringify(s)); }
+
+  function pushHistory(msg){
+    state.history.unshift(msg);
+    if(state.history.length>80) state.history.pop();
+  }
+
+  function setStatus(msg){ statusText.textContent = msg; }
+
+  function getTop(board, r, c){
+    const stack = board[r][c];
+    return stack.length ? stack[stack.length-1] : null;
+  }
+
+  function cellFull(board,r,c){ return board[r][c].length >= 3; }
+
+  function placePiece(color,r,c){
+    if(state.over) return false;
+    if(state.current!==color) return false;
+    if(state.reserves[color] <= 0) return false;
+    if(cellFull(state.board,r,c)) return false;
+    snapshot();
+    state.board[r][c].push(color);
+    state.reserves[color]--;
+    beep(560,0.06);
+    pushHistory(`${LABEL[color]} posicionou em ${coord(r,c)}.`);
+    finishTurn();
+    return true;
+  }
+
+  function movePiece(color, sr, sc, tr, tc){
+    if(state.over) return false;
+    if(state.current!==color) return false;
+    if(sr===tr && sc===tc) return false;
+    if(!isAdjacent(sr,sc,tr,tc)) return false;
+    const top = getTop(state.board,sr,sc);
+    if(top !== color) return false;
+    if(cellFull(state.board,tr,tc)) return false;
+    snapshot();
+    state.board[sr][sc].pop();
+    state.board[tr][tc].push(color);
+    beep(430,0.06);
+    pushHistory(`${LABEL[color]} moveu ${coord(sr,sc)} → ${coord(tr,tc)}.`);
+    finishTurn();
+    return true;
+  }
+
+  function coord(r,c){ return `${String.fromCharCode(65+c)}${r+1}`; }
+  function isAdjacent(a,b,c,d){ return Math.max(Math.abs(a-c),Math.abs(b-d)) === 1; }
+
+  function snapshot(){ state.past.push(cloneState({board:state.board,reserves:state.reserves,turn:state.turn,current:state.current,over:state.over,winner:state.winner,winCells:state.winCells,history:state.history,mode:state.mode,guest:state.guest,controllers:state.controllers})); if(state.past.length>60) state.past.shift(); }
+
+  function undo(){
+    if(!state || !state.past.length) return;
+    const prev = state.past.pop();
+    state.board = prev.board;
+    state.reserves = prev.reserves;
+    state.turn = prev.turn;
+    state.current = prev.current;
+    state.over = prev.over;
+    state.winner = prev.winner;
+    state.winCells = prev.winCells;
+    state.history = prev.history;
+    state.mode = prev.mode;
+    state.guest = prev.guest;
+    state.controllers = prev.controllers;
+    selectedSource = null;
+    uiMode='place';
+    render();
+    runBotIfNeeded();
+  }
+
+  function finishTurn(){
+    selectedSource = null;
+    state.pendingHint = null;
+    const result = evaluateWinner(state.board);
+    if(result){
+      state.over = true;
+      state.winner = result.color;
+      state.winCells = result.cells;
+      if(state.mode==='guest'){
+        if(state.winner === state.guest){
+          pushHistory(`Fim de jogo: o convidado ${LABEL[state.winner]} venceu.`);
+        } else {
+          pushHistory(`Fim de jogo: a equipe da casa venceu com ${LABEL[state.winner]}.`);
+        }
+      } else {
+        pushHistory(`Fim de jogo: ${LABEL[state.winner]} venceu.`);
+      }
+      beep(780,0.08); setTimeout(()=>beep(980,0.12),90);
+    } else if(drawState()){
+      state.over = true;
+      pushHistory('Fim de jogo: empate por esgotamento de peças e movimentos.');
+      beep(250,0.08);
+    } else {
+      state.turn++;
+      state.current = COLORS[state.turn % 4];
+      pushHistory(`Turno ${state.turn+1}: ${LABEL[state.current]}.`);
+    }
+    render();
+    runBotIfNeeded();
+  }
+
+  function drawState(){
+    const anyReserve = COLORS.some(c=>state.reserves[c] > 0);
+    if(anyReserve) return false;
+    for(const color of COLORS) if(listMoves(state.board, color).length) return false;
+    return true;
+  }
+
+  function linesOf3(){
+    const lines=[];
+    for(let r=0;r<4;r++) for(let c=0;c<=1;c++) lines.push([[r,c],[r,c+1],[r,c+2]]);
+    for(let c=0;c<4;c++) for(let r=0;r<=1;r++) lines.push([[r,c],[r+1,c],[r+2,c]]);
+    for(let r=0;r<=1;r++) for(let c=0;c<=1;c++) lines.push([[r,c],[r+1,c+1],[r+2,c+2]]);
+    for(let r=0;r<=1;r++) for(let c=2;c<4;c++) lines.push([[r,c],[r+1,c-1],[r+2,c-2]]);
+    return lines;
+  }
+  const ALL_LINES = linesOf3();
+
+  function evaluateWinner(board){
+    const winners=[];
+    for(const line of ALL_LINES){
+      const tops = line.map(([r,c])=>getTop(board,r,c));
+      if(tops[0] && tops.every(t=>t===tops[0])) winners.push({color:tops[0],cells:line});
+    }
+    if(!winners.length) return null;
+    // Priority: current player if among winners, else first found.
+    const cur = winners.find(w=>w.color===state.current);
+    return cur || winners[0];
+  }
+
+  function listMoves(board,color){
+    const moves=[];
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++){
+      if(getTop(board,r,c)===color){
+        for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){
+          if(!dr && !dc) continue;
+          const nr=r+dr,nc=c+dc;
+          if(nr<0||nr>3||nc<0||nc>3) continue;
+          if(cellFull(board,nr,nc)) continue;
+          moves.push({type:'move',from:[r,c],to:[nr,nc]});
+        }
+      }
+    }
+    return moves;
+  }
+
+  function listPlacements(board,color,reserves){
+    if(reserves[color] <= 0) return [];
+    const out=[];
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++) if(!cellFull(board,r,c)) out.push({type:'place',to:[r,c]});
+    return out;
+  }
+
+  function applyActionToClone(s, action, color){
+    const board = JSON.parse(JSON.stringify(s.board));
+    const reserves = {...s.reserves};
+    if(action.type==='place'){
+      board[action.to[0]][action.to[1]].push(color);
+      reserves[color]--;
+    } else {
+      const [sr,sc]=action.from, [tr,tc]=action.to;
+      board[sr][sc].pop();
+      board[tr][tc].push(color);
+    }
+    return {board,reserves};
+  }
+
+  function countThreats(board, color){
+    let score=0;
+    for(const line of ALL_LINES){
+      const tops = line.map(([r,c])=>getTop(board,r,c));
+      const mine = tops.filter(t=>t===color).length;
+      const empty = tops.filter(t=>!t).length;
+      if(mine===2 && empty===1) score += 6;
+      if(mine===1 && empty===2) score += 2;
+    }
+    return score;
+  }
+
+  function actionScore(s, color, action){
+    const sim = applyActionToClone(s, action, color);
+    const winner = evaluateWinnerWithBoard(sim.board, color);
+    if(winner===color) return 10000;
+    let score = 0;
+    // Block opponent wins
+    for(const other of COLORS.filter(c=>c!==color)){
+      const oppCanWin = immediateWinAvailable(sim.board, sim.reserves, other);
+      if(!oppCanWin) score += 40;
+      else score -= 35;
+    }
+    score += countThreats(sim.board,color);
+    if(action.type==='move') score += 5;
+    // Slight center preference
+    const [r,c] = action.to;
+    const distCenter = Math.abs(1.5-r)+Math.abs(1.5-c);
+    score += (3 - distCenter);
+    // Guest mode incentives
+    if(s.mode==='guest'){
+      if(color===s.guest){
+        score += countThreats(sim.board,color)*2;
+      } else {
+        score -= countThreats(sim.board,s.guest)*3;
+      }
+    }
+    return score;
+  }
+
+  function evaluateWinnerWithBoard(board, currentColor){
+    const wins=[];
+    for(const line of ALL_LINES){
+      const tops = line.map(([r,c])=>getTop(board,r,c));
+      if(tops[0] && tops.every(t=>t===tops[0])) wins.push(tops[0]);
+    }
+    if(!wins.length) return null;
+    return wins.includes(currentColor) ? currentColor : wins[0];
+  }
+
+  function immediateWinAvailable(board,reserves,color){
+    const s={board,reserves,mode:state.mode,guest:state.guest};
+    const actions=[...listPlacements(board,color,reserves), ...listMoves(board,color)];
+    return actions.some(a=>evaluateWinnerWithBoard(applyActionToClone(s,a,color).board,color)===color);
+  }
+
+  function findBestAction(color){
+    const actions = [...listPlacements(state.board,color,state.reserves), ...listMoves(state.board,color)];
+    if(!actions.length) return null;
+    // win now
+    for(const a of actions){
+      const sim = applyActionToClone(state,a,color);
+      if(evaluateWinnerWithBoard(sim.board,color)===color) return a;
+    }
+    // block dangerous opponent
+    for(const other of COLORS.filter(c=>c!==color)){
+      const oppActs = [...listPlacements(state.board,other,state.reserves), ...listMoves(state.board,other)];
+      const winningOpp = oppActs.filter(a=>evaluateWinnerWithBoard(applyActionToClone(state,a,other).board,other)===other);
+      if(winningOpp.length){
+        const block = actions.find(myA=>{
+          const sim = applyActionToClone(state,myA,color);
+          return ![...listPlacements(sim.board,other,sim.reserves),...listMoves(sim.board,other)].some(oa=>evaluateWinnerWithBoard(applyActionToClone({board:sim.board,reserves:sim.reserves,mode:state.mode,guest:state.guest},oa,other).board,other)===other);
+        });
+        if(block) return block;
+      }
+    }
+    // score
+    let scored = actions.map(a=>({a,score:actionScore(state,color,a)}));
+    scored.sort((x,y)=>y.score-x.score);
+    const top = scored.filter(s=>s.score===scored[0].score);
+    return top[Math.floor(Math.random()*top.length)].a;
+  }
+
+  function runBotIfNeeded(){
+    clearTimeout(botTimer);
+    if(!state || state.over) return;
+    if(state.controllers[state.current] !== 'Bot') return;
+    botTimer = setTimeout(()=>{
+      const action = findBestAction(state.current);
+      if(!action){
+        snapshot();
+        pushHistory(`${LABEL[state.current]} passou sem jogada.`);
+        state.turn++;
+        state.current = COLORS[state.turn % 4];
+        render();
+        runBotIfNeeded();
+        return;
+      }
+      if(action.type==='place') placePiece(state.current, action.to[0], action.to[1]);
+      else movePiece(state.current, action.from[0], action.from[1], action.to[0], action.to[1]);
+    }, 550);
+  }
+
+  function renderReserves(){
+    reservesEl.innerHTML = COLORS.map(c=>`<div class="reserve"><div class="small"><span class="swatch ${CLASS[c]}" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>${LABEL[c]}</div><strong>${state.reserves[c]}</strong><div class="small muted">peças na reserva</div></div>`).join('');
+  }
+
+  function renderBoard(){
+    boardEl.innerHTML='';
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++){
+      const cell = document.createElement('button');
+      cell.className = 'cell';
+      cell.type='button';
+      const isSel = selectedSource && selectedSource[0]===r && selectedSource[1]===c;
+      if(isSel) cell.classList.add('selected');
+      if(selectedSource && isAdjacent(selectedSource[0],selectedSource[1],r,c) && !cellFull(state.board,r,c) && !(isSel)) cell.classList.add('adj');
+      if(state.winCells.some(([wr,wc])=>wr===r && wc===c)) cell.classList.add('win');
+      cell.innerHTML = `<div class="coord">${coord(r,c)}</div><div class="stack"></div>`;
+      const stackEl = cell.querySelector('.stack');
+      state.board[r][c].forEach((piece, idx)=>{
+        const p = document.createElement('div');
+        p.className = `piece ${CLASS[piece]} ${idx===state.board[r][c].length-1?'top-highlight':''}`;
+        p.style.bottom = `${idx*16}px`;
+        stackEl.appendChild(p);
+      });
+      cell.addEventListener('click', ()=>onCellClick(r,c));
+      boardEl.appendChild(cell);
+    }
+  }
+
+  function onCellClick(r,c){
+    if(state.over) return;
+    const color = state.current;
+    if(state.controllers[color] === 'Bot') return;
+
+    if(uiMode==='place'){
+      const ok = placePiece(color,r,c);
+      if(!ok) setStatus('Jogada inválida. A casa pode estar cheia ou você não tem peças na reserva.');
+      return;
+    }
+
+    const top = getTop(state.board,r,c);
+    if(!selectedSource){
+      if(top===color){
+        selectedSource = [r,c];
+        setStatus(`Origem selecionada em ${coord(r,c)}. Agora escolha uma casa adjacente.`);
+        render();
+      } else {
+        setStatus('No modo mover, primeiro clique em uma peça sua que esteja no topo da pilha.');
+      }
+      return;
+    }
+
+    if(selectedSource[0]===r && selectedSource[1]===c){
+      selectedSource = null;
+      setStatus('Seleção removida.');
+      render();
+      return;
+    }
+
+    const ok = movePiece(color, selectedSource[0], selectedSource[1], r, c);
+    if(!ok) setStatus('Movimento inválido. O destino precisa ser adjacente e não pode estar cheio.');
+  }
+
+  function renderHistory(){
+    historyEl.innerHTML = state.history.length ? state.history.map(line=>`<div class="log">${line}</div>`).join('') : `<div class="small muted">Sem eventos ainda.</div>`;
+  }
+
+  function renderMeta(){
+    turnBadge.textContent = `Turno: ${LABEL[state.current]}`;
+    modeBadge.textContent = `Modo: ${state.mode === 'classic' ? 'Clássico' : 'Convidado'}`;
+    document.getElementById('placeModeBtn').className = uiMode==='place' ? 'ok' : 'secondary';
+    document.getElementById('moveModeBtn').className = uiMode==='move' ? 'ok' : 'secondary';
+
+    if(state.mode==='guest'){
+      guestInfo.textContent = `Convidado: ${LABEL[state.guest]}. Se ${LABEL[state.guest]} formar 3 em linha, vence sozinho. Se qualquer outra cor formar 3 em linha, a equipe da casa vence.`;
+    } else guestInfo.textContent='';
+
+    if(state.over){
+      winnerBox.style.display='block';
+      if(state.winner){
+        if(state.mode==='guest'){
+          winnerBox.innerHTML = state.winner===state.guest
+            ? `<strong>${LABEL[state.winner]} venceu como convidado secreto.</strong><br><span class="small">Fim de partida.</span>`
+            : `<strong>${LABEL[state.winner]} formou 3 em linha.</strong><br><span class="small">No modo convidado, isso conta como vitória da equipe da casa.</span>`;
+        } else {
+          winnerBox.innerHTML = `<strong>${LABEL[state.winner]} venceu.</strong><br><span class="small">Linha de 3 formada no topo do tabuleiro.</span>`;
+        }
+      } else {
+        winnerBox.innerHTML = `<strong>Empate.</strong><br><span class="small">As reservas e os movimentos se esgotaram.</span>`;
+      }
+      setStatus('Partida encerrada. Você pode iniciar um novo jogo ou desfazer.');
+    } else {
+      winnerBox.style.display='none';
+      setStatus(state.controllers[state.current]==='Bot'
+        ? `${LABEL[state.current]} está pensando...`
+        : `${LABEL[state.current]} joga agora. Modo atual: ${uiMode==='place' ? 'posicionar' : 'mover'}.`);
+    }
+  }
+
+  function render(){
+    renderReserves();
+    renderBoard();
+    renderHistory();
+    renderMeta();
+  }
+
+  function newGame(){
+    clearTimeout(botTimer);
+    state = newState();
+    selectedSource = null;
+    uiMode = 'place';
+    pushHistory(`Nova partida iniciada. Turno 1: ${LABEL[state.current]}.`);
+    render();
+    runBotIfNeeded();
+  }
+
+  function saveGame(){
+    if(!state) return;
+    localStorage.setItem(SAVE_KEY, JSON.stringify({state, uiMode, selectedSource}));
+    setStatus('Partida salva no navegador.');
+    beep(640,0.05);
+  }
+
+  function loadGame(){
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(!raw){ setStatus('Nenhum salvamento encontrado.'); return; }
+    clearTimeout(botTimer);
+    const data = JSON.parse(raw);
+    state = data.state;
+    uiMode = data.uiMode || 'place';
+    selectedSource = data.selectedSource || null;
+    render();
+    runBotIfNeeded();
+    setStatus('Partida carregada.');
+  }
+
+  function suggest(){
+    if(state.over) return;
+    const color = state.current;
+    const a = findBestAction(color);
+    if(!a){ setStatus('Sem jogadas recomendadas.'); return; }
+    const txt = a.type==='place' ? `Sugestão: posicionar em ${coord(a.to[0],a.to[1])}.` : `Sugestão: mover ${coord(a.from[0],a.from[1])} para ${coord(a.to[0],a.to[1])}.`;
+    setStatus(txt);
+    beep(720,0.04);
+  }
+
+  function beep(freq=440,dur=0.06){
+    try{
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if(!Ctx) return;
+      const ctx = beep.ctx || (beep.ctx = new Ctx());
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type='triangle';
+      osc.frequency.value = freq;
+      gain.gain.value = .035;
+      osc.connect(gain); gain.connect(ctx.destination);
+      const t = ctx.currentTime;
+      gain.gain.setValueAtTime(.001, t);
+      gain.gain.exponentialRampToValueAtTime(.035, t+.01);
+      gain.gain.exponentialRampToValueAtTime(.001, t+dur);
+      osc.start(t); osc.stop(t+dur+.01);
+    }catch(e){}
+  }
+
+  document.getElementById('newGameBtn').addEventListener('click', newGame);
+  document.getElementById('undoBtn').addEventListener('click', undo);
+  document.getElementById('saveBtn').addEventListener('click', saveGame);
+  document.getElementById('loadBtn').addEventListener('click', loadGame);
+  document.getElementById('placeModeBtn').addEventListener('click', ()=>{uiMode='place'; selectedSource=null; render();});
+  document.getElementById('moveModeBtn').addEventListener('click', ()=>{uiMode='move'; selectedSource=null; render();});
+  document.getElementById('resetSelectionBtn').addEventListener('click', ()=>{selectedSource=null; render(); setStatus('Seleção limpa.');});
+  document.getElementById('hintBtn').addEventListener('click', suggest);
+  document.getElementById('mode').addEventListener('change', ()=>{
+    guestWrap.style.display = document.getElementById('mode').value === 'guest' ? 'block' : 'none';
+    modeBadge.textContent = `Modo: ${document.getElementById('mode').value === 'classic' ? 'Clássico' : 'Convidado'}`;
+  });
+
+  window.addEventListener('keydown', (e)=>{
+    const k = e.key.toLowerCase();
+    if(k==='p') { uiMode='place'; selectedSource=null; render(); }
+    if(k==='m') { uiMode='move'; selectedSource=null; render(); }
+    if(k==='n') newGame();
+    if(k==='u') undo();
+  });
+
+  guestWrap.style.display = 'none';
+  state = newState();
+  pushHistory(`Nova partida iniciada. Turno 1: ${LABEL[state.current]}.`);
+  render();
+  runBotIfNeeded();
+})();
+</script>
+</body>
+</html>

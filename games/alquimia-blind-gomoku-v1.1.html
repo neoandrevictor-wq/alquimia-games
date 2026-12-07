@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+<title>Alquimia Blind Gomoku</title>
+<style>
+  :root{
+    --bg:#081116;
+    --panel:#102028;
+    --panel2:#132732;
+    --line:#284654;
+    --text:#eef7fb;
+    --muted:#9ab2bf;
+    --accent:#4fd1ff;
+    --good:#6be39b;
+    --bad:#ff7c88;
+    --warn:#ffd166;
+    --shadow:0 16px 38px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#12222a,#081116 60%);color:var(--text)}
+  .app{max-width:1380px;margin:0 auto;padding:16px;display:grid;grid-template-columns:330px minmax(0,1fr) 330px;gap:16px}
+  .panel{background:linear-gradient(180deg,rgba(19,39,50,.97),rgba(11,24,31,.97));border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  .left,.right{padding:16px;min-width:0}
+  .center{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  h1{margin:0 0 8px;font-size:30px}
+  h2{margin:0 0 10px;font-size:17px}
+  p{margin:0}
+  .muted{color:var(--muted)}
+  .small{font-size:12px}
+  .topbar{display:flex;flex-wrap:wrap;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .badge{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:700}
+  .controls{display:grid;gap:12px}
+  label{display:block;margin-bottom:6px;font-size:13px;color:var(--muted)}
+  select,button,input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0d1b22;color:var(--text);font:inherit}
+  button{cursor:pointer;font-weight:700;transition:.18s transform,.18s filter}
+  button:hover{filter:brightness(1.06)} button:active{transform:scale(.99)}
+  .primary{background:linear-gradient(180deg,#23485a,#173745)}
+  .secondary{background:linear-gradient(180deg,#182c35,#12242c)}
+  .ok{background:linear-gradient(180deg,#22523c,#173928)}
+  .warn{background:linear-gradient(180deg,#5a491d,#433713)}
+  .danger{background:linear-gradient(180deg,#5f242c,#481a20)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .status-card{display:grid;gap:8px;padding:12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .player{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+  .dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.45)}
+  .dot.black{background:#202226}.dot.white{background:#e8edf0}
+  .board-wrap{display:flex;justify-content:center;align-items:center;min-width:0;overflow:hidden}
+  .board-box{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;min-width:0}
+  .board-toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .board{
+    --size: 15;
+    width:100%;
+    max-width:760px;
+    aspect-ratio:1/1;
+    display:grid;
+    grid-template-columns:repeat(15,1fr);
+    grid-template-rows:repeat(15,1fr);
+    gap:2px;
+    padding:8px;
+    border-radius:18px;
+    background:linear-gradient(180deg,#c7a46c,#b58d54);
+    border:1px solid rgba(0,0,0,.25);
+    box-shadow:inset 0 2px 10px rgba(255,255,255,.15),var(--shadow);
+    position:relative;
+  }
+  .cell{position:relative;border:0;background:rgba(0,0,0,.06);border-radius:8px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+  .cell:hover{background:rgba(255,255,255,.16)}
+  .stone{width:76%;height:76%;border-radius:50%;border:2px solid rgba(255,255,255,.35);box-shadow:0 4px 9px rgba(0,0,0,.3), inset 0 8px 12px rgba(255,255,255,.2), inset 0 -8px 12px rgba(0,0,0,.15)}
+  .owner-black{background:linear-gradient(180deg,#45484c,#111216)}
+  .owner-white{background:linear-gradient(180deg,#ffffff,#cfd6db)}
+  .decor-0{background:linear-gradient(180deg,#ff6b6b,#c63c3c)}
+  .decor-1{background:linear-gradient(180deg,#4fc3f7,#2c7cc9)}
+  .decor-2{background:linear-gradient(180deg,#ffd166,#d5a335)}
+  .decor-3{background:linear-gradient(180deg,#7bd88f,#2aa45a)}
+  .decor-4{background:linear-gradient(180deg,#c792ea,#8255c5)}
+  .decor-5{background:linear-gradient(180deg,#ff9f68,#d66e2a)}
+  .decor-6{background:linear-gradient(180deg,#92e6d8,#409f93)}
+  .extreme{background:linear-gradient(180deg,#a8b5be,#6e7b84)}
+  .lastmove::after{content:'';position:absolute;inset:10%;border:3px solid rgba(255,255,255,.95);border-radius:50%;pointer-events:none}
+  .winmark{box-shadow:0 0 0 3px rgba(107,227,155,.9),0 4px 9px rgba(0,0,0,.3), inset 0 8px 12px rgba(255,255,255,.2), inset 0 -8px 12px rgba(0,0,0,.15)!important}
+  .coords{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;width:100%;max-width:800px;min-width:0}
+  .xlabels{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;color:#573d18;font-weight:800;font-size:11px}
+  .xlabels span{text-align:center}
+  .ylabels{display:grid;grid-template-rows:repeat(15,1fr);gap:2px;color:#573d18;font-weight:800;font-size:11px}
+  .ylabels span{display:flex;align-items:center;justify-content:center;min-height:0}
+  .history{max-height:240px;overflow:auto;padding-right:4px}
+  .log{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+  .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:700}
+  .kbd{display:inline-block;padding:2px 7px;border-radius:7px;background:#172932;border:1px solid rgba(255,255,255,.08);font-size:12px}
+  .winner{padding:12px;border-radius:14px;background:linear-gradient(180deg,rgba(107,227,155,.18),rgba(107,227,155,.08));border:1px solid rgba(107,227,155,.3)}
+  details{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}
+  summary{cursor:pointer;font-weight:700}
+  @media(max-width:1150px){.app{grid-template-columns:1fr}.left{order:1}.center{order:2}.right{order:3}}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}.coords{grid-template-columns:24px minmax(0,1fr);gap:6px;width:100%;max-width:580px}.board{max-width:580px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel left">
+    <h1>Alquimia Blind Gomoku</h1>
+    <p class="muted" style="margin-bottom:14px">Versão inspirada no jogo secreto da prisão, com modo às cegas e modo clássico.</p>
+
+    <div class="controls">
+      <div>
+        <label for="mode">Modo visual</label>
+        <select id="mode">
+          <option value="blind">Às cegas — cores decorativas enganam</option>
+          <option value="extreme">Extremo — todas as peças parecem iguais</option>
+          <option value="classic">Clássico — preto e branco visíveis</option>
+        </select>
+      </div>
+      <div>
+        <label for="opponent">Adversário</label>
+        <select id="opponent">
+          <option value="bot">Bot</option>
+          <option value="local">Multiplayer local</option>
+        </select>
+      </div>
+      <div>
+        <label for="difficulty">Dificuldade do bot</label>
+        <select id="difficulty">
+          <option value="1">Fácil</option>
+          <option value="2" selected>Normal</option>
+          <option value="3">Difícil</option>
+          <option value="4">Especialista</option>
+          <option value="5">Mestre</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <button class="primary" id="newBtn">Novo jogo</button>
+        <button class="secondary" id="undoBtn">Desfazer</button>
+      </div>
+      <div class="grid2">
+        <button class="secondary" id="saveBtn">Salvar</button>
+        <button class="secondary" id="loadBtn">Carregar</button>
+      </div>
+      <div class="grid2">
+        <button class="warn" id="hintBtn">Sugestão</button>
+        <button class="ok" id="revealBtn">Revelar donos</button>
+      </div>
+
+      <div class="status-card">
+        <h2>Jogadores</h2>
+        <div class="player"><div class="dot black"></div><div>Preto</div><div class="small muted">você</div></div>
+        <div class="player"><div class="dot white"></div><div>Branco</div><div class="small muted" id="opponentLabel">bot</div></div>
+      </div>
+
+      <div class="status-card">
+        <h2>Controles</h2>
+        <div class="small muted">Clique ou toque numa casa vazia para jogar.</div>
+        <div class="small muted"><span class="kbd">N</span> novo jogo</div>
+        <div class="small muted"><span class="kbd">U</span> desfazer</div>
+        <div class="small muted"><span class="kbd">H</span> sugestão</div>
+        <div class="small muted"><span class="kbd">R</span> revelar donos</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="panel center">
+    <div class="topbar">
+      <div class="badge" id="turnBadge">Turno: Preto</div>
+      <div class="badge" id="modeBadge">Modo: Às cegas</div>
+      <div class="badge" id="moveBadge">Jogadas: 0</div>
+      <div class="badge" id="statusBadge">Estado: em andamento</div>
+    </div>
+
+    <div id="winnerBox" class="winner" style="display:none"></div>
+
+    <div class="board-box">
+      <div class="board-toolbar">
+        <span class="pill">Objetivo: formar 5 em linha</span>
+        <span class="pill">Tabuleiro: 15×15</span>
+        <span class="pill" id="memoryPill">Memória: ligada</span>
+      </div>
+      <div class="coords">
+        <div></div>
+        <div class="xlabels" id="xlabels"></div>
+        <div class="ylabels" id="ylabels"></div>
+        <div class="board" id="board"></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel right">
+    <div class="status-card" style="margin-bottom:12px">
+      <h2>Status</h2>
+      <div id="statusText" class="small">Inicie uma partida.</div>
+      <div id="revealState" class="small muted">Os donos verdadeiros das peças estão ocultos.</div>
+    </div>
+
+    <div class="status-card" style="margin-bottom:12px">
+      <h2>Histórico</h2>
+      <div id="history" class="history"></div>
+    </div>
+
+    <div class="status-card">
+      <h2>Manual</h2>
+      <details open>
+        <summary>Como funciona</summary>
+        <p class="small muted" style="margin-top:8px">No modo às cegas, cada peça é mostrada com uma cor decorativa que não revela se a jogada pertence ao preto ou ao branco. Você precisa lembrar mentalmente quem jogou em cada posição.</p>
+      </details>
+      <details>
+        <summary>Vitória</summary>
+        <p class="small muted" style="margin-top:8px">Vence quem formar cinco ou mais peças próprias em linha reta, horizontal, vertical ou diagonal.</p>
+      </details>
+      <details>
+        <summary>Bot</summary>
+        <p class="small muted" style="margin-top:8px">O bot tenta ganhar imediatamente, bloquear vitórias adversárias, criar sequências abertas e controlar o centro. Em níveis altos ele analisa mais jogadas candidatas.</p>
+      </details>
+      <details>
+        <summary>Revelação</summary>
+        <p class="small muted" style="margin-top:8px">O botão revelar mostra os donos reais das peças. Use isso apenas para estudar a partida ou ao final do jogo.</p>
+      </details>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const SIZE = 15;
+  const SAVE_KEY = 'alquimia_blind_gomoku_save_v1';
+  const boardEl = document.getElementById('board');
+  const historyEl = document.getElementById('history');
+  const turnBadge = document.getElementById('turnBadge');
+  const modeBadge = document.getElementById('modeBadge');
+  const moveBadge = document.getElementById('moveBadge');
+  const statusBadge = document.getElementById('statusBadge');
+  const statusText = document.getElementById('statusText');
+  const winnerBox = document.getElementById('winnerBox');
+  const revealState = document.getElementById('revealState');
+  const opponentLabel = document.getElementById('opponentLabel');
+  const memoryPill = document.getElementById('memoryPill');
+
+  const letters = 'ABCDEFGHIJKLMNO'.split('');
+  const directions = [[1,0],[0,1],[1,1],[1,-1]];
+  let state;
+  let botTimer = null;
+
+  function initCoords(){
+    document.getElementById('xlabels').innerHTML = letters.map(l => `<span>${l}</span>`).join('');
+    document.getElementById('ylabels').innerHTML = Array.from({length:SIZE}, (_,i)=>`<span>${i+1}</span>`).join('');
+  }
+
+  function freshBoard(){
+    return Array.from({length:SIZE},()=>Array.from({length:SIZE},()=>null));
+  }
+
+  function newState(){
+    return {
+      board: freshBoard(),
+      turn: 'B',
+      mode: document.getElementById('mode').value,
+      opponent: document.getElementById('opponent').value,
+      difficulty: Number(document.getElementById('difficulty').value),
+      over: false,
+      winner: null,
+      moves: 0,
+      history: [],
+      past: [],
+      reveal: false,
+      lastMove: null,
+      winningLine: [],
+    };
+  }
+
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+  function snapshot(){ state.past.push(clone(state)); if(state.past.length>60) state.past.shift(); }
+  function coord(r,c){ return `${letters[c]}${r+1}`; }
+  function pushLog(msg){ state.history.unshift(msg); if(state.history.length>120) state.history.pop(); }
+  function currentName(){ return state.turn === 'B' ? 'Preto' : 'Branco'; }
+  function modeName(){ return state.mode === 'blind' ? 'Às cegas' : state.mode === 'extreme' ? 'Extremo' : 'Clássico'; }
+
+  function decorIndex(r,c,moveIndex){ return (r*3 + c*5 + moveIndex) % 7; }
+
+  function placeStone(r,c){
+    if(state.over) return false;
+    if(state.board[r][c]) return false;
+    snapshot();
+    const stone = {
+      owner: state.turn,
+      decor: decorIndex(r,c,state.moves),
+      move: state.moves+1,
+    };
+    state.board[r][c] = stone;
+    state.moves++;
+    state.lastMove = [r,c];
+    pushLog(`${currentName()} jogou em ${coord(r,c)}.`);
+    const win = detectWinFrom(r,c,stone.owner);
+    if(win){
+      state.over = true;
+      state.winner = stone.owner;
+      state.winningLine = win;
+      state.reveal = true;
+      pushLog(`Fim de jogo: ${stone.owner === 'B' ? 'Preto' : 'Branco'} venceu.`);
+      beep(760,.08); setTimeout(()=>beep(980,.12),90);
+    } else if(state.moves === SIZE*SIZE){
+      state.over = true;
+      state.winner = 'D';
+      state.reveal = true;
+      pushLog('Fim de jogo: empate por tabuleiro cheio.');
+      beep(240,.1);
+    } else {
+      state.turn = state.turn === 'B' ? 'W' : 'B';
+      beep(480,.05);
+    }
+    render();
+    runBotIfNeeded();
+    return true;
+  }
+
+  function undo(){
+    if(!state.past.length) return;
+    clearTimeout(botTimer);
+    state = state.past.pop();
+    render();
+    runBotIfNeeded();
+  }
+
+  function inBounds(r,c){ return r>=0 && r<SIZE && c>=0 && c<SIZE; }
+
+  function detectWinFrom(r,c,owner){
+    for(const [dr,dc] of directions){
+      const line=[[r,c]];
+      let rr=r+dr, cc=c+dc;
+      while(inBounds(rr,cc) && state.board[rr][cc] && state.board[rr][cc].owner===owner){ line.push([rr,cc]); rr+=dr; cc+=dc; }
+      rr=r-dr; cc=c-dc;
+      while(inBounds(rr,cc) && state.board[rr][cc] && state.board[rr][cc].owner===owner){ line.unshift([rr,cc]); rr-=dr; cc-=dc; }
+      if(line.length >= 5) return line;
+    }
+    return null;
+  }
+
+  function boardOwnerAt(board,r,c){ return board[r][c] ? board[r][c].owner : null; }
+
+  function detectWinBoard(board, owner){
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+      if(boardOwnerAt(board,r,c)!==owner) continue;
+      for(const [dr,dc] of directions){
+        let count=1;
+        let rr=r+dr, cc=c+dc;
+        while(inBounds(rr,cc) && boardOwnerAt(board,rr,cc)===owner){count++; rr+=dr; cc+=dc;}
+        if(count>=5) return true;
+      }
+    }
+    return false;
+  }
+
+  function countPattern(board, owner, n, openNeeded){
+    let score=0;
+    const checked = new Set();
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+      if(boardOwnerAt(board,r,c)!==owner) continue;
+      for(const [dr,dc] of directions){
+        const key = `${r},${c},${dr},${dc}`;
+        if(checked.has(key)) continue;
+        let rr=r, cc=c, len=0;
+        while(inBounds(rr,cc) && boardOwnerAt(board,rr,cc)===owner){ len++; checked.add(`${rr},${cc},${dr},${dc}`); rr+=dr; cc+=dc; }
+        if(len===n){
+          const beforeR = r-dr, beforeC = c-dc;
+          const afterR = rr, afterC = cc;
+          let open=0;
+          if(inBounds(beforeR,beforeC) && !board[beforeR][beforeC]) open++;
+          if(inBounds(afterR,afterC) && !board[afterR][afterC]) open++;
+          if(open >= openNeeded) score++;
+        }
+      }
+    }
+    return score;
+  }
+
+  function evaluateBoard(board, me){
+    const opp = me === 'B' ? 'W' : 'B';
+    if(detectWinBoard(board, me)) return 1000000;
+    if(detectWinBoard(board, opp)) return -1000000;
+    let score=0;
+    // center control
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+      const o = boardOwnerAt(board,r,c);
+      if(!o) continue;
+      const val = 8 - (Math.abs(7-r)+Math.abs(7-c))*0.4;
+      score += o===me ? val : -val;
+    }
+    score += countPattern(board, me, 4, 1) * 800;
+    score += countPattern(board, me, 3, 2) * 180;
+    score += countPattern(board, me, 3, 1) * 60;
+    score += countPattern(board, me, 2, 2) * 18;
+    score -= countPattern(board, opp, 4, 1) * 900;
+    score -= countPattern(board, opp, 3, 2) * 220;
+    score -= countPattern(board, opp, 3, 1) * 65;
+    score -= countPattern(board, opp, 2, 2) * 20;
+    return score;
+  }
+
+  function cloneBoardSimple(){
+    return state.board.map(row=>row.map(cell=>cell ? {owner:cell.owner,decor:cell.decor,move:cell.move} : null));
+  }
+
+  function candidateMoves(){
+    const moves=[];
+    if(state.moves===0) return [[7,7]];
+    const seen = new Set();
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+      if(!state.board[r][c]) continue;
+      for(let dr=-2; dr<=2; dr++) for(let dc=-2; dc<=2; dc++){
+        const nr=r+dr, nc=c+dc;
+        if(!inBounds(nr,nc) || state.board[nr][nc]) continue;
+        const key = nr+','+nc;
+        if(seen.has(key)) continue;
+        seen.add(key);
+        moves.push([nr,nc]);
+      }
+    }
+    return moves.length ? moves : [[7,7]];
+  }
+
+  function findBotMove(){
+    const me = state.turn;
+    const opp = me === 'B' ? 'W' : 'B';
+    const candidates = candidateMoves();
+
+    // immediate win
+    for(const [r,c] of candidates){
+      const b = cloneBoardSimple();
+      b[r][c] = {owner:me};
+      if(detectWinBoard(b,me)) return [r,c];
+    }
+    // immediate block
+    for(const [r,c] of candidates){
+      const b = cloneBoardSimple();
+      b[r][c] = {owner:opp};
+      if(detectWinBoard(b,opp)) return [r,c];
+    }
+
+    const depth = Math.max(0, state.difficulty - 2);
+    let scored = candidates.map(([r,c]) => {
+      const b = cloneBoardSimple();
+      b[r][c] = {owner:me};
+      let score = evaluateBoard(b, me);
+      if(depth >= 1){
+        const replies = candidates.filter(([rr,cc]) => !(rr===r && cc===c));
+        let worst = Infinity;
+        const limitedReplies = state.difficulty >= 5 ? replies : replies.slice(0, Math.min(replies.length, 18));
+        for(const [rr,cc] of limitedReplies){
+          const b2 = b.map(row=>row.map(cell=>cell ? {...cell} : null));
+          if(b2[rr][cc]) continue;
+          b2[rr][cc] = {owner:opp};
+          const s = evaluateBoard(b2, me);
+          if(s < worst) worst = s;
+        }
+        if(worst !== Infinity) score = score * 0.65 + worst * 0.35;
+      }
+      return {r,c,score};
+    });
+
+    scored.sort((a,b)=>b.score-a.score);
+    const spread = state.difficulty === 1 ? 8 : state.difficulty === 2 ? 5 : state.difficulty === 3 ? 3 : 2;
+    const pool = scored.slice(0, Math.min(spread, scored.length));
+    const chosen = pool[Math.floor(Math.random()*pool.length)];
+    return [chosen.r, chosen.c];
+  }
+
+  function runBotIfNeeded(){
+    clearTimeout(botTimer);
+    if(!state || state.over) return;
+    if(state.opponent !== 'bot') return;
+    if(state.turn !== 'W') return;
+    botTimer = setTimeout(() => {
+      const move = findBotMove();
+      if(move) placeStone(move[0], move[1]);
+    }, 380 + Math.random()*420);
+  }
+
+  function renderBoard(){
+    boardEl.innerHTML = '';
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+      const btn = document.createElement('button');
+      btn.className = 'cell';
+      btn.type = 'button';
+      btn.title = coord(r,c);
+      btn.addEventListener('click', ()=>handleCellClick(r,c));
+      const cell = state.board[r][c];
+      if(cell){
+        const stone = document.createElement('div');
+        let cls = 'stone ';
+        if(state.reveal || state.mode === 'classic'){
+          cls += cell.owner === 'B' ? 'owner-black' : 'owner-white';
+        } else if(state.mode === 'blind'){
+          cls += 'decor-' + cell.decor;
+        } else {
+          cls += 'extreme';
+        }
+        if(state.lastMove && state.lastMove[0]===r && state.lastMove[1]===c) cls += ' lastmove';
+        if(state.winningLine.some(([wr,wc])=>wr===r && wc===c)) cls += ' winmark';
+        stone.className = cls;
+        btn.appendChild(stone);
+      }
+      boardEl.appendChild(btn);
+    }
+  }
+
+  function renderHistory(){
+    historyEl.innerHTML = state.history.length ? state.history.map(line=>`<div class="log">${line}</div>`).join('') : '<div class="small muted">Sem jogadas ainda.</div>';
+  }
+
+  function renderMeta(){
+    turnBadge.textContent = 'Turno: ' + currentName();
+    modeBadge.textContent = 'Modo: ' + modeName();
+    moveBadge.textContent = 'Jogadas: ' + state.moves;
+    statusBadge.textContent = 'Estado: ' + (state.over ? 'encerrado' : 'em andamento');
+    opponentLabel.textContent = state.opponent === 'bot' ? 'bot' : 'humano local';
+    memoryPill.textContent = state.mode === 'classic' || state.reveal ? 'Memória: dispensável' : 'Memória: ligada';
+    revealState.textContent = state.reveal ? 'Os donos verdadeiros das peças estão visíveis.' : 'Os donos verdadeiros das peças estão ocultos.';
+
+    if(state.over){
+      winnerBox.style.display = 'block';
+      if(state.winner === 'D'){
+        winnerBox.innerHTML = '<strong>Empate.</strong><br><span class="small">O tabuleiro ficou cheio sem cinco em linha.</span>';
+      } else {
+        const n = state.winner === 'B' ? 'Preto' : 'Branco';
+        winnerBox.innerHTML = `<strong>${n} venceu.</strong><br><span class="small">Cinco em linha formados. As peças foram reveladas.</span>`;
+      }
+      statusText.textContent = 'Partida encerrada. Você pode iniciar outra, desfazer ou estudar o tabuleiro revelado.';
+    } else {
+      winnerBox.style.display = 'none';
+      if(state.opponent === 'bot' && state.turn === 'W'){
+        statusText.textContent = 'O bot está pensando...';
+      } else if(state.opponent === 'local') {
+        statusText.textContent = `${currentName()} joga agora. No modo às cegas, tente memorizar quem é o dono de cada pedra.`;
+      } else {
+        statusText.textContent = 'Sua vez. Clique em uma casa vazia para jogar.';
+      }
+    }
+  }
+
+  function render(){
+    renderBoard();
+    renderHistory();
+    renderMeta();
+  }
+
+  function handleCellClick(r,c){
+    if(state.over) return;
+    if(state.opponent === 'bot' && state.turn === 'W') return;
+    if(state.board[r][c]){ statusText.textContent = 'Essa casa já está ocupada.'; return; }
+    placeStone(r,c);
+  }
+
+  function newGame(){
+    clearTimeout(botTimer);
+    state = newState();
+    pushLog('Nova partida iniciada. Preto começa.');
+    render();
+    runBotIfNeeded();
+  }
+
+  function saveGame(){
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    statusText.textContent = 'Partida salva no navegador.';
+    beep(660,.05);
+  }
+
+  function loadGame(){
+    const raw = localStorage.getItem(SAVE_KEY);
+    if(!raw){ statusText.textContent = 'Nenhum salvamento encontrado.'; return; }
+    clearTimeout(botTimer);
+    state = JSON.parse(raw);
+    render();
+    runBotIfNeeded();
+    statusText.textContent = 'Partida carregada.';
+  }
+
+  function reveal(){
+    state.reveal = !state.reveal;
+    render();
+  }
+
+  function hint(){
+    if(state.over) return;
+    const move = state.turn === 'W' && state.opponent === 'bot' ? null : findBotMoveFor(state.turn, Math.max(2, state.difficulty));
+    if(!move){ statusText.textContent = 'Sem sugestão disponível.'; return; }
+    statusText.textContent = `Sugestão: jogar em ${coord(move[0], move[1])}.`;
+    beep(720,.04);
+  }
+
+  function findBotMoveFor(owner, difficulty){
+    const savedTurn = state.turn, savedDiff = state.difficulty;
+    state.turn = owner;
+    state.difficulty = difficulty;
+    const mv = findBotMove();
+    state.turn = savedTurn;
+    state.difficulty = savedDiff;
+    return mv;
+  }
+
+  function beep(freq=440,dur=.05){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      const ctx = beep.ctx || (beep.ctx = new AC());
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type='triangle'; o.frequency.value=freq;
+      g.gain.value=.001;
+      o.connect(g); g.connect(ctx.destination);
+      const t=ctx.currentTime;
+      g.gain.setValueAtTime(.001,t);
+      g.gain.exponentialRampToValueAtTime(.035,t+.01);
+      g.gain.exponentialRampToValueAtTime(.001,t+dur);
+      o.start(t); o.stop(t+dur+.01);
+    }catch(e){}
+  }
+
+  document.getElementById('newBtn').addEventListener('click', newGame);
+  document.getElementById('undoBtn').addEventListener('click', undo);
+  document.getElementById('saveBtn').addEventListener('click', saveGame);
+  document.getElementById('loadBtn').addEventListener('click', loadGame);
+  document.getElementById('hintBtn').addEventListener('click', hint);
+  document.getElementById('revealBtn').addEventListener('click', reveal);
+  document.getElementById('opponent').addEventListener('change', ()=>{
+    const local = document.getElementById('opponent').value === 'local';
+    document.getElementById('difficulty').disabled = local;
+  });
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if(k==='n') newGame();
+    if(k==='u') undo();
+    if(k==='h') hint();
+    if(k==='r') reveal();
+  });
+
+  initCoords();
+  state = newState();
+  pushLog('Nova partida iniciada. Preto começa.');
+  render();
+  runBotIfNeeded();
+})();
+</script>
+</body>
+</html>

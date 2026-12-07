@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.27';
+const portalVersion = '2026.12.07.28';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -43,6 +43,13 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["alquimia-blind-gomoku-v1.1","Alquimia Blind Gomoku","1.1",0,"Jogue Alquimia Blind Gomoku no navegador."],
+  ["alquimia-conquest-v3.9","Alquimia Conquest","3.9",0,"Jogue Alquimia Conquest no navegador."],
+  ["alquimia-dice-poker","Dice Poker","1.0",0,"Jogue Dice Poker no navegador."],
+  ["alquimia-hexagon","Alquimia Hexagon","1.0",0,"Jogue Alquimia Hexagon no navegador."],
+  ["alquimia-math-poker","Math Poker","1.0",0,"Jogue Math Poker no navegador."],
+  ["alquimia-stack-3","Alquimia Stack 3","1.0",0,"Jogue Alquimia Stack 3 no navegador."],
+  ["alquimia-timeline-v1.4","Alquimia Timeline — O desafio musical · V1.3","1.3",0,"Jogue Alquimia Timeline — O desafio musical · V1.3 no navegador."],
   ["alquimia-antichess","Alquimia Antichess","1.0",4,"Use as capturas obrigatórias para entregar suas peças ao adversário. Você vence quando fica sem peças ou sem lances legais."],
   ["arcane-mmorpg","Arcane MMORPG","1.0",9,"Escolha sua primeira escola de magia e explore Aetheria ao lado de 144 aventureiros simulados."],
   ["alquimia-montagem","Montagem","1.0",0,"Memorize as imagens e aperte o botão quando uma delas voltar a aparecer."],
