@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.25';
+const portalVersion = '2026.12.07.26';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -42,6 +42,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["arcane-mmorpg","Arcane MMORPG","1.0",9,"Escolha sua primeira escola de magia e explore Aetheria ao lado de 144 aventureiros simulados."],
   ["alquimia-montagem","Montagem","1.0",0,"Memorize as imagens e aperte o botão quando uma delas voltar a aparecer."],
   ["alquimia-chess-civilization","Alquimia Chess Civilization","1.0",6,"Desenvolva tecnologias, expanda suas cidades e conduza um exército de peças de xadrez até a capital rival."],
   ["alquimia-territorios","Territórios","1.0",4,"Encaixe peças para formar o maior quadrado, cercar recompensas e bloquear o avanço dos rivais."],
