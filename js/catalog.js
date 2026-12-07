@@ -1,11 +1,15 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.12';
+const portalVersion = '2026.12.07.13';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["alquimia-puzzle-cooperativo","Quebra-cabeça Cooperativo","1.0",0,"Combine sua jogada com a dos colegas para montar o quebra-cabeça na plataforma giratória antes que o tempo acabe."],
+  ["alquimia-senet","Alquimia Senet","1.0",4,"Escolha qual peça avançar pelas trinta casas do Senet e conduza todas até a saída."],
+  ["alquimia-stratego","Alquimia Stratego","1.0",4,"Proteja sua bandeira e deduza as patentes das peças adversárias antes de avançar."],
+  ["cryptography-academy","Cryptography Academy","1.0",3,"Aprenda doze métodos de criptografia e decifre mensagens ao longo de 36 missões."],
   ["alquimia-virus-v2.2","Protocolo 12","2.2",6,"Escolha em quem confiar e com quem dividir a sala em uma disputa de dedução social entre 12 jogadores."],
   ["alchemy-chess","Alchemy Chess","1.0",4,"Decida quando sacrificar uma peça para combinar elementos e dar novos movimentos a outra."],
   ["alquimia-espadas","Alquimia Espadas","1.0",5,"Preveja quantas vazas vai ganhar e use os trunfos para cumprir o contrato da sua dupla."],
