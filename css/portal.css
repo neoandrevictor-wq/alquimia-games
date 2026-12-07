@@ -6,3 +6,6 @@
 .counter{background:#080e0a;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 
 header .share{color:#e2ebe4;border-color:#758478}
+
+.ranking{max-width:880px;padding:36px 0 60px}.ranking h1{font:700 clamp(2rem,6vw,3.5rem)/1.1 Georgia,serif;margin:0}.ranking p{color:#c5ccbd;margin:12px 0 24px}.ranking table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.ranking th,.ranking td{padding:9px 8px;border-bottom:1px solid #384139;text-align:left}.ranking th{font-size:.85rem;color:#ddc99e}.ranking td:first-child{color:#efcf8e}.ranking td:last-child,.ranking th:last-child{text-align:right}.ranking td a{display:flex;align-items:center;gap:14px;min-height:44px;color:inherit;text-decoration:none;font-weight:650}.ranking td a:hover{text-decoration:underline}.ranking td img{width:66px;height:40px;object-fit:cover;border-radius:6px}
+@media(max-width:650px){header .top{flex-wrap:wrap;gap:4px 16px;padding-block:8px}header nav{flex-wrap:wrap;gap:14px}.ranking td img{display:none}.ranking td,.ranking th{padding:8px 4px}}
