@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.3';
+const portalVersion = '2026.12.07.4';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["solitaire-collection-500","Alquimia Solitaire Collection 500","2.0",5,"Escolha entre 500 modalidades de paciência ou encare o desafio diário."],
   ["alquimia-cancan","Alquimia Can Can","1.0",5,"Combine cores ou símbolos e use as cartas de ação para esvaziar sua mão."],
   ["alquimia-tranca","Alquimia Tranca","1.0",5,"Monte canastras com sua dupla e escolha quando trancar o descarte com um três preto."],
   ["alquimia-billiards-v2","Alquimia Billiards","2.0",8,"Ajuste o ângulo e a força da tacada para encaçapar as bolas."],
