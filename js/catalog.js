@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.13';
+const portalVersion = '2026.12.07.14';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["civilization-languages","Civilization Languages","1.0",1,"Funde colônias e decida quais comunidades conectar por rotas de intercâmbio para acompanhar a evolução de suas línguas."],
   ["alquimia-puzzle-cooperativo","Quebra-cabeça Cooperativo","1.0",0,"Combine sua jogada com a dos colegas para montar o quebra-cabeça na plataforma giratória antes que o tempo acabe."],
   ["alquimia-senet","Alquimia Senet","1.0",4,"Escolha qual peça avançar pelas trinta casas do Senet e conduza todas até a saída."],
   ["alquimia-stratego","Alquimia Stratego","1.0",4,"Proteja sua bandeira e deduza as patentes das peças adversárias antes de avançar."],
