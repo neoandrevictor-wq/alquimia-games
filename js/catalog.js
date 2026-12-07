@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.8';
+const portalVersion = '2026.12.07.9';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["wizard-chess","Wizard Chess","1.0",4,"Escolha entre mover uma peça ou gastar o turno com um poder arcano para conquistar a Torre dos Magos."],
   ["alquimia-copas","Alquimia Copas","1.0",5,"Evite levar copas e a dama de espadas nas vazas, ou arrisque conquistar todos os 26 pontos."],
   ["alquimia-cacheta","Alquimia Cacheta","1.0",5,"Use os curingas para completar trincas e sequências antes dos adversários."],
   ["alquimia-domino-v1.3","Alquimia Dominó","1.3",4,"Encaixe pedras nas pontas da mesa e procure somas múltiplas de cinco no modo Todos os Cincos."],
