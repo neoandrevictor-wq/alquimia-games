@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.19';
+const portalVersion = '2026.12.07.20';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const multiplayerIds = new Set([
+  'alquimia-balanca',
   'alchemy-chess',
   'alquimia-billiards-v2',
   'alquimia-bridge',
@@ -38,6 +39,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["alquimia-balanca","A Balança","1.0",0,"Compare os minerais em duas balanças, deduza suas massas e equilibre a balança principal antes que os recursos acabem."],
   ["alquimia-zoologico","Zoológico","1.0",4,"Negocie lances com os outros jogadores e alinhe três animais no tabuleiro sem revelar seu objetivo."],
   ["adventurers-life","Adventurer's Life","1.0",9,"Parta da Vila do Carvalho, explore um mundo gerado a cada jornada e escolha quais habilidades e equipamentos desenvolver."],
   ["alquimia-numero-secreto","Número Secreto","1.0",0,"Escolha com quem fazer operações e cruze as pistas para deduzir seu número secreto entre cem possibilidades."],
