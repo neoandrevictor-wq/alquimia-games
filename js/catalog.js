@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.22';
+const portalVersion = '2026.12.07.23';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const multiplayerIds = new Set([
+  'alquimia-territorios',
   'alquimia-balanca',
   'alchemy-chess',
   'alquimia-billiards-v2',
@@ -39,6 +40,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["alquimia-territorios","Territórios","1.0",4,"Encaixe peças para formar o maior quadrado, cercar recompensas e bloquear o avanço dos rivais."],
   ["alquimia-zombie-rush-v2","Zombie Rush","2.0",2,"Guie o esquadrão pelos portais para ganhar reforços e impeça que a horda atravesse a linha de defesa."],
   ["alquimia-tactics","Alquimia Tactics","1.0",9,"Posicione seu esquadrão nas alturas e combine habilidades de ataque, cura e proteção em batalhas por turnos."],
   ["alquimia-balanca","A Balança","1.0",0,"Compare os minerais em duas balanças, deduza suas massas e equilibre a balança principal antes que os recursos acabem."],
