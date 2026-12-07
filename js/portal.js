@@ -37,17 +37,36 @@ function saved(game) {
     }
   });
 }
-function render(filter){
-  const games=catalog.filter(g=>filter===0||g.group===filter-1);
+const search = document.querySelector('#game-search');
+let activeGroup = -1;
+const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function render(){
+  const words = normalize(search.value).split(' ');
+  const games = catalog.filter(game => (activeGroup === -1 || game.group === activeGroup)
+    && words.every(word => normalize(game.name).includes(word)));
+  document.querySelector('#no-games').hidden = games.length > 0;
   document.querySelector('#total').textContent=games.length+(games.length===1?' jogo':' jogos');
   document.querySelector('#games').innerHTML=games.map(g=>{
     const url='games/'+g.id+'.html';
     return `<article><a href="${url}" tabindex="-1" aria-hidden="true"><img loading="lazy" class="art" alt="" src="assets/art/${g.id}.svg"></a><div class="details"><div class="meta"><span>${categories[g.group]}</span><span>v${g.version}</span></div><h3>${g.name}</h3><p>${g.description}</p>${saved(g)?'<span class="saved">Progresso salvo</span>':''}<div class="card-actions"><a class="play" href="${url}" aria-label="Jogar ${g.name}">${playIcon} Jogar</a><a class="share-icon" target="_blank" rel="noopener" href="${whatsapp(url,g.name)}" aria-label="Compartilhar ${g.name} pelo WhatsApp">${chatIcon}</a></div></div></article>`;
   }).join('');
 }
-const filters=[...document.querySelectorAll('.filters button')];
-filters.forEach((btn,i)=>btn.onclick=()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render(i)});
-window.addEventListener('pageshow',()=>render(filters.findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+const filters = document.querySelector('.filters');
+['Todos os jogos', ...categories].forEach((label, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.setAttribute('aria-pressed', String(index === 0));
+  button.onclick = () => {
+    activeGroup = index - 1;
+    for (const item of filters.children) item.setAttribute('aria-pressed', String(item === button));
+    render();
+  };
+  filters.append(button);
+});
+search.addEventListener('input', render);
+window.addEventListener('pageshow', render);
+render();
 showCounter(document.querySelector('.counter'));
 
 let installEvent;
