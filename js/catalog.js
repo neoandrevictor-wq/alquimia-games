@@ -1,11 +1,18 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.1';
+const portalVersion = '2026.12.07.2';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["alquimia-billiards-v2","Alquimia Billiards","2.0",8,"Ajuste o ângulo e a força da tacada para encaçapar as bolas."],
+  ["alquimia-bridge","Alquimia Bridge","1.0",5,"Faça o leilão com seu parceiro e planeje as vazas para cumprir o contrato."],
+  ["alquimia-buraco","Alquimia Buraco","1.0",5,"Escolha entre comprar e recolher o descarte para montar suas canastras."],
+  ["alquimia-gamao","Alquimia Gamão","1.0",4,"Use os dados para avançar suas peças, bloquear o adversário e sair primeiro."],
+  ["alquimia-ludo","Alquimia Ludo","1.0",4,"Escolha qual peão mover e leve sua equipe até o centro do tabuleiro."],
+  ["forty-thieves","Forty Thieves","1.0",5,"Libere cartas nas dez colunas e complete as oito fundações do ás ao rei."],
+  ["solitaire-collection","Alquimia Solitaire Collection","1.0",5,"Escolha uma variante de paciência e descubra como organizar as cartas em cada mesa."],
   ["alquimia-chess-v2.2","Alquimia Chess","2.2",4,"Antecipe a resposta do adversário e conduza o rei rival ao xeque-mate."],
   ["alquimia-chess960","Alquimia Chess960","1.0",4,"Descubra uma nova posição inicial e adapte sua abertura no xadrez de Fischer."],
   ["alquimia-damas","Alquimia Damas","1.0",4,"Domine as diagonais e encadeie capturas no tabuleiro de damas brasileiras."],
@@ -60,7 +67,7 @@ const catalog = [
   ['beleza-idle','Beleza Idle','1.1',7,'Produza cosméticos, embale pedidos e expanda sua rede de fábricas.','beleza-idle-network-v1','beleza-idle-legacy-v1'],
   ['fazenda-idle','Fazenda Idle','3.0',7,'Cuide da produção, gerencie sua equipe e expanda suas fazendas.','fazenda-idle-network-v1']
 ].map(([id,name,version,group,description,...keys])=>({id,name,version,group,description,keys}));
-const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida','Educativos','Tabuleiro','Cartas','Estratégia e defesa','Idle e produção'];
+const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida','Educativos','Tabuleiro','Cartas','Estratégia e defesa','Idle e produção','Esportes'];
 function whatsapp(url,title){
   return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);
 }
