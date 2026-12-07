@@ -1,11 +1,37 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.58';
+const portalVersion = '2026.12.06.59';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["alquimia-chess-v2.2","Alquimia Chess V2.2","2.2",0,"Jogue Alquimia Chess V2.2 no navegador."],
+  ["alquimia-chess960","Alquimia Chess960 V1.0","1.0",0,"Jogue Alquimia Chess960 V1.0 no navegador."],
+  ["alquimia-damas","Alquimia Damas","1.0",0,"Jogue Alquimia Damas no navegador."],
+  ["alquimia-go","Alquimia Go","1.0",0,"Jogue Alquimia Go no navegador."],
+  ["alquimia-pinball","Alquimia Pinball — Núcleo Arcano","1.0",2,"Jogue Alquimia Pinball — Núcleo Arcano no navegador."],
+  ["alquimia-poker","Alquimia Poker","1.0",0,"Jogue Alquimia Poker no navegador."],
+  ["alquimia-shogi","Alquimia Shogi","1.0",0,"Jogue Alquimia Shogi no navegador."],
+  ["alquimia-trilha","Alquimia Trilha","1.0",0,"Jogue Alquimia Trilha no navegador."],
+  ["banco-infinito","Banco Infinito","1.0",1,"Jogue Banco Infinito no navegador."],
+  ["bebe-modo-pesadelo-v4.1","Bebê: Modo Pesadelo","4.1",2,"Jogue Bebê: Modo Pesadelo no navegador."],
+  ["freecell","FreeCell","1.0",0,"Jogue FreeCell no navegador."],
+  ["golf","Paciência Golf","1.0",0,"Jogue Paciência Golf no navegador."],
+  ["mahjong","Mahjong","1.0",0,"Jogue Mahjong no navegador."],
+  ["mathtory(2)","Mathtory","1.0",3,"Jogue Mathtory no navegador."],
+  ["paciencia(3)","Paciência","1.0",0,"Jogue Paciência no navegador."],
+  ["paciencia-piramide","Paciência Pirâmide","1.0",0,"Jogue Paciência Pirâmide no navegador."],
+  ["republica-dos-trabalhadores","República dos Trabalhadores","1.0",1,"Jogue República dos Trabalhadores no navegador."],
+  ["spider","Spider","1.0",0,"Jogue Spider no navegador."],
+  ["sudoku","Sudoku","1.0",0,"Jogue Sudoku no navegador."],
+  ["templo-e-poder(2)","Templo ＆ Poder","1.0",1,"Jogue Templo ＆ Poder no navegador."],
+  ["torre-de-hanoi","Torre de Hanói","1.0",0,"Jogue Torre de Hanói no navegador."],
+  ["treasuku-v6","Treasuku","6",0,"Jogue Treasuku no navegador."],
+  ["tripeaks","Paciência TriPeaks","1.0",0,"Jogue Paciência TriPeaks no navegador."],
+  ["truco-sujo(4)","Alquimia Truco","1.0",0,"Jogue Alquimia Truco no navegador."],
+  ["voltcraft","VoltCraft","1.0",0,"Jogue VoltCraft no navegador."],
+  ["yukon","Yukon","1.0",0,"Jogue Yukon no navegador."],
   ['academia-arcana','Academia Arcana','1.0',1,'Funde uma escola de magia, recrute aprendizes e pesquise feitiços para expedições.','academia_arcana_v1_2026'],
   ['subsolo-99','Subsolo 99','2.0',2,'Perfure rochas, extraia minérios e alcance estações de suporte antes que o oxigênio acabe.','alquimia.subsolo99.save.v2'],
   ['sinal-verde','Sinal Verde','3.0',1,'Alterne os semáforos de quatro cruzamentos para reduzir as filas e evitar colisões.','alquimia-sinal-verde-v1'],
@@ -55,4 +81,3 @@ async function showCounter(element){
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register(new URL('../sw.js',document.currentScript.src)).then(()=>navigator.serviceWorker.ready).then(reg=>reg.active?.postMessage('cache-current-game')).catch(()=>{});
 }
-
