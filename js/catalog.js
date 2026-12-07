@@ -1,11 +1,13 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.6';
+const portalVersion = '2026.12.07.7';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["alquimia-cacheta","Alquimia Cacheta","1.0",5,"Use os curingas para completar trincas e sequências antes dos adversários."],
+  ["alquimia-domino-v1.3","Alquimia Dominó","1.3",4,"Encaixe pedras nas pontas da mesa e procure somas múltiplas de cinco no modo Todos os Cincos."],
   ["alquimia-pife","Alquimia Pife","1.0",5,"Escolha sua compra e seu descarte para fechar a mão com trincas e sequências do mesmo naipe."],
   ["solitaire-collection-500","Alquimia Solitaire Collection 500","2.0",5,"Escolha entre 500 modalidades de paciência ou encare o desafio diário."],
   ["alquimia-cancan","Alquimia Can Can","1.0",5,"Combine cores ou símbolos e use as cartas de ação para esvaziar sua mão."],
