@@ -1,0 +1,36 @@
+.ag-native-menu.ag-native-menu {
+  box-sizing:border-box;
+  border:1px solid #caba91;
+  border-radius:18px;
+  box-shadow:0 18px 55px #102e2960;
+}
+.ag-native-menu::before {
+  content:"";
+  display:block;
+  width:100%;
+  height:clamp(48px,9vh,85px);
+  background:#254a3f var(--ag-cover) center / cover;
+  border-radius:12px;
+  margin-bottom:12px;
+  flex-shrink:0;
+  pointer-events:none;
+}
+.ag-native-menu :is(.menuitems,.menu-buttons,.menu-actions,.menufoot,.menubtns,.menu-grid) button:not(:disabled) {
+  background:#fbf7e9;
+  color:#193e32;
+  border:1px solid #a7b8a9;
+  border-radius:9px;
+  text-shadow:none;
+}
+.ag-native-menu :is(.menuitems,.menu-buttons,.menu-actions,.menufoot,.menubtns,.menu-grid) button:first-child:not(:disabled) {
+  background:#215441;
+  color:white;
+}
+.ag-native-foot {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;margin-top:12px;border-radius:8px;background:#fbf7e9;color:#244537;
+  font:normal 14px/1.45 "Segoe UI",sans-serif;text-shadow:none;grid-column:1/-1;
+}
+.ag-native-foot a {color:#19533e;text-decoration:underline;padding:6px 0}
+.ag-native-foot output {font:600 13px monospace;color:#b1f2ae;background:#193627;padding:3px 5px;border-radius:4px}
+@media(max-height:580px){.ag-native-menu::before{height:36px}.ag-native-menu.ag-native-menu{max-height:94dvh;overflow-y:auto}}

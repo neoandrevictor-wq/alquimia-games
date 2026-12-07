@@ -1,37 +1,37 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.06.59';
+const portalVersion = '2026.12.06.60';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
-  ["alquimia-chess-v2.2","Alquimia Chess V2.2","2.2",0,"Jogue Alquimia Chess V2.2 no navegador."],
-  ["alquimia-chess960","Alquimia Chess960 V1.0","1.0",0,"Jogue Alquimia Chess960 V1.0 no navegador."],
-  ["alquimia-damas","Alquimia Damas","1.0",0,"Jogue Alquimia Damas no navegador."],
-  ["alquimia-go","Alquimia Go","1.0",0,"Jogue Alquimia Go no navegador."],
-  ["alquimia-pinball","Alquimia Pinball — Núcleo Arcano","1.0",2,"Jogue Alquimia Pinball — Núcleo Arcano no navegador."],
-  ["alquimia-poker","Alquimia Poker","1.0",0,"Jogue Alquimia Poker no navegador."],
-  ["alquimia-shogi","Alquimia Shogi","1.0",0,"Jogue Alquimia Shogi no navegador."],
-  ["alquimia-trilha","Alquimia Trilha","1.0",0,"Jogue Alquimia Trilha no navegador."],
-  ["banco-infinito","Banco Infinito","1.0",1,"Jogue Banco Infinito no navegador."],
-  ["bebe-modo-pesadelo-v4.1","Bebê: Modo Pesadelo","4.1",2,"Jogue Bebê: Modo Pesadelo no navegador."],
-  ["freecell","FreeCell","1.0",0,"Jogue FreeCell no navegador."],
-  ["golf","Paciência Golf","1.0",0,"Jogue Paciência Golf no navegador."],
-  ["mahjong","Mahjong","1.0",0,"Jogue Mahjong no navegador."],
-  ["mathtory(2)","Mathtory","1.0",3,"Jogue Mathtory no navegador."],
-  ["paciencia(3)","Paciência","1.0",0,"Jogue Paciência no navegador."],
-  ["paciencia-piramide","Paciência Pirâmide","1.0",0,"Jogue Paciência Pirâmide no navegador."],
-  ["republica-dos-trabalhadores","República dos Trabalhadores","1.0",1,"Jogue República dos Trabalhadores no navegador."],
-  ["spider","Spider","1.0",0,"Jogue Spider no navegador."],
-  ["sudoku","Sudoku","1.0",0,"Jogue Sudoku no navegador."],
-  ["templo-e-poder(2)","Templo ＆ Poder","1.0",1,"Jogue Templo ＆ Poder no navegador."],
-  ["torre-de-hanoi","Torre de Hanói","1.0",0,"Jogue Torre de Hanói no navegador."],
-  ["treasuku-v6","Treasuku","6",0,"Jogue Treasuku no navegador."],
-  ["tripeaks","Paciência TriPeaks","1.0",0,"Jogue Paciência TriPeaks no navegador."],
-  ["truco-sujo(4)","Alquimia Truco","1.0",0,"Jogue Alquimia Truco no navegador."],
-  ["voltcraft","VoltCraft","1.0",0,"Jogue VoltCraft no navegador."],
-  ["yukon","Yukon","1.0",0,"Jogue Yukon no navegador."],
+  ["alquimia-chess-v2.2","Alquimia Chess","2.2",0,"Antecipe a resposta do adversário e conduza o rei rival ao xeque-mate."],
+  ["alquimia-chess960","Alquimia Chess960","1.0",0,"Descubra uma nova posição inicial e adapte sua abertura no xadrez de Fischer."],
+  ["alquimia-damas","Alquimia Damas","1.0",0,"Domine as diagonais e encadeie capturas no tabuleiro de damas brasileiras."],
+  ["alquimia-go","Alquimia Go","1.0",0,"Cerque territórios e encontre o momento certo de capturar as pedras rivais."],
+  ["alquimia-pinball","Alquimia Pinball — Núcleo Arcano","1.0",2,"Mantenha a esfera em jogo e acerte os alvos do Núcleo Arcano."],
+  ["alquimia-poker","Alquimia Poker","1.0",0,"Combine suas duas cartas com as da mesa e dispute o pote no Texas Hold’em."],
+  ["alquimia-shogi","Alquimia Shogi","1.0",0,"Capture peças e recoloque-as em jogo neste clássico japonês."],
+  ["alquimia-trilha","Alquimia Trilha","1.0",0,"Alinhe três peças para formar um moinho e remover uma peça adversária."],
+  ["banco-infinito","Banco Infinito","1.0",1,"Administre seu banco e acompanhe os resultados mês a mês."],
+  ["bebe-modo-pesadelo-v4.1","Bebê: Modo Pesadelo","4.1",1,"Interprete o choro do bebê e escolha os cuidados que ele precisa."],
+  ["freecell","FreeCell","1.0",0,"Use as células livres para abrir caminho e completar os quatro naipes."],
+  ["golf","Paciência Golf","1.0",0,"Escolha cartas de valor vizinho à carta aberta para limpar a mesa."],
+  ["mahjong","Mahjong","1.0",0,"Encontre pares de peças livres para desmontar o tabuleiro."],
+  ["mathtory(2)","Mathtory","1.0",3,"Monte linhas de produção e combine números com operações matemáticas."],
+  ["paciencia(3)","Paciência","1.0",0,"Alterne cores nas colunas e reúna cada naipe do ás ao rei."],
+  ["paciencia-piramide","Paciência Pirâmide","1.0",0,"Encontre pares que somem treze para desmontar a pirâmide."],
+  ["republica-dos-trabalhadores","República dos Trabalhadores","1.0",1,"Distribua o orçamento e acompanhe os efeitos das decisões do governo."],
+  ["spider","Spider","1.0",0,"Ordene as cartas do rei ao ás para retirar sequências completas."],
+  ["sudoku","Sudoku","1.0",0,"Complete linhas, colunas e blocos com os números de um a nove."],
+  ["templo-e-poder(2)","Templo & Poder","1.0",1,"Planeje obras, organize cultos e administre seu templo."],
+  ["torre-de-hanoi","Torre de Hanói","1.0",0,"Transfira os discos entre as torres respeitando a ordem dos tamanhos."],
+  ["treasuku-v6","Treasuku","6",0,"Use a lógica do Sudoku para avançar na exploração e ampliar sua coleção."],
+  ["tripeaks","Paciência TriPeaks","1.0",0,"Abra caminhos pelos três picos escolhendo cartas de valor vizinho."],
+  ["truco-sujo(4)","Alquimia Truco","1.0",0,"Dispute vazas e escolha a hora de pedir truco."],
+  ["voltcraft","VoltCraft","1.0",3,"Monte circuitos e cumpra os objetivos de cada desafio."],
+  ["yukon","Yukon","1.0",0,"Mova grupos de cartas para liberar os ases e completar os quatro naipes."],
   ['academia-arcana','Academia Arcana','1.0',1,'Funde uma escola de magia, recrute aprendizes e pesquise feitiços para expedições.','academia_arcana_v1_2026'],
   ['subsolo-99','Subsolo 99','2.0',2,'Perfure rochas, extraia minérios e alcance estações de suporte antes que o oxigênio acabe.','alquimia.subsolo99.save.v2'],
   ['sinal-verde','Sinal Verde','3.0',1,'Alterne os semáforos de quatro cruzamentos para reduzir as filas e evitar colisões.','alquimia-sinal-verde-v1'],
@@ -65,19 +65,8 @@ function whatsapp(url,title){
   return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);
 }
 const counterService=new URL('../contador/',document.currentScript.src).href;
-async function showCounter(element){
-  if(!/^https?:$/.test(location.protocol)||['localhost','127.0.0.1'].includes(location.hostname))return;
-  try{
-    const key=location.host+location.pathname.replace(/index\.html$/,'');
-    const response=await fetch(counterService+key.replace(/\/$/,'')+'.svg?label=acessos',{cache:'no-store'});
-    if(!response.ok)return;
-    const svg=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
-    const value=svg.documentElement.getAttribute('aria-label')||svg.querySelector('title')?.textContent||'';
-    const label=Array.from(svg.querySelectorAll('text')).map(node=>node.textContent.trim()).reverse().find(label=>/^[\d,]+$/.test(label));
-    const match=value.match(/acessos:\s*([\d,]+)$/i)||(label && [label,label]);
-    if(match)element.textContent=match[1].replaceAll(',','').padStart(8,'0');
-  }catch{}
-}
+const counterModule = new URL('contador.js', document.currentScript.src).href;
+async function showCounter(element){return (await import(counterModule)).showCounter(element)}
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register(new URL('../sw.js',document.currentScript.src)).then(()=>navigator.serviceWorker.ready).then(reg=>reg.active?.postMessage('cache-current-game')).catch(()=>{});
 }
