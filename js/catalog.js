@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.5';
+const portalVersion = '2026.12.07.6';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -76,6 +76,29 @@ function whatsapp(url,title){
   return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);
 }
 const counterService=new URL('../contador/',document.currentScript.src).href;
+async function readTotal(game) {
+  // Consultar estatísticas é uma operação de leitura. O selo SVG registra um acesso.
+  const response = await fetch(counterService + 'api/urns/alquimia-games.vercel.app/games/' + game.id + '.html',
+    { signal: AbortSignal.timeout(12000) });
+  if (response.status === 404 && location.hostname === 'alquimia-games.vercel.app') return 0;
+  if (!response.ok) throw new Error('Contador indisponível');
+  const { total } = await response.json();
+  if (!Number.isSafeInteger(total) || total < 0) throw new Error('Total inválido');
+  return total;
+}
+
+const popularityNameOrder = new Intl.Collator('pt-BR');
+function comparePopularity(a, b) {
+  return (b.total ?? -1) - (a.total ?? -1) || popularityNameOrder.compare(a.game.name, b.game.name);
+}
+async function loadPopularity(entries) {
+  await Promise.all(entries.map(async entry => {
+    try { entry.total = await readTotal(entry.game); }
+    catch { entry.total = null; }
+  }));
+  entries.sort(comparePopularity);
+}
+
 const counterModule = new URL('contador.js', document.currentScript.src).href;
 async function showCounter(element){return (await import(counterModule)).showCounter(element)}
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){

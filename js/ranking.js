@@ -1,11 +1,9 @@
 const rankingList = document.querySelector('#ranking-list');
 const rankingStatus = document.querySelector('#ranking-status');
 const formatCount = new Intl.NumberFormat('pt-BR');
-const byName = new Intl.Collator('pt-BR');
 const entries = catalog.map(game => ({ game, total: null }));
 
 function renderRanking(loading) {
-  entries.sort((a, b) => (b.total ?? -1) - (a.total ?? -1) || byName.compare(a.game.name, b.game.name));
   const rows = document.createDocumentFragment();
   let position = 0;
   entries.forEach(({ game, total }, index) => {
@@ -26,23 +24,10 @@ function renderRanking(loading) {
   rankingList.replaceChildren(rows);
 }
 
-async function readTotal(game) {
-  // Consultar estatísticas é uma operação de leitura. O selo SVG registra um acesso.
-  const response = await fetch(counterService + 'api/urns/alquimia-games.vercel.app/games/' + game.id + '.html',
-    { signal: AbortSignal.timeout(12000) });
-  if (response.status === 404 && location.hostname === 'alquimia-games.vercel.app') return 0;
-  if (!response.ok) throw new Error('Contador indisponível');
-  const { total } = await response.json();
-  if (!Number.isSafeInteger(total) || total < 0) throw new Error('Total inválido');
-  return total;
-}
-
 async function loadRanking() {
+  entries.sort(comparePopularity);
   renderRanking(true);
-  await Promise.all(entries.map(async entry => {
-    try { entry.total = await readTotal(entry.game); }
-    catch { entry.total = null; }
-  }));
+  await loadPopularity(entries);
   renderRanking(false);
   const missing = entries.filter(entry => entry.total === null).length;
   rankingStatus.textContent = missing
