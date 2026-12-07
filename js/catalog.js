@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.11';
+const portalVersion = '2026.12.07.12';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["alquimia-virus-v2.2","Protocolo 12","2.2",6,"Escolha em quem confiar e com quem dividir a sala em uma disputa de dedução social entre 12 jogadores."],
   ["alchemy-chess","Alchemy Chess","1.0",4,"Decida quando sacrificar uma peça para combinar elementos e dar novos movimentos a outra."],
   ["alquimia-espadas","Alquimia Espadas","1.0",5,"Preveja quantas vazas vai ganhar e use os trunfos para cumprir o contrato da sua dupla."],
   ["alquimia-mancala","Alquimia Mancala","1.0",4,"Escolha uma casa e distribua suas sementes para superar o adversário em Kalah, Oware ou Congkak."],
