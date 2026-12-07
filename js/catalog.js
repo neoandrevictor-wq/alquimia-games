@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.17';
+const portalVersion = '2026.12.07.18';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const catalog = [
+  ["adventurers-life","Adventurer's Life","1.0",9,"Parta da Vila do Carvalho, explore um mundo gerado a cada jornada e escolha quais habilidades e equipamentos desenvolver."],
   ["alquimia-numero-secreto","Número Secreto","1.0",0,"Escolha com quem fazer operações e cruze as pistas para deduzir seu número secreto entre cem possibilidades."],
   ["kardashev","Kardashev","1.0",1,"Escolha quais tecnologias pesquisar e onde investir recursos para levar sua civilização do domínio do fogo à exploração galáctica."],
   ["alquimia-corrida-de-regras","Corrida de Regras","1.0",4,"Combine uma condição e um efeito para criar sua regra secreta e negocie bilhetes para avançar no tabuleiro."],
@@ -87,7 +88,7 @@ const catalog = [
   ['beleza-idle','Beleza Idle','1.1',7,'Produza cosméticos, embale pedidos e expanda sua rede de fábricas.','beleza-idle-network-v1','beleza-idle-legacy-v1'],
   ['fazenda-idle','Fazenda Idle','3.0',7,'Cuide da produção, gerencie sua equipe e expanda suas fazendas.','fazenda-idle-network-v1']
 ].map(([id,name,version,group,description,...keys])=>({id,name,version,group,description,keys}));
-const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida','Educativos','Tabuleiro','Cartas','Estratégia e defesa','Idle e produção','Esportes'];
+const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida','Educativos','Tabuleiro','Cartas','Estratégia e defesa','Idle e produção','Esportes','RPG e aventura'];
 function whatsapp(url,title){
   return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);
 }
