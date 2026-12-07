@@ -15,3 +15,5 @@ header .share{color:#e2ebe4;border-color:#758478}
 .catalog-search input::placeholder{color:#bec3b9}
 .catalog-search input:focus-visible{outline:2px solid #e5bd71;outline-offset:2px}
 .filters{flex-wrap:wrap}
+
+.multiplayer-filter{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-bottom:.5rem;cursor:pointer}.multiplayer-filter input{width:1.1rem;height:1.1rem;accent-color:#e5bd71}

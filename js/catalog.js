@@ -1,11 +1,44 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.18';
+const portalVersion = '2026.12.07.19';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
+const multiplayerIds = new Set([
+  'alchemy-chess',
+  'alquimia-billiards-v2',
+  'alquimia-bridge',
+  'alquimia-buraco',
+  'alquimia-cacheta',
+  'alquimia-cancan',
+  'alquimia-chess-v2.2',
+  'alquimia-chess960',
+  'alquimia-copas',
+  'alquimia-corrida-de-regras',
+  'alquimia-damas',
+  'alquimia-domino-v1.3',
+  'alquimia-espadas',
+  'alquimia-gamao',
+  'alquimia-go',
+  'alquimia-ludo',
+  'alquimia-mancala',
+  'alquimia-numero-secreto',
+  'alquimia-pife',
+  'alquimia-poker',
+  'alquimia-puzzle-cooperativo',
+  'alquimia-senet',
+  'alquimia-shogi',
+  'alquimia-stratego',
+  'alquimia-tranca',
+  'alquimia-trilha',
+  'alquimia-virus-v2.2',
+  'alquimia-zoologico',
+  'truco-sujo(4)',
+  'wizard-chess',
+]);
 const catalog = [
+  ["alquimia-zoologico","Zoológico","1.0",4,"Negocie lances com os outros jogadores e alinhe três animais no tabuleiro sem revelar seu objetivo."],
   ["adventurers-life","Adventurer's Life","1.0",9,"Parta da Vila do Carvalho, explore um mundo gerado a cada jornada e escolha quais habilidades e equipamentos desenvolver."],
   ["alquimia-numero-secreto","Número Secreto","1.0",0,"Escolha com quem fazer operações e cruze as pistas para deduzir seu número secreto entre cem possibilidades."],
   ["kardashev","Kardashev","1.0",1,"Escolha quais tecnologias pesquisar e onde investir recursos para levar sua civilização do domínio do fogo à exploração galáctica."],
@@ -87,7 +120,7 @@ const catalog = [
   ['farmacia-idle','Farmácia Idle','2.4',7,'Cuide da farmácia, contrate funcionários e expanda sua rede de filiais.','farmacia-idle-network-v2','farmacia-idle-v1'],
   ['beleza-idle','Beleza Idle','1.1',7,'Produza cosméticos, embale pedidos e expanda sua rede de fábricas.','beleza-idle-network-v1','beleza-idle-legacy-v1'],
   ['fazenda-idle','Fazenda Idle','3.0',7,'Cuide da produção, gerencie sua equipe e expanda suas fazendas.','fazenda-idle-network-v1']
-].map(([id,name,version,group,description,...keys])=>({id,name,version,group,description,keys}));
+].map(([id,name,version,group,description,...keys])=>({id,name,version,group,description,keys,multiplayer:multiplayerIds.has(id)}));
 const categories=['Raciocínio e memória','Simulação e gerenciamento','Ação e corrida','Educativos','Tabuleiro','Cartas','Estratégia e defesa','Idle e produção','Esportes','RPG e aventura'];
 function whatsapp(url,title){
   return 'https://wa.me/?text='+encodeURIComponent('Conheça '+title+' no Alquimia Games! Jogos gratuitos para toda a família. '+new URL(url,location.href).href);

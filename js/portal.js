@@ -39,11 +39,13 @@ function saved(game) {
 }
 const search = document.querySelector('#game-search');
 const popularity = catalog.map(game => ({game, total:null})).sort(comparePopularity);
+const multiplayerOnly = document.querySelector('#multiplayer-only');
 let activeGroup = -1;
 const normalize = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function render(){
   const words = normalize(search.value).split(' ');
   const games = popularity.map(entry => entry.game).filter(game => (activeGroup === -1 || game.group === activeGroup)
+    && (!multiplayerOnly.checked || game.multiplayer)
     && words.every(word => normalize(game.name).includes(word)));
   document.querySelector('#no-games').hidden = games.length > 0;
   document.querySelector('#total').textContent=games.length+(games.length===1?' jogo':' jogos');
@@ -66,6 +68,7 @@ const filters = document.querySelector('.filters');
   filters.append(button);
 });
 search.addEventListener('input', render);
+multiplayerOnly.addEventListener('change', render);
 window.addEventListener('pageshow', render);
 render();
 loadPopularity(popularity).then(render);
