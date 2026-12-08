@@ -1,11 +1,18 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.28';
+const portalVersion = '2026.12.07.29';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const multiplayerIds = new Set([
+  'alquimia-timeline-v1.4',
+  'alquimia-stack-3',
+  'alquimia-math-poker',
+  'alquimia-hexagon',
+  'alquimia-dice-poker',
+  'alquimia-blind-gomoku-v1.1',
+  'alquimia-remove-one',
   'alquimia-antichess',
   'alquimia-montagem',
   'alquimia-chess-civilization',
@@ -43,13 +50,16 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
-  ["alquimia-blind-gomoku-v1.1","Alquimia Blind Gomoku","1.1",0,"Jogue Alquimia Blind Gomoku no navegador."],
-  ["alquimia-conquest-v3.9","Alquimia Conquest","3.9",0,"Jogue Alquimia Conquest no navegador."],
-  ["alquimia-dice-poker","Dice Poker","1.0",0,"Jogue Dice Poker no navegador."],
-  ["alquimia-hexagon","Alquimia Hexagon","1.0",0,"Jogue Alquimia Hexagon no navegador."],
-  ["alquimia-math-poker","Math Poker","1.0",0,"Jogue Math Poker no navegador."],
-  ["alquimia-stack-3","Alquimia Stack 3","1.0",0,"Jogue Alquimia Stack 3 no navegador."],
-  ["alquimia-timeline-v1.4","Alquimia Timeline — O desafio musical · V1.3","1.3",0,"Jogue Alquimia Timeline — O desafio musical · V1.3 no navegador."],
+  ["gladisforge-v3.5.1","Gladisforge","3.5.1",9,"Forje equipamentos em Brasa Velha, prepare seus companheiros e entre na arena."],
+  ["alquimia-passeio-do-cavalo","Passeio do Cavalo","1.0",0,"Planeje os saltos em L para visitar cada casa do tabuleiro uma única vez."],
+  ["alquimia-remove-one","Descarte Uma","1.0",5,"Escolha duas cartas e descarte uma para tentar manter o menor número que ninguém mais jogou."],
+  ["alquimia-blind-gomoku-v1.1","Alquimia Blind Gomoku","1.1",4,"Memorize suas jogadas e alinhe cinco pedras mesmo quando as cores estão disfarçadas."],
+  ["alquimia-conquest-v3.9","Alquimia Conquest","3.9",6,"Escolha sua capital e distribua reforços para conquistar territórios vizinhos."],
+  ["alquimia-dice-poker","Dice Poker","1.0",4,"Decida quais dados reservar e quando apostar suas fichas na melhor combinação."],
+  ["alquimia-hexagon","Alquimia Hexagon","1.0",0,"Memorize os números e encontre três hexágonos em linha cuja soma alcance o alvo."],
+  ["alquimia-math-poker","Math Poker","1.0",5,"Combine quatro números em uma expressão e dispute o alvo alto ou baixo com sua mão."],
+  ["alquimia-stack-3","Alquimia Stack 3","1.0",4,"Posicione ou mova peças para alinhar três da sua cor no topo das pilhas."],
+  ["alquimia-timeline-v1.4","Alquimia Timeline","1.3",0,"Ouça uma música e escolha onde encaixá-la na sua linha do tempo."],
   ["alquimia-antichess","Alquimia Antichess","1.0",4,"Use as capturas obrigatórias para entregar suas peças ao adversário. Você vence quando fica sem peças ou sem lances legais."],
   ["arcane-mmorpg","Arcane MMORPG","1.0",9,"Escolha sua primeira escola de magia e explore Aetheria ao lado de 144 aventureiros simulados."],
   ["alquimia-montagem","Montagem","1.0",0,"Memorize as imagens e aperte o botão quando uma delas voltar a aparecer."],

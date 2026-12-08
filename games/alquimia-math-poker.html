@@ -96,4 +96,4 @@ function leaveGame(confirmLeave=true){if(confirmLeave&&G?.phase!=='finished'&&!c
 setInterval(()=>{if(mode==='guest')updateClock()},200);setInterval(()=>{if(mode!=='solo'&&micStream)syncVoice()},2500);
 // Test harness: accessible only as local game engine, not transmitted to peers.
 window.MathPokerEngine={makeDeck,createGame,newHand,tickEngine,validDraft,optimize,compare,showdown,view,bet,swapOp,saveExpr,finishBuild,declare};
-</script></body></html>
+</script><link rel="stylesheet" href="../css/menu-nativo.css"><script type="module" src="../js/menu-nativo.js" data-menu="#menu > .menu,#lobby > .menu,#rules"></script></body></html>

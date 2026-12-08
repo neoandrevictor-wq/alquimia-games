@@ -90,4 +90,4 @@ function stopVoice(announce=true){if(voiceStream)voiceStream.getTracks().forEach
 setInterval(()=>{if(voiceStream)syncVoice()},3000);
 $('voiceBtn').onclick=async()=>{if(voiceBusy)return;if(voiceStream){stopVoice();return}voiceBusy=true;const epoch=networkEpoch;try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Abra o jogo em HTTPS ou localhost.');const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});if(epoch!==networkEpoch){st.getTracks().forEach(t=>t.stop());return}voiceStream=st;$('voiceBtn').textContent='Microfone ligado';$('voiceBtn').className='voiceOn';announceVoice(true);syncVoice();}catch(e){status('Microfone: '+e.message);alert('Não foi possível ativar o microfone. '+e.message)}finally{voiceBusy=false}};
 window.addEventListener('beforeunload',()=>{save();closeNetwork()});
-</script></body></html>
+</script><link rel="stylesheet" href="../css/menu-nativo.css"><script type="module" src="../js/menu-nativo.js" data-menu="#setup > .menu,#lobby > .menu"></script></body></html>

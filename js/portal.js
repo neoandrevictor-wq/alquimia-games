@@ -47,6 +47,10 @@ function render(){
   const games = popularity.map(entry => entry.game).filter(game => (activeGroup === -1 || game.group === activeGroup)
     && (!multiplayerOnly.checked || game.multiplayer)
     && words.every(word => normalize(game.name).includes(word)));
+  if (activeGroup === -1) {
+    const featured = games.findIndex(game => game.id === 'gladisforge-v3.5.1');
+    if (featured > 0) games.unshift(games.splice(featured, 1)[0]);
+  }
   document.querySelector('#no-games').hidden = games.length > 0;
   document.querySelector('#total').textContent=games.length+(games.length===1?' jogo':' jogos');
   document.querySelector('#games').innerHTML=games.map(g=>{
