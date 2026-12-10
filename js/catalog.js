@@ -50,7 +50,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
-  ["gladisforge-v3.5.1","Gladisforge","3.5.1",9,"Forje equipamentos em Brasa Velha, prepare seus companheiros e entre na arena."],
+  ["gladisforge","Gladisforge","3.7.183",9,"Forje equipamentos em Brasa Velha, prepare seus companheiros e entre na arena."],
   ["alquimia-passeio-do-cavalo","Passeio do Cavalo","1.0",0,"Planeje os saltos em L para visitar cada casa do tabuleiro uma única vez."],
   ["alquimia-remove-one","Descarte Uma","1.0",5,"Escolha duas cartas e descarte uma para tentar manter o menor número que ninguém mais jogou."],
   ["alquimia-blind-gomoku-v1.1","Alquimia Blind Gomoku","1.1",4,"Memorize suas jogadas e alinhe cinco pedras mesmo quando as cores estão disfarçadas."],

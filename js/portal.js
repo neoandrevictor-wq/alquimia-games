@@ -48,7 +48,7 @@ function render(){
     && (!multiplayerOnly.checked || game.multiplayer)
     && words.every(word => normalize(game.name).includes(word)));
   if (activeGroup === -1) {
-    const featured = games.findIndex(game => game.id === 'gladisforge-v3.5.1');
+    const featured = games.findIndex(game => game.id === 'gladisforge');
     if (featured > 0) games.unshift(games.splice(featured, 1)[0]);
   }
   document.querySelector('#no-games').hidden = games.length > 0;
