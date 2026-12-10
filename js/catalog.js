@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.10.1';
+const portalVersion = '2026.12.10.2';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -173,7 +173,7 @@ const catalog = [
   ['dungeon-2048','Dungeon 2048','1.3',0,'Escolha sua classe, deslize as peças e enfrente os monstros da masmorra.','alquimia.dungeon2048.v1'],
   ['nucleo-404','Núcleo 404','1.0',6,'Construa torres e proteja o núcleo da rede contra doze ondas de invasores.','alquimia-nucleo404-v1'],
   ['fusao-alquimica','Fusão Alquímica','1.0',0,'Solte minerais no caldeirão e combine pares para criar a Pedra Filosofal.','alquimia-games.fusao.v1.save'],
-  ['alquimia-blocks','Alquimia Blocks','1.7',0,'Encaixe peças e complete linhas e colunas para provocar reações em cadeia.','ab-save'],
+  ['alquimia-blocks','Alquimia Blocks','1.0',0,'Gire as peças em queda para completar linhas no modo infinito ou vencer desafios contra o relógio.','alquimia-blocks-v1-save'],
   ['vovogpt','VovôGPT','1.1',3,'Pratique conversas com a inteligência artificial em 12 missões guiadas.','vovogpt-v1-progress'],
   ['patinhas-e-blocos','Patinhas & Blocos','2.0',0,'Combine blocos da mesma cor para resgatar os bichinhos em seis mundos.','alquimia_patinhas_v2','alquimia_patinhas_v1'],
   ['trilho-livre','Trilho Livre','1.0',2,'Patine pela avenida, desvie dos ônibus e colete argolas para superar seu recorde.','trilho-livre-recorde'],
