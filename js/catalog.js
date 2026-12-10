@@ -1,11 +1,24 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.07.29';
+const portalVersion = '2026.12.10.1';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const multiplayerIds = new Set([
+  'alquimia-blackjack',
+  'alquimia-gomoku',
+  'alquimia-leilao-de-tempo',
+  'alquimia-monster-arena',
+  'alquimia-sniper-poker',
+  'alquimia-unknown',
+  'batalha-naval-v1.1',
+  'detetive',
+  'forca',
+  'guerras',
+  'jogo-da-velha',
+  'maps-imobiliario-v1.0',
+  'mimica-wiki',
   'alquimia-timeline-v1.4',
   'alquimia-stack-3',
   'alquimia-math-poker',
@@ -50,6 +63,27 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["alquimia-blackjack","Alquimia Blackjack","1.0",5,"Peça outra carta ou pare antes de estourar 21 contra a banca."],
+  ["alquimia-gomoku","Alquimia Gomoku","1.0",4,"Ataque em duas direções ou bloqueie o adversário para alinhar cinco pedras."],
+  ["alquimia-leilao-de-tempo","Leilão de Tempo","1.0",6,"Escolha quando interromper o cronômetro e quanto da sua reserva arriscar no leilão."],
+  ["alquimia-monster-arena","Monster Arena","1.0",6,"Escolha o alvo e calcule o momento de dar o último golpe no monstro."],
+  ["alquimia-sniper-poker","Alquimia Sniper Poker","1.0",5,"Observe as mãos e escolha em qual adversário apostar sua previsão."],
+  ["alquimia-tamagotchi","Alquimia Tamagotchi","1.0",1,"Equilibre comida, descanso e brincadeiras para acompanhar a evolução da criatura."],
+  ["alquimia-unknown","Alquimia Unknown","1.0",0,"Gire o cubo e teste hipóteses para descobrir as regras ocultas de cada rodada."],
+  ["alquimia_dj_neon_v5","Alquimia DJ","5",1,"Combine os dois decks e escolha quando soltar efeitos e samples na mixagem."],
+  ["batalha-naval-v1.1","Batalha Naval","1.1",4,"Distribua a frota e use os acertos anteriores para escolher a próxima coordenada."],
+  ["campo-minado","Campo Minado","1.0",0,"Compare as pistas numéricas para marcar as minas e abrir um caminho seguro."],
+  ["come-come","Come-Come","1.0",2,"Escolha uma rota pelo labirinto para recolher as partículas e escapar dos perseguidores."],
+  ["detetive","Detetive","1.0.0",4,"Cruze as pistas da mansão antes de acusar um suspeito, indicar a arma e apontar o local."],
+  ["forca","Forca","1.0",0,"Escolha cada letra com base na categoria para revelar a palavra antes do último erro."],
+  ["genius-n-cores","Genius N Cores","1.0",0,"Observe as luzes e repita a sequência na ordem em que as cores acenderam."],
+  ["guerras","Guerras","1.0",6,"Distribua reforços pelas fronteiras e decida onde atacar para cumprir seu objetivo secreto."],
+  ["jogo-da-velha","Jogo da Velha","1.0",4,"Dispute o centro, bloqueie uma ameaça ou prepare duas chances de alinhar três símbolos."],
+  ["maps-imobiliario-v1.0","Maps Imobiliário","1.0",1,"Explore o mapa e escolha em quais quadras investir para expandir seu patrimônio."],
+  ["material-dourado-3d","Material Dourado 3D","1.0",3,"Combine unidades, dezenas e centenas para representar números e resolver operações."],
+  ["mimica-wiki","Mímica Wiki","1.0",4,"Escolha como representar o tema sem falar para sua equipe adivinhar e avançar no tabuleiro."],
+  ["pouso-de-foguete","Pouso de Foguete","1.0",2,"Dose o empuxo e corrija a inclinação para alcançar a plataforma com o combustível restante."],
+  ["resta-um","Resta Um","1.0",4,"Planeje a ordem dos saltos para retirar as peças e deixar só uma no tabuleiro."],
   ["gladisforge","Gladisforge","3.7.183",9,"Forje equipamentos em Brasa Velha, prepare seus companheiros e entre na arena."],
   ["alquimia-passeio-do-cavalo","Passeio do Cavalo","1.0",0,"Planeje os saltos em L para visitar cada casa do tabuleiro uma única vez."],
   ["alquimia-remove-one","Descarte Uma","1.0",5,"Escolha duas cartas e descarte uma para tentar manter o menor número que ninguém mais jogou."],
