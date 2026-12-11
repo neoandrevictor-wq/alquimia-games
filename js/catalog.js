@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.11.1';
+const portalVersion = '2026.12.11.2';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -168,7 +168,7 @@ const catalog = [
   ['forja-eterna','Forja Eterna','1.1',1,'Aqueça e martele o metal, entregue encomendas e contrate aprendizes para sua oficina.','alquimia.forja.eterna.v1'],
   ['taverna-dos-herois','Taverna dos Heróis','1.1',1,'Sirva aventureiros, contrate funcionários e envie heróis em expedições.','alquimia_taverna_herois_v1'],
   ['nexo-polar','Nexo Polar','1.0',2,'Alterne a polaridade do núcleo para absorver a energia da sua cor e sobreviver nos setores infinitos.','alquimia_nexo_polar_v1'],
-  ['formiguerra','Formiguerra','2.0',6,'Escave túneis, recrute formigas e defenda sua colônia.','alquimia.formiguerra.v1'],
+  ['formiguerra','Formiguerra','3.10',6,'Escave túneis, recrute formigas e defenda sua colônia.','alquimia.formiguerra.v1'],
   ['nucleo-404-infinito','Núcleo 404: Infinito','1.0',6,'Construa torres e defenda o núcleo contra ondas sem fim.','alquimia-nucleo404-infinito-v1'],
   ['orbita-zero','Órbita Zero','1.1',2,'Alterne a fase da nave para capturar cristais e avançar pelos setores.','alquimia.orbitaZero.save.v1'],
   ['dungeon-2048','Dungeon 2048','1.3',0,'Escolha sua classe, deslize as peças e enfrente os monstros da masmorra.','alquimia.dungeon2048.v1'],
