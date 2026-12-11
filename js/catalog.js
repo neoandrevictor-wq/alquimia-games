@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.11.2';
+const portalVersion = '2026.12.11.3';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -63,6 +63,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["estacionamento-v1.1","Estacionamento","1.1",0,"Escolha como manobrar até a vaga ou mova os carros para liberar a saída."],
   ["torre-war","Torre War","1.0",6,"Escolha quais torres conectar e quando cortar uma rota para conquistar o campo de batalha."],
   ["alquimia-blackjack","Alquimia Blackjack","1.0",5,"Peça outra carta ou pare antes de estourar 21 contra a banca."],
   ["alquimia-gomoku","Alquimia Gomoku","1.0",4,"Ataque em duas direções ou bloqueie o adversário para alinhar cinco pedras."],
