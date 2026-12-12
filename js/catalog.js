@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.11.3';
+const portalVersion = '2026.12.12.1';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const multiplayerIds = new Set([
+  'alquimia-ilha-do-tesouro-3d-v1.1',
   'alquimia-blackjack',
   'alquimia-gomoku',
   'alquimia-leilao-de-tempo',
@@ -63,6 +64,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["alquimia-ilha-do-tesouro-3d-v1.1","Ilha do Tesouro 3D","1.1",6,"Decida quanto apostar no leilão e encaixe setas em 3D para abrir os baús da ilha."],
   ["estacionamento-v1.1","Estacionamento","1.1",0,"Escolha como manobrar até a vaga ou mova os carros para liberar a saída."],
   ["torre-war","Torre War","1.0",6,"Escolha quais torres conectar e quando cortar uma rota para conquistar o campo de batalha."],
   ["alquimia-blackjack","Alquimia Blackjack","1.0",5,"Peça outra carta ou pare antes de estourar 21 contra a banca."],
