@@ -22,6 +22,7 @@ for (const panel of panels) {
   attach();
   new MutationObserver(attach).observe(panel, {childList:true});
 }
-showCounter(total).then(() => {
-  for (const output of document.querySelectorAll('.ag-native-foot output')) output.textContent = total.textContent;
+const outputs = document.querySelectorAll('.ag-native-foot output');
+showCounter(total, outputs).then(() => {
+  for (const output of outputs) output.textContent = total.textContent;
 });
