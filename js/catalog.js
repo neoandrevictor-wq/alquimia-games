@@ -1,11 +1,13 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.12.1';
+const portalVersion = '2026.12.12.2';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const multiplayerIds = new Set([
+  'alquimia-triple-dice',
+  'alquimia-wall-go',
   'alquimia-ilha-do-tesouro-3d-v1.1',
   'alquimia-blackjack',
   'alquimia-gomoku',
@@ -64,6 +66,9 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["age-of-forge-v1.0.18","Age of Forge","1.0.18",6,"Distribua os aldeões entre a coleta de recursos e a construção para avançar de era."],
+  ["alquimia-triple-dice","Alquimia Triple Dice","1.0",4,"Faça uma previsão secreta e escolha qual dado jogar em cada uma das três disputas."],
+  ["alquimia-wall-go","Alquimia Wall Go","1.0",4,"Escolha onde erguer muralhas para separar as peças rivais e conquistar o maior território."],
   ["alquimia-ilha-do-tesouro-3d-v1.1","Ilha do Tesouro 3D","1.1",6,"Decida quanto apostar no leilão e encaixe setas em 3D para abrir os baús da ilha."],
   ["estacionamento-v1.1","Estacionamento","1.1",0,"Escolha como manobrar até a vaga ou mova os carros para liberar a saída."],
   ["torre-war","Torre War","1.0",6,"Escolha quais torres conectar e quando cortar uma rota para conquistar o campo de batalha."],
