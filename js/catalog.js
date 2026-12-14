@@ -1,5 +1,5 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.12.2';
+const portalVersion = '2026.12.13.1';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
@@ -66,6 +66,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["gladischess","Gladis Chess","2.0.0",9,"Escolha sua abertura e desafie os rivais no circuito de xadrez das seis cidades."],
   ["age-of-forge-v1.0.18","Age of Forge","1.0.18",6,"Distribua os aldeões entre a coleta de recursos e a construção para avançar de era."],
   ["alquimia-triple-dice","Alquimia Triple Dice","1.0",4,"Faça uma previsão secreta e escolha qual dado jogar em cada uma das três disputas."],
   ["alquimia-wall-go","Alquimia Wall Go","1.0",4,"Escolha onde erguer muralhas para separar as peças rivais e conquistar o maior território."],
