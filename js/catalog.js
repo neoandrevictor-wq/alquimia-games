@@ -1,11 +1,12 @@
 // Identificador da publicação, independente da versão original de cada jogo.
-const portalVersion = '2026.12.14.1';
+const portalVersion = '2026.12.25.1';
 const releaseBadge = document.createElement('small');
 releaseBadge.className = 'portal-version';
 releaseBadge.textContent = 'v' + portalVersion;
 releaseBadge.title = 'Versão do Alquimia Games';
 document.body.append(releaseBadge);
 const multiplayerIds = new Set([
+  'bingo',
   'alquimia-triple-dice',
   'alquimia-wall-go',
   'alquimia-ilha-do-tesouro-3d-v1.1',
@@ -66,6 +67,7 @@ const multiplayerIds = new Set([
   'wizard-chess',
 ]);
 const catalog = [
+  ["bingo","Bingo Party","1.0",4,"Crie uma sala ou entre com um código. Marque os números sorteados e anuncie bingo ao completar uma linha, coluna ou diagonal."],
   ["universidade-turing-matematica","Universidade Turing de Matemática","0.97.20",3,"Escolha o que estudar, resolva desafios de matemática e investigue o Projeto Palimpsesto no campus."],
   ["gladischess","Gladis Chess","2.0.0",9,"Escolha sua abertura e desafie os rivais no circuito de xadrez das seis cidades."],
   ["age-of-forge-v1.0.18","Age of Forge","1.0.18",6,"Distribua os aldeões entre a coleta de recursos e a construção para avançar de era."],
